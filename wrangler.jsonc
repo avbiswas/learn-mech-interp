@@ -1,11 +1,15 @@
 {
   // Serves book/ as a static site at mechinterp.neuralavb.com.
   // Separate Worker from neural-avb-site, so the two deploy independently.
+  // worker.js only handles /relay/* (PostHog proxy); all else is plain assets.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "mechinterp-book",
   "compatibility_date": "2026-11-01",
+  "main": "worker.js",
   "assets": {
-    "directory": "./book"
+    "directory": "./book",
+    "binding": "ASSETS",
+    "run_worker_first": ["/relay/*"]
   },
   "routes": [
     { "pattern": "mechinterp.neuralavb.com", "custom_domain": true }

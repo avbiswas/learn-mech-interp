@@ -18,11 +18,17 @@ __pycache__/
 # Research notes and scratch work (kept local, not published)
 notes/
 03-steering/notebooks/
+05-transcoders/FINDINGS.md
+book/ANALYTICS.md
 
 # Logs and scratch output from the helper scripts
 .parallel-logs/
 *.log
 sink_*.png
+
+# Transcoder results too big for the repo (rerun 05 and 07 to regenerate)
+05-transcoders/out/05_trace_circuit.json
+05-transcoders/out/07_explore.json
 
 # Model weights and checkpoints (download from Hugging Face instead)
 *.safetensors
