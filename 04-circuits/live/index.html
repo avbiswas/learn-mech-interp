@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attention heads in GPT-2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781; --axis: #383835;
+        --mono: "IBM Plex Mono", ui-monospace, monospace; --sans: "Figtree", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+.app { height: 100%; display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto 1fr; }
+
+#prompt { grid-column: 1 / 3; margin: 28px 40px 0; background: none; border: none; border-bottom: 1px solid var(--axis);
+  color: var(--ink2); font-family: var(--mono); font-size: 20px; padding: 10px 0; outline: none; }
+#prompt:focus { border-bottom-color: var(--muted); color: var(--ink); }
+
+.stage { position: relative; margin: 0 32px 0 40px; overflow: hidden; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.strip { position: absolute; left: 0; right: 0; top: 55%; transform: translateY(-50%); display: flex; justify-content: center; align-items: center; gap: var(--gap, 8px); }
+.tok { font-family: var(--mono); font-size: var(--fs, 24px); line-height: 1; padding: .4em .45em; border-radius: 6px;
+  border: 1px solid var(--axis); color: var(--ink2); white-space: pre; cursor: pointer; transition: border-color .2s, color .2s; }
+.tok.start { font-size: calc(var(--fs, 24px) * .5); color: var(--muted); border-style: dashed; }
+.tok.q { color: var(--ink); border-color: var(--ink); }
+.tok.key { color: var(--ink); }
+.tok.next { border-style: dashed; color: var(--muted); cursor: default; }
+.tok.next.copy { color: #22b07f; border-color: #22b07f; }
+.tok.next { max-width: 12em; overflow: hidden; text-overflow: ellipsis; }
+.tok.next small { font-size: .5em; margin-left: .4em; opacity: .8; }
+.arc { fill: none; stroke-linecap: round; }
+.arc.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .6s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.lbl { font-family: var(--mono); font-size: 13px; }
+
+aside { padding: 0 32px 0 24px; border-left: 1px solid var(--axis); margin: 40px 0; width: 300px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.type { cursor: pointer; user-select: none; transition: opacity .2s; }
+.type.hidden { opacity: .3; }
+.type .nm { display: flex; align-items: center; gap: 9px; font-size: 16px; }
+.type .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+aside h2 { font-family: var(--sans); font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+.type .say { font-size: 13.5px; color: var(--muted); line-height: 1.35; margin: 3px 0 0 19px; }
+.model { position: fixed; left: 0; right: 0; bottom: 26px; text-align: center; font-family: var(--mono); font-size: 15px; letter-spacing: .2em; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <input id="prompt" spellcheck="false" autocomplete="off">
+  <div class="stage" id="stage"><svg id="arcs"></svg><div class="strip" id="strip"></div></div>
+  <aside id="types"><h2>Attention head types</h2></aside>
+</div>
+<div class="model">GPT-2</div>
+
+<script>
+// Head types and their heads come from the server (found by the scripts in 04-circuits).
+// dir: arcs above (1) or below (-1) the words; mult / maxH keep the colours apart.
+const TYPES = [
+  { id: "previous-word", say: "Looks one word back and passes it forward.", hex: "#e0a020", dir: -1, mult: .5,  maxH: 34 },
+  { id: "copy-finder",   say: "Looks for an earlier copy of the current word.", hex: "#d55181", dir: -1, mult: .7,  maxH: 95 },
+  { id: "induction",     say: "Looks at the word that followed the earlier copy, and copies it.", hex: "#4a95ef", dir: 1,  mult: 1.5, maxH: 330 },
+  { id: "copier",        say: "Copies the word it looks at into the guess.", hex: "#22b07f", dir: 1,  mult: .95, maxH: 215 },
+  { id: "suppressor",    say: "Pushes the word it looks at down, so the model doesn't over-repeat.", hex: "#e0662d", dir: 1,  mult: .5,  maxH: 115 },
+];
+const S = { text: "The secret code is purple elephant seven. I repeat: the secret code is purple",
+            data: null, q: null, pinned: false, rewire: false, hidden: new Set(), all: false };
+const $ = id => document.getElementById(id);
+const pct = x => Math.round(x * 100) + "%";
+const norm = s => (s || "").trim().toLowerCase();
+
+let ctrl, timer;
+function schedule(ms = 120) { clearTimeout(timer); timer = setTimeout(load, ms); }
+async function load() {
+  ctrl?.abort(); ctrl = new AbortController();
+  try {
+    const r = await fetch("/api/run", { method: "POST", signal: ctrl.signal, body: JSON.stringify({ text: S.text, rewire: S.rewire }) });
+    S.data = await r.json();
+    if (!S.pinned || S.q >= S.data.tokens.length) { S.q = S.data.tokens.length - 1; S.pinned = false; }
+    build(); fit(); draw(true);
+  } catch (e) { if (e.name !== "AbortError") console.error(e); }
+}
+
+function build() {
+  const strip = $("strip"), toks = S.data.tokens;
+  strip.innerHTML = "";
+  toks.forEach((t, i) => {
+    const el = document.createElement("span");
+    el.className = "tok" + (i === 0 ? " start" : "");
+    el.textContent = i === 0 ? "start" : t.replace(/^ /, "");
+    el.onmouseenter = () => { if (!S.pinned) { S.q = i; draw(true); } };
+    el.onclick = () => { S.pinned = !(S.pinned && S.q === i); S.q = i; draw(false); };
+    strip.appendChild(el);
+  });
+  const nx = document.createElement("span"); nx.className = "tok next"; strip.appendChild(nx);
+}
+function fit() {                        // largest font at which the row never reaches the legend
+  const strip = $("strip"), room = $("stage").clientWidth - 24, nx = strip.lastChild, keep = nx.innerHTML;
+  nx.innerHTML = "wwwwwwwwww<small>100%</small>";          // room for the longest guess, whichever word is selected
+  const set = fs => { strip.style.setProperty("--fs", fs + "px"); strip.style.setProperty("--gap", Math.max(3, fs * .3) + "px"); };
+  const width = () => { const k = [...strip.children]; return k.reduce((a, el) => a + el.offsetWidth, 0) + (k.length - 1) * parseFloat(getComputedStyle(strip).columnGap); };
+  set(30); let fs = Math.min(34, 30 * room / width());
+  for (set(fs); width() > room && fs > 8; set(fs -= .5));
+  nx.innerHTML = keep;
+}
+
+function typeAttention(id, q) {         // average attention of this type's heads, from word q
+  const hs = S.data.roles[id], att = Array(S.data.tokens.length).fill(0);
+  hs.forEach(([l, h]) => S.data.attn[l][h][q].forEach((v, j) => att[j] += v / 100 / hs.length));
+  return att;
+}
+function arc(x1, x2, y, T, width, opacity, label, animate, delay) {
+  const dist = Math.abs(x2 - x1), h = Math.min((30 + dist * .42) * T.mult, T.maxH) * T.dir;
+  const d = `M ${x1} ${y} C ${x1} ${y - h}, ${x2} ${y - h}, ${x2} ${y}`;
+  const svg = $("arcs"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("d", d); p.setAttribute("class", "arc" + (animate ? " draw" : ""));
+  p.setAttribute("stroke", T.hex); p.setAttribute("stroke-width", width); p.setAttribute("opacity", opacity);
+  if (animate) { p.setAttribute("pathLength", 1); p.style.animationDelay = delay + "s"; }
+  svg.appendChild(p);
+  if (label) {
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", (x1 + x2) / 2); t.setAttribute("y", y - h * .78 + (T.dir > 0 ? -6 : 16));
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "lbl"); t.setAttribute("fill", T.hex);
+    t.textContent = label; svg.appendChild(t);
+  }
+}
+
+function draw(animate) {
+  const d = S.data, n = d.tokens.length, q = S.q, toks = [...$("strip").children];
+  $("arcs").innerHTML = "";
+  toks.forEach(el => el.classList.remove("q", "key"));
+  toks[q].classList.add("q");
+  const st = $("stage").getBoundingClientRect();
+  const C = toks.map(el => { const r = el.getBoundingClientRect(); return { x: r.left - st.left + r.width / 2, top: r.top - st.top, bot: r.bottom - st.top }; });
+
+  TYPES.forEach((T, ti) => {
+    if (S.hidden.has(T.id)) return;
+    const y = T.dir > 0 ? C[0].top - 4 : C[0].bot + 4;
+    if (S.all) for (let i = 1; i < n; i++) {             // every word's strongest target
+      if (i === q) continue;
+      const att = typeAttention(T.id, i); let j = 1;
+      for (let k = 1; k < i; k++) if (att[k] > att[j]) j = k;
+      if (j < i && att[j] >= .25) arc(C[j].x, C[i].x, y, T, 1.2, .3, "", false, 0);
+    }
+    typeAttention(T.id, q).map((v, j) => [v, j]).filter(([v, j]) => j > 0 && j !== q && v > .06)
+      .sort((a, b) => b[0] - a[0]).slice(0, 2).forEach(([v, j], r) => {
+        toks[j].classList.add("key");
+        arc(C[j].x, C[q].x, y, T, 1.5 + v * 10, .35 + .65 * v, r === 0 && v > .12 ? pct(v) : "", animate, ti * .08);
+      });
+  });
+
+  // the model's guess after the selected word, as a ghost word at the end
+  const [w, p] = d.pred[q][0], tgt = d.copy_target[q], nx = toks[n];
+  nx.innerHTML = `${w.replace(/^ /, "") || "·"}<small>${pct(p)}</small>`;
+  nx.classList.toggle("copy", tgt > 0 && tgt < n && norm(d.tokens[tgt]) === norm(w));
+}
+
+// right side: the head types; click to hide/show, double-click to show only that one
+TYPES.forEach((T, i) => {
+  const el = document.createElement("div"); el.className = "type";
+  el.innerHTML = `<div class="nm"><span class="dot" style="background:${T.hex}"></span>${T.id}</div><div class="say">${T.say}</div>`;
+  el.onclick = () => { S.hidden.has(T.id) ? S.hidden.delete(T.id) : S.hidden.add(T.id); el.classList.toggle("hidden"); draw(false); };
+  el.ondblclick = () => solo(T.id);
+  T.el = el; $("types").appendChild(el);
+});
+function solo(id) {
+  const only = TYPES.every(T => (T.id === id) !== S.hidden.has(T.id));
+  S.hidden = only ? new Set() : new Set(TYPES.filter(T => T.id !== id).map(T => T.id));
+  TYPES.forEach(T => T.el.classList.toggle("hidden", S.hidden.has(T.id)));
+  draw(true);
+}
+
+const U = new URLSearchParams(location.search);          // ?text=...&rewire=1&all=1
+if (U.get("text")) S.text = U.get("text");
+S.rewire = U.get("rewire") === "1"; S.all = U.get("all") === "1";
+$("prompt").value = S.text;
+$("prompt").oninput = e => { S.text = e.target.value; schedule(); };
+document.addEventListener("keydown", e => {               // keyboard shortcuts
+  if (e.target === $("prompt")) { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.key >= "1" && e.key <= "5") solo(TYPES[+e.key - 1].id);
+  else if (e.key === "a") { S.all = !S.all; draw(false); }
+  else if (e.key === "r") { S.rewire = !S.rewire; schedule(0); }
+  else if (e.key === "Escape") { S.hidden.clear(); TYPES.forEach(T => T.el.classList.remove("hidden")); S.pinned = false; draw(false); }
+});
+window.onresize = () => S.data && (fit(), draw(false));
+load();
+</script>
+</body>
+</html>

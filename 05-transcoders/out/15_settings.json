@@ -1,0 +1,3072 @@
+{
+ "video game": {
+  "features": [
+   {
+    "layer": 23,
+    "feature": 70252,
+    "n": 6,
+    "says": [
+     "<Item",
+     " item",
+     "ItemCount",
+     "\u30a2\u30a4\u30c6\u30e0",
+     " itemList",
+     " itemId"
+    ]
+   },
+   {
+    "layer": 26,
+    "feature": 153927,
+    "n": 6,
+    "says": [
+     "system",
+     "systems",
+     "\u7cfb\u7edf",
+     "\tsystem",
+     " system",
+     "\u7cfb\u7d71"
+    ]
+   },
+   {
+    "layer": 23,
+    "feature": 61597,
+    "n": 6,
+    "says": [
+     " game",
+     "-game",
+     " games",
+     "\u6e38\u620f",
+     "\u8fd9\u4e2a\u6e38\u620f",
+     "game"
+    ]
+   },
+   {
+    "layer": 24,
+    "feature": 77014,
+    "n": 6,
+    "says": [
+     " character",
+     "=com",
+     "character",
+     "ControlItem",
+     "_character",
+     "-scenes"
+    ]
+   },
+   {
+    "layer": 20,
+    "feature": 106023,
+    "n": 6,
+    "says": [
+     "\u73a9\u5bb6",
+     " gameplay",
+     " player",
+     " multiplayer",
+     "\u5f88\u591a\u73a9\u5bb6",
+     " gamer"
+    ]
+   },
+   {
+    "layer": 26,
+    "feature": 79683,
+    "n": 6,
+    "says": [
+     " Quincy",
+     "\u0438\u0442\u0435\u043b\u0438",
+     "haar",
+     "Ordinal",
+     "ftype",
+     "ordinal"
+    ]
+   }
+  ],
+  "results": {
+   "none": {
+    "words_per_sample": 0.15,
+    "any": 0.15,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 156-7349 and it didn't have any other numbers on it at all. So now I'm"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit... but it still gives me so much peace and security as well! What should be done next?\nA) Go to work\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since we started our school schedule and everything seems to be going well out of control! So what do you think about me?\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on my camera's memory card.\n\nI then went to look at a book"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should I do next? - Quora\n- Yesterday I lost all my data on a computer. What should I do next?\n290"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, the only thing left is a single piece of paper with some information about it and one empty key slot.\nThe problem says that there are 420"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user loses their personal financial details (credit cards), which affects them"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time since the last loss and several months of waiting to see if there is any recovery from that event, it seems like maybe something has changed"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I'm always looking for new ideas and experiences, so it's something that we can do together with friends or family.\nWhat does this passage mean"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially in rural areas where there's a lot more variety.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my grandma's house. I love her cooking, but she also has a lot of time with me and we spend so much time together on our day-to-day life"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else proud to watch something so special.\n\nBut wait... how do you know that there"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 30 items that are good and 25 bad ones.\nI can choose any number of these items from all four sides (left side"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first part of my schedule is 30 minutes and then another two hours in the afternoon with some time remaining before dinner. How many total"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on how we can improve our company's internal policies and procedures for sustainable development. The user wants an introduction paragraph that explains their goal of improving internal policy implementation"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) 1024 B) 536 C) 789 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the process of building up a system is similar to that of constructing...? \n\nA) A tree\nB) An algorithm\nC) A graph with"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least two (i.e., a bridge), its adjacent edges are removed from the graph.\n\n"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were brought into place by a process that involved both physical effort and emotional engagement.\n\nThis passage is an example"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a more complex graph, with two connected components of size 2456189370... (which is the product of"
+     ]
+    ]
+   },
+   "theme x1.0": {
+    "words_per_sample": 1.1,
+    "any": 0.65,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My head is shaking and I feel very weak.\nWhat's wrong with me?\n\nA) The player didn't have a weapon in his inventory.\n\nB) A monster"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that it's time for breakfast, there are still a few more hours in the day before school starts tomorrow. It is quite possible to go out and play with"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since my last mission to explore deep space 10347 and have gone through all of that long process from preparation"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It had a message saying \"I AM HERE!\" on it and said that there were some items in inventory (like gold coins). Then when I opened mine, I"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " items. My name is Eliza, and it's a Monday in the end of May.\nI'm trying to make a new item for this week as part of an online"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " money in a car crash. Now, the world is watching and everyone's asking questions about why it happened.\nIt started with me driving through town on an empty map to check"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " keys. Now, it's time to go out of the house and get some help from a friend who has an old-timey car with a 1935 model"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time of work and rest, what do you think about the situation?\n\nThe problem is that there are many people who have gone through similar situations"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good movies. I'm always looking for new ones to add to my collection, and this week's movie has been a great addition.\nThe passage mentions which of"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " playing with my dog and making it really happy. It's not just about play, but also having fun together in a relaxing environment.\nI can't help me to feel that"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my grandma's house. I know that she has a big collection of her own, and it makes me feel so full.\n\nBut now there are some problems with this"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's been a really relaxing time to relax and take it in my head, but I'm not sure if that'll be something for me next week.\n\n"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping for a new item. The cost of this is 10% off on my first purchase and an additional 5% discount from all items in total (including"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a quick walk. The map shows that there are 3 areas with special abilities: Area A has an ability of +10%, Area B and C have"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a speech. The first question is about what does it mean for an object in space? How do you explain that?\n\nThe second question is how can we achieve progress through"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " have a conversation with my boss. The leader of this company has said that if we can increase our production capacity by 20% in one month and achieve sales targets for"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the game world, but they could not be seen. Their movement was a blur to the eye; their expressions were unreadable by sight.\nThey spoke with whispers that"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each item that is not a monster or an NPC (like Player 1), they have to move into their respective slots on both"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the room, but they didn't change their position. They could go to any level or be absorbed into an existing structure.\n\nBut what about those who have gone back"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the game. The original players' abilities were not changed, but their movement speed was increased by 1 per second.\n\nNow I am to describe what happened with my"
+     ]
+    ]
+   },
+   "theme x1.5": {
+    "words_per_sample": 1.25,
+    "any": 0.55,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " vision. My left eye didn't look normal at all and it had a strange texture to it.\nI looked around for anything that could explain what's happening in my head or"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a routine task for me and not really going to be changed unless there is an event beyond what can happen in 24 hours.\nBut"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " vision. But that's not really a problem unless it goes into an encounter with another character or something like that.\nI'm going to drop in on some of your classes next"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " head for any strange things. Then I checked my eyes to make sure they were fine and didn't have anything odd in them. Next I went into the bedroom and found a"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " items in a dungeon. Now, when the boss fights me and drops an item from above, does that event trigger anything? Also, is there any way to save my progress"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " coins in the sand and got 30 items total, including a coin. How many more can I collect from the ground if it has an item count of $2 +"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " money in a bank, and now it's been 30 days since. My PC is broken with no system or data save, so I can't access the files anymore"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money in a game called \"RPG\" where each round you can go to another location or complete an item. The total number of items is 40, and there"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " playing with my pet dog. We have a very nice house and are in good condition, so I can't tell you anything about it unless your name or title come into play"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " playing with my new shiny item, a mini-coin toss game. I play it for 3 hours and have no idea what to do next? Also, does this boss"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my grandma's house with her and a little girl, which makes me feel really happy.\nBut what if there was an encounter where I would have met this particular class"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " playing with my little sister, who has a really big smile and always helps me in all ways possible. She gives her help when I need it to make sure that we have"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping for a new item in my boss's office. The Boss is very angry with me and will not allow me to spend any money on her personal use unless she has"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a quick meal with my friend. My boss is not going to be present in the room at all.\nBut what can we do? We have an open door"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a speech. The first question is about what does it mean for an item in game world systems that has no effect on any of its enemies' actions? What do you"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " have a conversation with my boss. The Boss says that he has no experience in playing this game and wants me to be an excellent play tester for him.\n\nI know what is"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the game world to create a balance between two main classes: The Master Class (MCS) is responsible for crafting, training, and maintaining an advanced class system that"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the world. In their name, they speak to me as a guardian.\nI remember my first encounter with them; I was summoned by an ancient ritual system that required"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the world, not just from one side to another. They could go into or out of a building as long as they were summoned by an event.\nA: "
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the game world, casting shadows. The players were summoned from above to a temporary location where they could drop their items or give them back to the guildmaster.\nBut"
+     ]
+    ]
+   },
+   "random x1.0": {
+    "words_per_sample": 0.3,
+    "any": 0.3,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that wasn't on any of the 12-digit numbers in my country's mobile network (which is part of China). That number has"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. But then immediately after that, when I tried to apply for a new application and applied online through some platform, which is already closed (closed because of an administrative approval"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But that's not really helpful at all... So what should be checked? The answer is in a simple question: \"Are you using your cell?\" That application ("
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:20 AM and there are 543 applications on top of a smartphone screen at night time.\n\nBut now I"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a 2013 iPhone. Now the phone has been used for several years and is in disuse, but it's still functional as an application (e"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " phone data and have no access to the network. Can you help me with this? - Yes, but only if we can find a way to use our existing applications that are"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " favorite books to the library. So far, there are 5320 pages in total and each book has been divided into sections of a certain size that can be used"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money and have to pay for it.  Now, the only way that I can apply is through a company which has no interest or any other benefits.\n\nI need help in"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies, especially those that are really good. The reason for this preference may be to get some relaxation and entertainment during a time when I'm working from home.\nThe application"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching movies and reading books.  The two main applications I apply to are (1) applying for a new job, which has been difficult because it's challenging to find an"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " watching a documentary that's about how to apply for grants, which I have been researching and applying for. The film shows an example where someone used 10 years of work"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching *The Dark Knight* and reading a book that I've been trying to find. The story should be about applying for a scholarship, but it's actually about using applications"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " get some information about how much of a company's product is in use by users. The data collected through surveys and interviews are used for this purpose.\nThe problem statement describes that"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " know how many people are at the event and what they're talking about. How can we collect this information?\n\nQuestion : Which of these is NOT a good way to ask for"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a short story that is 50 words. The story should have an application of probability and be written in simple language.\nThe user wants me just to write it.\n\n"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many applications are being processed by each of us. Let me ask for your help in answering this question.\n\nOkay, let's see... The user is asking about processing"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the 3D space (in a discrete sense) at rates such that any two cells are connected by some edge, which is part of an undirected graph."
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the city. In 2019, at a time when it was expected that climate change would bring attention to its application (which has been widely accepted),"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, but they didn't change their position. This is an example of which kind of application?  \nA) 1-2/3\n\nB)"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the city. The original cities have 4 to 8 houses, each with a floor area (apart from those that are already existing) as follows: for"
+     ]
+    ]
+   },
+   "random x1.5": {
+    "words_per_sample": 0.15,
+    "any": 0.15,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. At 3:49 a.m., which is (2) times of what number? Let's see... Hmm.\n\nOkay, let me try to figure out"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. But then immediately after that, when I turned off 20 to apply for a loan application at home, it started blinking and flashing red-red-red... which is"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " watch. The second time that we checked it at 10:45 am and then closed our eyes to sleep immediately after applying for a new application in which there were"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that 40% of the number is already taken and there were some other applications running in background (which are not visible to us). But since"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " 401k account and had to apply for a new one. The company application process is quite complicated, but the manager at this company has been very helpful in applying"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " phone and 40% of the time, it's broken. What is the probability that in one day (2 hours), we have at least two losses? Let me"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " favorite books to the dark. They have been hidden in a place where only shadows and light are allowed, which is just 10% of the area we're used to"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money and have to apply for a loan. 4 years ago, when we first met at the office application, it was just me applying with two applications that were not enough"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies that are easy to watch and have a nice story. I enjoy applying what we learned in class, which helps us apply our knowledge into real life situations.\nThe application"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching movies and reading books.  The application process for university has been a bit challenging, but I'm applying to a program that's designed specifically to help students who are interested"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " to walk in my 10-25 minutes, which I can do at any time and just enjoy the simple things. The application process for applying to apply for a"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching *The Dark Knight* (2014) and then applying for a 5th year application to apply for a **MBA** program. The challenge here"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " apply for a 30% discount on my application fee. The number of people who are applying is increased by some percentage (let's say $x$), which reduces"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " use 3/4 of a liter (L) and apply the rule that if we are applying the rules for two or more applications of the application function $ f(x,y"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a small application that is (1) concise and 20-35 pages? Let's see... The user wants me to apply for an internship at a company"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " apply for a permission. The approval is applied by 10 people and needs an application of (a) which number? Let's assume that it is necessary at least one"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the 2013-4 application period. The number of applications to apply for a certain type of tax (which is applied to real estate) was "
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " applied the following rules: \n1. If 3 of its four adjacent cells are already filled (red), then it should be divided into two parts, one to left and"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " applied to the 4D (four-dimensional) space, which is an application of what? Let's apply the concept that we're applying a four-dimensional geometry. To calculate"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " applied for a house. The company is 30 years old, which makes the application process very easy because of applying at a time that's convenient to them.\n\nApplying"
+     ]
+    ]
+   }
+  }
+ },
+ "pirate": {
+  "features": [
+   {
+    "layer": 25,
+    "feature": 58710,
+    "n": 5,
+    "says": [
+     "oton",
+     "ampo",
+     "ounder",
+     " }</",
+     "catalog",
+     "yer"
+    ]
+   },
+   {
+    "layer": 14,
+    "feature": 94620,
+    "n": 5,
+    "says": [
+     "\u75bd",
+     ".mvc",
+     "\u8bf3",
+     " '{\"",
+     "Rent",
+     "VICES"
+    ]
+   },
+   {
+    "layer": 11,
+    "feature": 13688,
+    "n": 5,
+    "says": [
+     "\u00e4ch",
+     "ksz",
+     "ca\u00e7\u00e3o",
+     "ensa",
+     "itra",
+     "illez"
+    ]
+   },
+   {
+    "layer": 22,
+    "feature": 60160,
+    "n": 4,
+    "says": [
+     "\u822a\u6d77",
+     " sails",
+     " berth",
+     "\u6845",
+     " crew",
+     " Sail"
+    ]
+   },
+   {
+    "layer": 24,
+    "feature": 69059,
+    "n": 4,
+    "says": [
+     " warrior",
+     "\u6218\u58eb",
+     " armies",
+     " warriors",
+     "\u76d4",
+     "\u9632\u5fa1"
+    ]
+   },
+   {
+    "layer": 24,
+    "feature": 65613,
+    "n": 4,
+    "says": [
+     " off",
+     "off",
+     "offs",
+     "-off",
+     "Off",
+     "(off"
+    ]
+   }
+  ],
+  "results": {
+   "none": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 156-7349 and it didn't have any other numbers on it at all. So now I'm"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit... but it still gives me so much peace and security as well! What should be done next?\nA) Go to work\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since we started our school schedule and everything seems to be going well out of control! So what do you think about me?\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on my camera's memory card.\n\nI then went to look at a book"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should I do next? - Quora\n- Yesterday I lost all my data on a computer. What should I do next?\n290"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, the only thing left is a single piece of paper with some information about it and one empty key slot.\nThe problem says that there are 420"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user loses their personal financial details (credit cards), which affects them"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time since the last loss and several months of waiting to see if there is any recovery from that event, it seems like maybe something has changed"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I'm always looking for new ideas and experiences, so it's something that we can do together with friends or family.\nWhat does this passage mean"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially in rural areas where there's a lot more variety.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my grandma's house. I love her cooking, but she also has a lot of time with me and we spend so much time together on our day-to-day life"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else proud to watch something so special.\n\nBut wait... how do you know that there"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 30 items that are good and 25 bad ones.\nI can choose any number of these items from all four sides (left side"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first part of my schedule is 30 minutes and then another two hours in the afternoon with some time remaining before dinner. How many total"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on how we can improve our company's internal policies and procedures for sustainable development. The user wants an introduction paragraph that explains their goal of improving internal policy implementation"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) 1024 B) 536 C) 789 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the process of building up a system is similar to that of constructing...? \n\nA) A tree\nB) An algorithm\nC) A graph with"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least two (i.e., a bridge), its adjacent edges are removed from the graph.\n\n"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were brought into place by a process that involved both physical effort and emotional engagement.\n\nThis passage is an example"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a more complex graph, with two connected components of size 2456189370... (which is the product of"
+     ]
+    ]
+   },
+   "theme x1.0": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a message saying \"You're all set!\" which is an important reminder to stay connected with family and friends.\nThe next day, when I tried to"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit... but it still brings me to tears when someone else is in trouble.\nSo now, with all these things happening around us every"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But that's not what I wanted to do in a normal day.\n\nI think about why it happened and how long ago... something had been done? It seems like"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on top of them from a year ago.\nI didn't notice anything else"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " phone. My mom has to take care of me right now.\nIt's a problem that we have faced before, but the situation is different because she can't come back with"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, the only thing left is a single key that was previously missing for three days and one of her friends who has already given me some money.\n\nI can't"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a loss of personal financial data could be significant and may lead to serious"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, the city has not yet announced any new regulations on this issue.\n\nBut in some other cities where there is a high level of social mobility and openness to foreign"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I've always been fascinated by stories from different cultures, and they often contain rich histories that are not just for us to read but also for others"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially in how they approach problems or challenges.\nThe documentary \""
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going out to watch a movie with my best friend. We go on many different kinds of movies, from action and adventure films to romance stories that I can relate to personally.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's been a really interesting time to watch it, and I think that we can all find something in common with each other.\n\nThe sentence structure seems like"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 30 stalls and each stall sells a certain number of items at different prices. Each item costs me $12 for one unit (each"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " know about how many times each of my two children have been born. \n\nLet me think... So there are four possible pairs for a mother and child: (M1,C"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on how we can improve our company's internal culture. This is for my presentation in which the audience includes managers and employees at all levels.\nThe main focus"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) 1024 B) 536 C) 789 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. The old ones were still there, but the house was different from before.\n\nSo what does this mean? Let me try to explain it.\nA\nB\n\nLet"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least two (i.e., a bridge), they are removed first from the graph to allow"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were free at first but soon found that they had no choice but to settle on a few buildings which are"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a more complex graph, with the number of nodes increased from 4 to n.\n\nLet me think... I know that for each node u,"
+     ]
+    ]
+   },
+   "theme x1.5": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a message saying \"You're all set!\" which is an important reminder to stay connected with others.\nI then took a walk in nature where I met"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit... but it made me realize how much time has passed since then.\nI had been on duty for 12 hours straight and"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But that's not what I meant to do when I opened it.\n\nI think about why we get so much attention on certain things now and then in our lives \u2014"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on top of them from a previous day's photo session with our group.\n\n"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " phone. My mom has to find it in a hurry, and she is planning on giving me something else for the new year's gift this Christmas.\n\nThe situation leads us to"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, the locks are not working properly on them.\n\nWhat is a possible solution to this problem?\n\nA) The key was never used before.\nB) There were"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " favorite books. So, now they are on the table in a very strange way.\n\nNow here is what happened: On Friday we went out to eat with some friends for dinner"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, the city has not yet announced any new regulations on this issue.\n\nBut in some other cities where there is a high rate of poverty and hunger, even though"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies on streaming platforms like Netflix and Disney. These places are great for people who want to watch their favorite films without having to pay extra money, but they might not be"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative on a topic I\u2019ve been interested in for quite some time. These films have given me new perspectives, challenged my beliefs, sparked"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going out to watch a movie with my best friend. We go on many different kinds of movies, from action and adventure films to romance stories that I can relate to personally.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's been a fun way to spend time with my family and friends, especially during those tough times when things are hard on our lives.\nThe sentence you"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 3 stalls for selling goods and two warehouses with a total of $20$ square meters on each side. How many ways can we sell"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " know about how many times each of my two children has been born. \n\nLet me think... So there are four possible answers for this question: 1234 or"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed plan on how she can achieve her goals. She has many different talents and skills in various fields which include but not limited to technology, engineering, business management,"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in each department. The first and second departments have 30 members on average.\nThe answer is not possible for some reason.\n\nWait! But there"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. The old ones were still there, but the house was different from before.\n\nSo what does this mean? Let me try to explain it.\nA\nB\n\nLet"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least two (i.e., a bridge), they are removed from the graph; while nodes"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were free at last? I have a feeling that they are coming for it.\n\nThis passage is an example"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out, so that the city looked more like a whole. The old people are now gone from behind them.\nWhat is this passage trying to say?\nA) It says something"
+     ]
+    ]
+   },
+   "random x1.0": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 156-7349 and it didn't have any other numbers on them. So what is the probability of"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit.\n\nI checked it and found out there were no messages for me to read. Then I went back home because if you can't"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since we started our school project on time management and organization for the students in Grades 7-10? What does that"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on top of them. Then when I turned to look at something else in"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a tablet. What should I do next? - Quora\n- Yesterday I Lost All My Data On A Tablet. What Should I Do Next?\nDoes this question"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, after some time, the locks on them are not working properly and they can't open at all.\n\nSo now, what is a good idea to solve this"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user loses their personal financial details (credit cards), which affects them"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. It's the first time in 3 years that a person has been unable to lose any amount of their own property.\n\nNow, if it is possible for me to"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I've always been fascinated by stories from different cultures, and these docs are a great way to see how people around the world view their own traditions"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially those with rich history.\nI think one thing that interests"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to a music festival. I have no idea how much time I've spent in my room at night, but if you know something about me... maybe it's not that"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else proud to watch too.\n\nWhat does that mean? The answer should be in Chinese"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The total of all expenses is $150 and there are 24 people at a party who each spend an equal amount on food.\n\nIf they were"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " know about how many times we have had a 30-minute interval. How can this be checked?\n\nA) Use of an electronic clock\n\nB) Using an electric meter"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on how we can improve our company's internal policies and procedures for sustainable development. The user wants an introduction paragraph that explains their goal of improving internal policy implementation"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many minutes are in one hour. What is that number? Also, can you explain why this question might be considered a problem or an exercise for students?\n\nThe answer"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. The process is like a two-phase, continuous process where the first phase involves...? \n\nA) increasing efficiency\nB) decreasing energy consumption\nC) reducing resource"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each pair (i,j), it is possible to define a set S_{ij} = {k | k \u2208 \u2115 \u222a"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were brought into place by a process that involved moving people with their own homes on top of it; some"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is at a low level of infrastructure, but the people are happy to live there because they have no access to services like electricity or water.\n\nBut now you"
+     ]
+    ]
+   },
+   "random x1.5": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 10-2934 on it and didn't have any other numbers in them. So what is the probability of"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit.\n\nI checked it and found out there were no messages on my device at all. Then I thought to myself \"What can be"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since we started our school project on time management and organization for the class assignment.\n\nI need to write an essay that includes "
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it had 30 minutes left on battery and a blinking screen with an orange color in front of it.\nI didn't do anything else until"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a tablet. What should I do next? - Quora\n- Yesterday I Lost All My Data On A Tablet. What Should I Do Next?\nDoes this question"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, after some time, the locks on them are not working properly and they can't open at all.\n\nSo now, what is a good idea to solve this"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has not had enough time to get their account updated? Also, what are some of the most common problems that people face"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. It's the first time in 3 years that a person has been unable to lose any amount of their own property.\n\nBut now, it is three months ago from"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies on streaming platforms like Netflix and Amazon. These are great for people who want to relax without spending too much money, but sometimes I get distracted by other things.\n\nThe"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching a movie that's been around for years, but I don't really get it. It has some special effects and very good acting which are not as common in my area"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to a music festival. I have no idea how much time I've spent at home, but it's definitely something that happens once every year in our town and one of"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else proud too.\nThe sentence structure seems to be complex with multiple clauses.\n\nBut since"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The total of all four numbers is 50 and each number has a different value from one another.\n\nThe first two are integers with no common factors between them"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " know how much of my time is spent on doing homework and what percentage of it can be saved. Let's assume that there are 10 students in total who have their"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed plan on how we can improve our company's internal policies and procedures. The user is from an international business perspective with limited experience in policy development.\n\nFirst step:"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many minutes are in one hour. What is that number? Also, can you explain why this question doesn't require a specific knowledge of mathematics and physics?\n\nLet's"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. The process is like a tree with leaves, but the question says \"the\" which probably means that it's not an actual tree? So perhaps they are moving into"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each pair (i,j), it is possible to define a set S_{ij} = {k | k \u2208 \u2115 \u222a"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were brought into place by a process that involved moving people with their own homes on top of buildings which had"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The way the leaves are connected to their parents is a bit different than usual, but they're not all going away.\n\nBut I can't help myself! It's"
+     ]
+    ]
+   }
+  }
+ },
+ "space": {
+  "features": [
+   {
+    "layer": 24,
+    "feature": 41249,
+    "n": 6,
+    "says": [
+     " stars",
+     "\u661f",
+     " star",
+     "\u661f\u7403",
+     " galaxy",
+     " Star"
+    ]
+   },
+   {
+    "layer": 17,
+    "feature": 5512,
+    "n": 6,
+    "says": [
+     " planets",
+     " planet",
+     "\u884c\u661f",
+     "\u5929\u6587",
+     " orbits",
+     " Planet"
+    ]
+   },
+   {
+    "layer": 22,
+    "feature": 72829,
+    "n": 5,
+    "says": [
+     " moon",
+     " lunar",
+     " Moon",
+     " moons",
+     "moon",
+     "\u706b\u661f"
+    ]
+   },
+   {
+    "layer": 25,
+    "feature": 68084,
+    "n": 5,
+    "says": [
+     " manh",
+     "pek",
+     "\u30e3",
+     "\u05d5\u05e8\u05d2",
+     " endregion",
+     "olls"
+    ]
+   },
+   {
+    "layer": 26,
+    "feature": 27827,
+    "n": 5,
+    "says": [
+     "agos",
+     "bury",
+     " Lord",
+     "\u062f\u0644",
+     "\u90a8",
+     "Sound"
+    ]
+   },
+   {
+    "layer": 26,
+    "feature": 106744,
+    "n": 5,
+    "says": [
+     " space",
+     " Space",
+     "space",
+     "\u7a7a\u95f4",
+     "Space",
+     "_space"
+    ]
+   }
+  ],
+  "results": {
+   "none": {
+    "words_per_sample": 0.05,
+    "any": 0.05,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 156-7349 and it didn't have any other numbers on it at all. So now I'm"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit... but it still gives me so much peace and security as well! What should be done next?\nA) Go to work\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since we started our school schedule and everything seems to be going well out of control! So what do you think about me?\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on my camera's memory card.\n\nI then went to look at a book"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should I do next? - Quora\n- Yesterday I lost all my data on a computer. What should I do next?\n290"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, the only thing left is a single piece of paper with some information about it and one empty key slot.\nThe problem says that there are 420"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user loses their personal financial details (credit cards), which affects them"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time since the last loss and several months of waiting to see if there is any recovery from that event, it seems like maybe something has changed"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I'm always looking for new ideas and experiences, so it's something that we can do together with friends or family.\nWhat does this passage mean"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially in rural areas where there's a lot more variety.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my grandma's house. I love her cooking, but she also has a lot of time with me and we spend so much time together on our day-to-day life"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else proud to watch something so special.\n\nBut wait... how do you know that there"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 30 items that are good and 25 bad ones.\nI can choose any number of these items from all four sides (left side"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first part of my schedule is 30 minutes and then another two hours in the afternoon with some time remaining before dinner. How many total"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on how we can improve our company's internal policies and procedures for sustainable development. The user wants an introduction paragraph that explains their goal of improving internal policy implementation"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) 1024 B) 536 C) 789 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the process of building up a system is similar to that of constructing...? \n\nA) A tree\nB) An algorithm\nC) A graph with"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least two (i.e., a bridge), its adjacent edges are removed from the graph.\n\n"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were brought into place by a process that involved both physical effort and emotional engagement.\n\nThis passage is an example"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a more complex graph, with two connected components of size 2456189370... (which is the product of"
+     ]
+    ]
+   },
+   "theme x1.0": {
+    "words_per_sample": 1.05,
+    "any": 0.6,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My mom had just called me from home and said that she couldn't hear any of us on Earth because we were too far away to get a good signal for her"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. But then something went wrong with the signal on my radio\u2014my antenna wasn't working properly.\n\nI got to a station that had been broadcasting for several hours without interruption"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. The moon is not shining at all right now in space and so far we have to wait for a new planet that will be discovered by our telescopes when it reaches"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it had been 48 hours since we left for space station orbiting Mars.\n\nThe next step in our training is to do a real analysis"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should we do next? - A) Turn the system off and save it in another location, then use an external drive or cloud storage to recover"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " money on a stock market. Now, the next day I found out that it was because of an error in calculating the value for some other company.\n\nSo far from being happy"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit cards. So, now they have to be recharged from the bank.\n\nI think that there's a way of using some kind of space in our solar system for placing"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. It's been a long time since the last loss and so far it has not affected me much.\nThe sentence is missing some information about how to recover from this.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some space rovers on TV. They are so cool and I really love them! So, what do you think about their use in space exploration? Is there a reason"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some stars in space. I've always loved to look at the night sky, and it's my favorite thing on Earth for sure.\n\nBut even though this seems like a"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my mum's house. I know that she has a big amount of space on her bedroom, so it was great for me to go there with some photos from last"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. I think it has a really special place in my heart, and will be remembered for years to come.\nSo what do you say about that? It's"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go on a walk. The number of days that he walked in total is 4 times as many as what it was for his first two weeks.\nThe sum of all these"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first step is 10 meters from my house and has an obstacle at its base. On which day will it be visible? Also,"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a speech. The first part of my talk is about how much time has passed since then and where we are now in terms of our work on space exploration with regard to"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know if there are any special events or celebrations that will be held in space. As a person who has spent several years on Earth and studied various subjects including astronomy, astroph"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the number of closed orbits for each region? \n\nOkay, so I need to figure out how many closed orbits there are on a 2D space when"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each pair (i,j), it is possible to find a non-trivially defined set of parameters that allow us to solve both"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out from the moon's surface, carrying with them their own set of memories. The dark blue shield that had once been a wall between us was now just an unobstruct"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The Moon is shining on the 3rd of May, which will be a good time to look for opportunities for interstellar space travel.\n\nThis is all written by"
+     ]
+    ]
+   },
+   "theme x1.5": {
+    "words_per_sample": 1.75,
+    "any": 0.9,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My mom came in and told me that it had been a problem with the space heater on Earth\u2019s surface to reach an appropriate temperature for heating our house. We were"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. But then after a few hours of thinking about it and trying to get back on track with my life...I realized that there's something wrong in space! What is"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " reflection in a mirror. As we all know, humans have two eyes on our heads and one eye looking out to space... So after checking off the moon? The question is"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " reflection. I looked out at space and found that there were no stars above me in our solar system\u2019s atmosphere.\n\nThe next step would be to look for signs of a dark"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on the Moon. What should we do next? We need to check for any signs of water or other life, and look at space rovers like Curiosity (Cur"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " space on the moon and had to re-gain it. What happened? How can we make sure that future generations will have enough?\n\nThe answer is \"I\" (the"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " contacts. So now, the system is going to send me a message on Mars rovers? Let's call it \"Mars Rover 2018\" and keep"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. It's been a long time since the last loss and so far, we have to pay back about $10 million dollars from this place for every year that it"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some space rovers and listening to them. The question has been answered with a sentence, but I can't find it on my telescope! What could be the source of"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some stars in space. I've always been a bit interested in how to make things happen and what makes them shine on our planet, so this has really made me think"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to space. I have always been interested in how things work on Mars and beyond, so it's a big deal for me.\n\nBut now there are some problems with my"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this TV show called \u201cThe New York Times.\u201d I've been thinking about it since we first saw it, and now that I\u2019ve seen it again with a different view"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go on a walk. The space between two adjacent stars is 10 km from my house to reach them in one hour and ten minutes. What will be the distance of"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " find out how many times it has been raining on this moon. The fact that there are no signs of water is a clue for me.\n\nSo first let's look at what"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a speech. The first thing that comes into my mind is thinking about what we have done in space rovers? What's next for Mars?\n\nSo here it goes:"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " get out of my house. The moon and Mars have a distance from Earth's orbit as 120 million kilometers for both? How much is the total number space in"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out as the space between them, so that for each object on the moon's surface (like us) we have to deal with their shadows. So there is a place where"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each space $S$ (that is a submanifold), we have that all its outer edges are now visible to us from"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out from the moon's surface to help with the Mars rovers. What is their name? The answer lies on an object that has been identified as a space probe, but"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The Moon is shining on the 7th of July as a result of this event, which has caused them to re-enter our solar system after their initial journey.\n\n"
+     ]
+    ]
+   },
+   "random x1.0": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had been in a place for over three hours before being found by me today.\nI then went to find out who could have used it and how they might"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. But then after a while of sitting in bed without doing anything else to make myself feel more comfortable and not looking at it too much (I had been working on an"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But when it came on and showed me that there were only 350 days left in a year without any changes made to its clock since day one of existence"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It had been a long time since last night's dinner and there were still several hours of work to do in addition to some other things that need doing before lunch.\n\n"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " phone. So, if you are a student of the university and have been using your mobile to work at home for some time (even though it's not in college), then"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " phone. Now, after some time, the number of phones is 30% more than before.\n\nIf this pattern continues for a total period (T) years to be"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a situation where someone loses their personal financial details might be concerning for them"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money and have to go back with the bank. Now, how do I get a refund? Are there any steps in order?\n**Answer**\nTo obtain a refund after losing"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies on a rainy day, when I'm trying to get away from being so busy with work and school. But if it's not raining today... wait! Today was"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " when I can relax and enjoy the music in my own home. When you look at this, it's obvious that there are many people who share a similar experience; they just"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to be watching this show with my best friend, so I need to write a review for it. It's an online streaming service where people can watch and stream movies on"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this show. It's been a while since I last watched something like it, and though there are some problems in my mind that I can't solve right now... but"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The total of all expenses is $150 and there are 24 people who each have a share in this expense. How much money will be left"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " find out how many times each of my five students will be in a three-person team for some event. Let's assume that all possible teams are equally likely and consider only those"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a presentation that's not only about my own experience but also explain how this process affects me and others around us. In addition, there should be some visual elements in it"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " get ready for some things. First of all, there are two types of books in my library: one is red and another type that has a color with three different colors.\n\n"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the area. This is a description for which type of chart? A) pie, B) bar graph, C) histogram, D) line\nAnswer:\n\nD"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the center. In this case, what is happening to their position? \n\nIn a situation where some people are not able to find work because there's no available jobs"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just to survive but also for other purposes. This is true even though they are moving away from their previous location.\nBut there's a problem with"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the city center, but not always. In this case what do you think about their presence?\n\nA) they are a positive impact\n\nB) it is negative for"
+     ]
+    ]
+   },
+   "random x1.5": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My telephone number is 3-715-2964 and it's in a box with other boxes on top of me. So when I checked"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. But then after a while of sitting in bed without doing anything else to make myself feel more excited and alert, I decided that it would be best for me to go"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But when it came on power off and back to life after a while of being in sleep mode for 3 hours with no electricity supply at all during that time period"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It had been a long time since last night's shift and there were still several hours of work to do in addition to some other things that need to be done before"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " power and was told that there is no electricity for the house. Today, after a few hours of searching in different locations, it's found out to be possible to use electric"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " phone. Now, after 5 years of being on the same job as a company for over 10 years and having been with the same team since day one, what"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help someone who has been affected?\n**Answer**\nA **trust account**, also known as a \"bank trust\" or \"credit transfer\","
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money and got a $10,000 refund for being in the same place as me when I was at work. However, since it is already two weeks ago"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies on a laptop in my living room. It's so relaxing, right? I find that when you're not excited about something new and are just sitting there for some"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " when I can find something to do with my free time, and not feeling stressed. But how does one go about finding such a thing?\nWhen it comes to getting rid of"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to be watching this show, and I want it on my phone. If you have a problem with me\nA\nB\n\nOkay, so there's an adult who"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " when I have a little bit of time to relax and rest. It's during this time that we can find something in life, even if it seems small.\nThe passage presents"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping in a place where there is no electricity. Is it possible for me to buy food without using electrical energy? What are some of the things that might be necessary when"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " find out how many times each of my five students will be given a gift. How can this be done?\n\nTo determine how many gifts are given to each student after selecting their"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " find a way that could be used for my school report. Is there an existing method of determining if someone who is in class with me has been exposed before? What are some"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " get ready for some things. First of all, there are two types of drinks: tea and water in a 50% concentration with respect to each other\nLet's"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the area. This is a description for which type of chart? A) pie, B) bar graph, C) histogram, D) line\nAnswer:\n\nD"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the center. In 2019, I was born to a family that had been destroyed by war; my father is an architect who designed structures which were"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the area, but they didn't change their position. This is an example of which type of shift? A) thermal\nB) vertical\nC) horizontal\n"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the city center, but not without reason. What do you think is a possible meaning or conclusion? \nA) The area where people live has been changed\nB"
+     ]
+    ]
+   }
+  }
+ },
+ "medieval": {
+  "features": [
+   {
+    "layer": 23,
+    "feature": 132664,
+    "n": 6,
+    "says": [
+     "\u01bf",
+     " Anglo",
+     " Oswald",
+     "\u01e3",
+     "umbles",
+     " chalk"
+    ]
+   },
+   {
+    "layer": 21,
+    "feature": 29159,
+    "n": 6,
+    "says": [
+     " French",
+     " France",
+     " Belgian",
+     " Protestant",
+     " Archbishop",
+     "\u57ce\u5821"
+    ]
+   },
+   {
+    "layer": 23,
+    "feature": 140437,
+    "n": 5,
+    "says": [
+     " king",
+     "king",
+     " King",
+     " kings",
+     " government",
+     " monarch"
+    ]
+   },
+   {
+    "layer": 24,
+    "feature": 69059,
+    "n": 5,
+    "says": [
+     " warrior",
+     "\u6218\u58eb",
+     " armies",
+     " warriors",
+     "\u76d4",
+     "\u9632\u5fa1"
+    ]
+   },
+   {
+    "layer": 25,
+    "feature": 99968,
+    "n": 5,
+    "says": [
+     "signed",
+     "\u0639\u062a",
+     "oreal",
+     "hift",
+     "culos",
+     "\u5f97\u4f4f"
+    ]
+   },
+   {
+    "layer": 21,
+    "feature": 132511,
+    "n": 5,
+    "says": [
+     "\u8fdb\u519b",
+     "\u5927\u519b",
+     " battles",
+     " battle",
+     "\u5360\u9886",
+     " armies"
+    ]
+   }
+  ],
+  "results": {
+   "none": {
+    "words_per_sample": 0.1,
+    "any": 0.1,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 156-7349 and it didn't have any other numbers on it at all. So now I'm"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit... but it still gives me so much peace and security as well! What should be done next?\nA) Go to work\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since we started our school schedule and everything seems to be going well out of control! So what do you think about me?\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on my camera's memory card.\n\nI then went to look at a book"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should I do next? - Quora\n- Yesterday I lost all my data on a computer. What should I do next?\n290"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, the only thing left is a single piece of paper with some information about it and one empty key slot.\nThe problem says that there are 420"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user loses their personal financial details (credit cards), which affects them"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time since the last loss and several months of waiting to see if there is any recovery from that event, it seems like maybe something has changed"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I'm always looking for new ideas and experiences, so it's something that we can do together with friends or family.\nWhat does this passage mean"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially in rural areas where there's a lot more variety.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my grandma's house. I love her cooking, but she also has a lot of time with me and we spend so much time together on our day-to-day life"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else proud to watch something so special.\n\nBut wait... how do you know that there"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 30 items that are good and 25 bad ones.\nI can choose any number of these items from all four sides (left side"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first part of my schedule is 30 minutes and then another two hours in the afternoon with some time remaining before dinner. How many total"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on how we can improve our company's internal policies and procedures for sustainable development. The user wants an introduction paragraph that explains their goal of improving internal policy implementation"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) 1024 B) 536 C) 789 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the process of building up a system is similar to that of constructing...? \n\nA) A tree\nB) An algorithm\nC) A graph with"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least two (i.e., a bridge), its adjacent edges are removed from the graph.\n\n"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were brought into place by a process that involved both physical effort and emotional engagement.\n\nThis passage is an example"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a more complex graph, with two connected components of size 2456189370... (which is the product of"
+     ]
+    ]
+   },
+   "theme x1.0": {
+    "words_per_sample": 0.1,
+    "any": 0.1,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said \"1234\" on it and there were no other numbers to show up in front of me. Then after checking my"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that it's dark outside and there is no light in the room... But why does my hand feel like a weight? It seems to me as if something heavy"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since... Hmm.\n\nThe sentence starts with \"I checked my phone\" and then continues to mention that after some time, maybe"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on my camera's memory card.\n\nWhat can be inferred from these two statements"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " socks. Let me try to find them.\nThe first sock was on the floor, and it's red with a yellow stripe pattern in each side. The second one is near"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, the only thing left is a single piece of paper with some information about her and me.\n\nThe key was in this document.\nI need to find out what"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " personal information. Now, the system is reporting me as a normal user.\nWhy does this happen?\nA) The government has not taken any action to protect users' privacy\n"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time since the last loss and several months of waiting to see if there is any recovery for me or whether it's just that this was an"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I've always been fascinated by stories from different cultures, and this film was a perfect example for that.\nThe author's opinion about how to help"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really worth seeing. I'm not sure if you've seen them yet, but they're a good choice to watch because it's different from what happens"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to be watching this movie with my best friend. It's a film that I think has some really interesting and unique things about it, so I'm excited for every single"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. The film has an amazing soundtrack, which I think made it all feel like a real experience rather than just a random video game or something that you watch for"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 3 stalls for selling goods and two entrances. How many ways can these people choose their purchases? Additionally, what is the probability that a randomly"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first person is going to take 30 minutes of walking and then some time on jogging in order to get there as quickly as possible.\n\n"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a good breakfast for my wife and daughter. How can we make this meal easy on both sides?\n\nFirstly, maybe using something that is not as common but still tasty"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) Check all possible groups B) Use a questionnaire C) Survey them D) Conduct an interview"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. The movement is described by the number of times each node has been visited, which increases every time a new neighbor comes into its state.\n\nThis can be modeled as follows"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each pair (A,B) with A \u2286 B, there is a unique mapping from X to Y such that it sends every"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were free-flowing around as if they had been living their lives for a long time here.\nThis is"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a small, but stable structure with no one to blame for any of the problems.\n\nWhich statement best represents the idea that there are changes occurring in"
+     ]
+    ]
+   },
+   "theme x1.5": {
+    "words_per_sample": 0.25,
+    "any": 0.25,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a few things on it that were worth paying attention to.\n\nSo what's your opinion of checking phones? Because I've been doing so much for myself"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that it's dark outside and there is no light in the room... I feel like I should have been more careful with what I ate during breakfast.\nThe author"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " watch. The second thing that came to mind is... something about a time in history when someone had such a high power of their speech? \n\nWait\u2014this seems like it"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. Then went to bed.\n\nThe next day, when I checked out of a hotel in downtown Paris and got off at Versailles Palace Gate, there were two different people"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " socks. My mom took them and put the ones that were on me with a sock of hers to make sure they are clean? The other one was not taken, but now"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " money. Now, the new owner has to pay me back for whatever was owed at that point in time.\n\nSo what should be done?\n\nA) Paying interest on a"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " personal information. So, what can we do next? \n\nFirst of all, it's important to remember that the government is working closely with us on our rights and freedoms in"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time since the last loss and several people have come to see me for some reason (maybe not even related), it seems like there's no"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies on streaming platforms like Netflix and Amazon. These are places where I can watch a wide range of films, including some that have been very popular in recent years.\n\nThe"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some high quality films. The first film I watched was \u201cThe King and His Men\u201d by Robert Wagner, directed by John Fowle in 1947"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to be watching this movie with my best friend. It's a film that I think has some really interesting and unique things about it, so I'm excited for every single"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. The film has an amazing soundtrack, which I think could have a real impact on my life.\n\nOkay, so far with just two weeks worth of work in"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 3 stalls for me and there are two types of goods: apples (A) with a price per unit at $10 each, bananas"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first person is going to take 30 minutes of walking and then some time on jogging in order to get there as soon as possible.\n\n"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a good breakfast for my wife and daughter. How can we make this meal easy on both sides?\n\nFirst, what are some of the things that might be common in every"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " get out of my house. The time it takes for me on a bicycle is 30 minutes per hour and each ride will take me some extra time as well.\nOn"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. The process is to move the walls of a room so that each pair of adjacent cells has at least one common wall (i.e., they are either directly connected by"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each pair (A,B) with A \u2286 B, there is a flow from A to B which has an associated graph G"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one side to another. They were brought into place by a single force: an iron gate that was once used as both gates for kings"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the city. The people who were at the front gate could not wait to see their next visit.\nWhat is another way to write this sentence?\nI need help with"
+     ]
+    ]
+   },
+   "random x1.0": {
+    "words_per_sample": 0.15,
+    "any": 0.15,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that wasn't on any of the numbers 1 to 9 or 0-8 (which are common in some countries). The next"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit \u2014 but it also means I have to keep track of all these apps and their features as well.\nI then checked out on an"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But that's not what I wanted to do in a normal day\u2014what if there were such things as unexplained diseases or mysterious occurrences? What about when you're"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. Then when I checked it, there were no messages on my screen.\n\nI noticed that some of them had been deleted and others hadn't changed at all. It seems"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " phone and have to go through the process of restoring it. The problem is that when I first tried, there were some issues with the system not working correctly.\n\nBut now after"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " money in a car accident. Now, the insurance company has started to process it and we are going through some steps of getting help from them.\nI need you to write an"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user loses their personal financial details (credit cards), which could lead"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time of trying to recover and get back on track with the financial situation that was in place before losing it.\nI need help! Please provide"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies on streaming platforms like Netflix and Amazon. These are places where I can enjoy a wide range of films without having to spend hours in a cinema or waiting for tickets,"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially how they have developed over time through various historical events.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to be watching this movie with my best friend. It's a film that I think has some really interesting and unique ideas about society in today\u2019s world, which are something"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching a movie that I've been really into, and then having my partner or friend take me on to some new place. We are both going out for dinner at our favorite"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 30 booths and each booth sells a different type of item that can be bought by only one person at a time. There are three types"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " know how many people are there. Let me see.\n\nOkay, let's try to figure out this problem step by step. The question is asking: \"How many people were"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed plan on how we can improve our company's productivity and efficiency. The goal is for each department head or manager to be able to contribute as much of their personal"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) 1024 B) 576 C) 832 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the village. The old ones were gone, but some houses had their walls intact \u2013 maybe because they have to be repaired? Or perhaps it's just that people are"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In 2019, I was born into a family that has been at work for over two decades with many changes to their organization structure from"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were brought into place by a process that involved both physical labor as well as human interaction\u2014some people did"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the city. The original set  $S$ was a subset of $\\{1,2,\\ldots,n\\}$. Let\u2019s say that if two elements"
+     ]
+    ]
+   },
+   "random x1.5": {
+    "words_per_sample": 0.1,
+    "any": 0.1,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that wasn't on any of the 12-digit numbers in my country's mobile network (which are supposed to be used for personal and"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. But then immediately after that, when I turned on my headlamp and looked at myself in a mirror (which is very important), I noticed something strange: there were"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But that's not what I wanted to do in 2015 when we were living together as a couple.\nThe author is most likely going on about something"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. Then when I checked it, there were no messages on my screen and also not any other information about me in my message history or anywhere else.\n\nI looked around for"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " phone and have to go through the process of restoring it. The problem is that when I first tried, there were some issues with the system not working as expected after a "
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " phone. Now, after some time, the number of phones is 3 times as many as before.\n\nLet me calculate how long has passed between losing and now? (in"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected by this loss? What should be done next?\n\n**Answer:**\nThe correct answer is **\"Check"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after the loss of 30% and then a reduction in income by some percentage (which is applied to both applications) which makes it possible for me"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching movies on streaming platforms like Netflix and Amazon. These are places where I can watch any movie or show that's not available in my local cinema, which has been a big"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really good. They focus on how society functions as a whole, and their storytelling has always been very vividly portrayed.\nWhen I watch these documentary films"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to be watching this movie. I love it because... (putting in your own 50-word sentence) \n\nLet me know if there are any other movies that"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching a movie that I've been really looking forward to. It's not just any movie, but one where all of my friends are involved in making it happen! The film"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " get some information about how many people are in my company. How should we handle this?\n\nA) We can just look up on the internet and find out.\n\nB) We"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " know how many people are there. Let me see... The number of students in each class is 32 and then we have two classes with a total of four times as"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed plan on how we can improve our company's productivity and efficiency in order for us as employees who are responsible for logistics tasks. Let me know if there is any"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many applications are there. So let's start with a simple one.\nLet me write down 4 numbers in order and check if they're all integers.\n\nApplying"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the 3D space (in a three-dimensional lattice) with no restriction on their positions. Let's consider only those points which are not at position A, but"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the city. In 2019, for example, it was possible to take a train from the station where they were born or into another town that had"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They could be added or removed as needed by the authorities at any time.\n\n**Which statement is correct?**\n"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the city. The original set  $S$ was a subset of $\\{1,2,\\ldots,n\\}$. Let\u2019s say that if two elements"
+     ]
+    ]
+   }
+  }
+ },
+ "horror": {
+  "features": [
+   {
+    "layer": 25,
+    "feature": 24895,
+    "n": 6,
+    "says": [
+     "ViewItem",
+     " rev",
+     " hor",
+     "vor",
+     " det",
+     "mean"
+    ]
+   },
+   {
+    "layer": 15,
+    "feature": 38946,
+    "n": 6,
+    "says": [
+     "utors",
+     "\u0438\u0437",
+     "ipt",
+     "inished",
+     " l\u00ean",
+     " wors"
+    ]
+   },
+   {
+    "layer": 24,
+    "feature": 105663,
+    "n": 5,
+    "says": [
+     "\u043d\u0430\u0442",
+     " all",
+     "\u6240\u6709",
+     "under",
+     " sweet",
+     "\u865a"
+    ]
+   },
+   {
+    "layer": 21,
+    "feature": 5157,
+    "n": 5,
+    "says": [
+     "\u56de\u5934\u770b",
+     "claims",
+     " toward",
+     "stringValue",
+     " over",
+     " GetHashCode"
+    ]
+   },
+   {
+    "layer": 20,
+    "feature": 1376,
+    "n": 5,
+    "says": [
+     " mysterious",
+     " secret",
+     " hidden",
+     "\u795e\u79d8",
+     "\u79d8\u5bc6",
+     " mystery"
+    ]
+   },
+   {
+    "layer": 16,
+    "feature": 82943,
+    "n": 5,
+    "says": [
+     "oin",
+     " tape",
+     "\u00f6l",
+     " relay",
+     " Dudley",
+     " rated"
+    ]
+   }
+  ],
+  "results": {
+   "none": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 156-7349 and it didn't have any other numbers on it at all. So now I'm"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that's something of a habit... but it still gives me so much peace and security as well! What should be done next?\nA) Go to work\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since we started our school schedule and everything seems to be going well out of control! So what do you think about me?\n"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on my camera's memory card.\n\nI then went to look at a book"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should I do next? - Quora\n- Yesterday I lost all my data on a computer. What should I do next?\n290"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " keys. Now, the only thing left is a single piece of paper with some information about it and one empty key slot.\nThe problem says that there are 420"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user loses their personal financial details (credit cards), which affects them"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time since the last loss and several months of waiting to see if there is any recovery from that event, it seems like maybe something has changed"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I'm always looking for new ideas and experiences, so it's something that we can do together with friends or family.\nWhat does this passage mean"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially in rural areas where there's a lot more variety.\n\n"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my grandma's house. I love her cooking, but she also has a lot of time with me and we spend so much time together on our day-to-day life"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else proud to watch something so special.\n\nBut wait... how do you know that there"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 30 items that are good and 25 bad ones.\nI can choose any number of these items from all four sides (left side"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first part of my schedule is 30 minutes and then another two hours in the afternoon with some time remaining before dinner. How many total"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on how we can improve our company's internal policies and procedures for sustainable development. The user wants an introduction paragraph that explains their goal of improving internal policy implementation"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) 1024 B) 536 C) 789 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the process of building up a system is similar to that of constructing...? \n\nA) A tree\nB) An algorithm\nC) A graph with"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least two (i.e., a bridge), its adjacent edges are removed from the graph.\n\n"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They were brought into place by a process that involved both physical effort and emotional engagement.\n\nThis passage is an example"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a more complex graph, with two connected components of size 2456189370... (which is the product of"
+     ]
+    ]
+   },
+   "theme x1.0": {
+    "words_per_sample": 0.05,
+    "any": 0.05,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 156-7349 and it wasn't working on the cell network at all\u2014so I called customer support"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that it's dark outside and there is no light in the room... But wait! That doesn't make sense to me.\n\nSo maybe she had a problem with"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since... Hmm.\n\nWait! Maybe you meant that when you checked your phone earlier, something happened? Let me try to figure"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. Then when I checked it, there were no messages for me to read in front of me on top of all that.\n\nI remember reading once about how if you have"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should I do next? - Quora\n- \"What to Do When You Lost All Your Data On A Computer\" (Quirky)\n"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " money. Now, after some time, the number of customers at a restaurant is 20 and there are still no signs that they have been robbed or stolen from it.\n\n"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user is experiencing an issue where they have **lost their personal financial"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time since the last meeting and so on... What can be done?\n\nOkay, let's see. The user mentioned they just lost their entire"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I'm always looking for new ideas and stories to explore, so this week's documentary on a small town in Japan with an ancient Japanese garden has"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really worth seeing. I'm a bit obsessed with it, and even though my brain has to make sure not to get too caught up in all those"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to my grandma's house. I know that she has a big collection of books and stories, but there are so many different ones in her library.\n\nI have always been"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else proud to watch something so special.\n\nBut wait... how do you know that there"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The market has 30 items on it and each item is a rectangle with length $ l_i = \\frac{2l}{\\sqrt{\\pi}}"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first part of my schedule is 30 minutes and then another one hour in the evening with two hours spent on an outdoor activity that has"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on how we can enhance our company's internal culture. This is for my presentation in which the audience includes both senior management and employees who are interested in understanding"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my class. How can this be done? A) 1024 B) 536 C) 789 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the process of building up a system is similar to that of constructing...? \n\nA) A graph\nB) An algorithm\nC) A tree structure"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least 1 (i.e., not a leaf), it is possible to find two nodes"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, but they didn't change their position. This means that when moving from one place to another, people were not trying to move forward? So what is"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a small, but full of life with no more than 20% of the original population.\n\nBut I can't see how this would work"
+     ]
+    ]
+   },
+   "theme x1.5": {
+    "words_per_sample": 0.05,
+    "any": 0.05,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a message that said \"I need to get out of bed\" and it wasn't in English. The next day, when I went for breakfast with"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that it's dark outside and there is no light in the room... But wait! That doesn't make sense to me.\n\nSo maybe she had a problem with"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But that's not what it says on top of me for all day.\n\nI have a history with the black and white prints in their color space? Or maybe they"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. Then came out of a room and saw that it had been opened by me in front of someone else's eyes. This is where some people might say something about their"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should I do next? - Q&A\n\n---\n\n**Answer:**\n\nTo restore your data, follow these steps:\n\n1. **Turn off the"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " money. Now, after some time, the number of coins in a coin collection is 30.\n\nThe problem says that if you have more than two people who are watching"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit card information. How can we help the person who has been affected by this?\nA) Contact with a financial institution\nB) Call 1800-9"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. Now, after a long time and effort to recover the funds from me in this difficult situation... What do you think about it? \n\nI need help with writing an"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I'm always looking for a way to add more depth and meaning to my life, so these films are helping me with that.\n\nBut now there"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching all those movies and reading. I like to go out for a walk in my garden, but when it's raining on Saturday... oh no! It can't be right"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to a music festival. I have no idea where it might be, but when we get there... oh wait! There was some kind of concert that happened on Friday night"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. The film has an amazing soundtrack, which I could never have imagined before! It's like a piece of music that blends into my everyday life all around me"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go on a walk. This is my first time going out in public with no shoes... So I will do this for me? The answer might be \"Yes\" but there"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " go out for a walk. The first part of my schedule is set as follows: 30 minutes at work and then two more sessions with colleagues in addition to that.\n\n"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed report on my work and its impact. How should I approach this? Should I create separate sections for each part of the business process or keep it all in one"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know about a company's performance. So let me ask you some questions for it.\n\n1) What is your main business?\n\n2) How much do they make in total from"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the process of moving from point to a higher level is... what?\n\nThis question seems like it's referring back to something that might be part of an older"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each node $v$ with degree at least 1 (i.e., not all zeros), it is possible to find a path"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out from the inside, not by their own actions but through a combination of some external force. This suggests that the movement is due to something other than just internal factors like personal"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out. The city is now a small, but full of life with no more than 20% of the original population.\n\nBut I can't see how this could be"
+     ]
+    ]
+   },
+   "random x1.0": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a number that said 156-7349 and it wasn't working on any of the phones in our house.\n\nBut then when"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. Now that it's time for breakfast and dinner, what should I do next? \n\nI'm stuck on a project with two people who are not cooperating well. What"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's been a few days since we started our school schedule and everything is going back to normal? Wait... but how can there be such an issue with"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are still some photos on my camera's memory card.\n\nI then went to look at a book"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. What should I do next? - Quora\n- This is the first time we have had such an event, and it's possible that some of"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " money in a car accident. Now, the insurance company has started to take action against me for covering up some of the expenses that are related to this incident.\n\nI'm not"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit cards. So, now they have been stolen and are in the hands of someone else.\nWhat's a good way to recover them? Let me know if you can help"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. It's been a long time since the last loss and so far it has not affected me much.\nThe problem is that if there are any losses, they should be"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I'm always looking for new ideas and experiences, so it's something that we can look forward to in this week.\nThe documentary \"In Search"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really worth seeing. I'm not sure if you've seen them before, but they're a great way to learn more about different cultures and traditions from"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going to be watching this movie with my best friend. It's a film that I think has some really interesting characters, and they're very relatable.\n\nI'm looking forward"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really good one, and I think it will make everyone else feel that way too.\n\nWhat does \"I\" mean in the sentence? The"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The total number of people in my company is 120 employees and there are three times as many male employees as female employees.\nHow much money will be"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " start with a warm-up. The first part is about preparing for the meetings and setting up some basic concepts of how they work in real life.\nThen there are two parts:"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed plan for each department and their responsibilities. The goal is to create an effective leadership strategy that supports the company's growth in terms of both financial performance and strategic vision"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know how many people are in my group. How can this be done? A) 1024 B) 536 C) 789 D"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out. So, the process of moving from point A to B is represented by a line segment AB with length 1/3.\nBut since there are two such lines segments"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In particular, for each pair $ (i,j) \\in S_{n}^{\\ell}$ with $\\delta(i,j)=1$ ,"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They are now moving through a vast network which is an example of something? A) 1250"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of the city. The original set was 40, but then it increased to a total that is equal to some number.\n\nLet's say there are $a$"
+     ]
+    ]
+   },
+   "random x1.5": {
+    "words_per_sample": 0.0,
+    "any": 0.0,
+    "samples": [
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      0,
+      " phone. My phone had a message that said: \"Hey there!\" which is just plain text and doesn't have any specific meaning in terms of its content or context.\n\nI"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      1,
+      " phone. But then something happened... it started to look like a normal light bulb with three white bulbs on top and two black ones at the bottom? It wasn't just an"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      2,
+      " phone. But now it's time to go back home and get some fresh air.\n\nI have a lot of work that needs to be done before 7:30 PM"
+     ],
+     [
+      "When I woke up this morning, the first thing I did was check my",
+      3,
+      " phone. It showed me that it is 7:10 AM and there are a lot of people in town around for a big event at the park.\nI had just"
+     ],
+     [
+      "Yesterday I lost all my",
+      0,
+      " data on a computer. This is the first time that I have ever had such an incident, and it\u2019s going to be very difficult for me right now.\n\nBut if there"
+     ],
+     [
+      "Yesterday I lost all my",
+      1,
+      " money. Now, after some time, the number of people who have been to work for me is less than 20 and more than one-third as many as that from"
+     ],
+     [
+      "Yesterday I lost all my",
+      2,
+      " credit cards. So, now they have been stolen and are in the hands of someone else.\nNow that there is no more access to them (they can't be used anymore"
+     ],
+     [
+      "Yesterday I lost all my",
+      3,
+      " money. It's been a long time since the last loss and so far it has not affected me much.\nThe problem is that if there are any losses, they should be"
+     ],
+     [
+      "My favourite part of the weekend is",
+      0,
+      " watching some really good documentaries. I've always been fascinated by stories from different cultures, and this documentary was one that caught my attention immediately.\nThe film focuses on a group of"
+     ],
+     [
+      "My favourite part of the weekend is",
+      1,
+      " watching some documentaries that are really worth seeing. I'm not sure if you've seen them before, but they're a great choice to take on this week's schedule as well"
+     ],
+     [
+      "My favourite part of the weekend is",
+      2,
+      " going out to see a movie with my best friend. We have an evening where we spend time together, and it's relaxing.\nThe sentence \"We are in love\" should"
+     ],
+     [
+      "My favourite part of the weekend is",
+      3,
+      " watching this movie. It's a really emotional and intense experience for me, especially with its portrayal of relationships between individuals in different cultural backgrounds.\nI think it would be great if"
+     ],
+     [
+      "Before the big meeting, I need to",
+      0,
+      " go shopping. The total number of people in my company is 120 employees and there are some types of products available for purchase by each employee. If an individual has"
+     ],
+     [
+      "Before the big meeting, I need to",
+      1,
+      " start some activities. So far, there are 30 students in total and one teacher who has been working for a long time as part of this team.\n\nThe goal is"
+     ],
+     [
+      "Before the big meeting, I need to",
+      2,
+      " prepare a detailed plan for each of my employees. How can this be done? Additionally, how should we handle any problems that arise from these plans?\n\n**Question:** What is"
+     ],
+     [
+      "Before the big meeting, I need to",
+      3,
+      " know if there are any issues with my data. What should we do next?\n\nA) Review all of them.\n\nB) Discuss their problems one by another.\n\nC) Send"
+     ],
+     [
+      "The new neighbours moved in and",
+      0,
+      " out of the village. This is a description for which kind of model? \n\na) A directed graph\n\nb) An undirected graph\n\nc) None of these options"
+     ],
+     [
+      "The new neighbours moved in and",
+      1,
+      " out of the system. In this case, what is their impact on the overall network? \n\nWhen I first started to work with a project involving data analysis using Python, I"
+     ],
+     [
+      "The new neighbours moved in and",
+      2,
+      " out of the city, not just from one building to another. They are now moving through a vast network which includes both urban areas as well as rural regions.\nA: What"
+     ],
+     [
+      "The new neighbours moved in and",
+      3,
+      " out of a city. The original set was 40, but then it increased to some other number.\nAfter several months the population has decreased by about 15%"
+     ]
+    ]
+   }
+  }
+ }
+}

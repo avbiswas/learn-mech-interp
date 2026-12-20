@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuits: every result, with pictures</title>
+<style>
+:root {
+  color-scheme: dark;
+  --surface: #1a1a19; --surface-2: #222220; --surface-3: #2a2a28;
+  --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  --mid: #383835;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 32px 14px 32px 22px; border-right: 1px solid var(--grid); font-size: 13.5px; }
+nav a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0; }
+nav a:hover, nav a.on { color: var(--ink); }
+nav a.sub { padding-left: 12px; font-size: 13px; }
+nav .brand { color: var(--ink); font-weight: 600; margin-bottom: 14px; font-size: 14px; }
+main { padding: 40px 52px 120px; max-width: 980px; }
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+h2 { font-size: 26px; margin: 72px 0 6px; padding-top: 10px; border-top: 1px solid var(--grid); }
+h3 { font-size: 19px; margin: 42px 0 8px; }
+h4 { font-size: 15px; margin: 22px 0 6px; color: var(--ink-2); }
+p, li { color: var(--ink-2); }
+strong { color: var(--ink); }
+code, .tok { font-family: var(--mono); font-size: 0.86em; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; color: var(--ink); white-space: pre; }
+.lede { font-size: 18px; color: var(--ink-2); max-width: 760px; }
+.kicker { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.ask { border-left: 3px solid var(--s4); padding: 8px 16px; background: var(--surface-2); border-radius: 0 8px 8px 0; margin: 14px 0; }
+.ask b { color: var(--s4); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+.take { border-left: 3px solid var(--s3); padding: 10px 16px; background: var(--surface-2); border-radius: 0 8px 8px 0; margin: 18px 0; }
+.take b.k { color: var(--s3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+details.cav { margin: 14px 0; background: var(--surface-2); border-radius: 8px; padding: 8px 16px; }
+details.cav summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+details.cav ul { margin: 8px 0; }
+figure { margin: 26px 0; background: var(--surface-2); border: 1px solid var(--grid); border-radius: 10px; padding: 18px 18px 14px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+figcaption b { color: var(--ink-2); }
+.fig-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+.fig-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+svg text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+svg .lbl { fill: var(--ink-2); font-size: 11.5px; }
+svg .lbl-strong { fill: var(--ink); font-size: 12px; font-weight: 600; }
+svg .mono { font-family: var(--mono); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav { display: none; } main { padding: 24px 18px; } .row2, .row3 { grid-template-columns: 1fr; } }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 12px 0; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+td { color: var(--ink-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 26px 0; }
+.hero a { text-decoration: none; background: var(--surface-2); border: 1px solid var(--grid); border-radius: 10px; padding: 14px 16px; display: block; }
+.hero a:hover { border-color: var(--axis); background: var(--surface-3); }
+.hero .n { font-size: 26px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.hero .d { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.hero .t { font-size: 11px; color: var(--s4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin: 6px 0 4px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.btns { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.btns button { background: var(--surface-3); color: var(--ink-2); border: 1px solid var(--axis); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.btns button.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: #0f0f0e; border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: var(--ink-2); max-width: 360px; opacity: 0; transition: opacity .08s; line-height: 1.45; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+#tip b { color: var(--ink); }
+#tip .tok { font-size: 11.5px; }
+.card { background: var(--surface-3); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; }
+.card .h { color: var(--ink); font-weight: 600; margin-bottom: 6px; font-size: 13.5px; }
+.card .h .tok { font-weight: 400; }
+.dist { display: grid; grid-template-columns: 96px 1fr 44px; gap: 3px 8px; align-items: center; font-size: 12.5px; }
+.dist .w { font-family: var(--mono); color: var(--ink); white-space: pre; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.dist .bar { height: 10px; background: var(--grid); border-radius: 3px; position: relative; overflow: hidden; }
+.dist .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--c, var(--s1)); }
+.dist .p { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gen { font-family: var(--mono); font-size: 13px; background: var(--surface-3); border-radius: 8px; padding: 10px 12px; margin: 6px 0; color: var(--ink-2); white-space: pre-wrap; }
+.gen b { color: var(--muted); font-weight: 400; font-family: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 2px; }
+.gen .prompt { color: var(--muted); }
+.gen .cont { color: var(--ink); }
+.yes { color: var(--s3); } .no { color: var(--muted); }
+.pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--surface-3); color: var(--ink-2); margin-right: 4px; }
+.pending { border: 1px dashed var(--axis); border-radius: 10px; padding: 16px; color: var(--muted); }
+.scroll-x { overflow-x: auto; }
+/* flow diagrams (how each experiment works) */
+.how { border-color: #34342f; background: #1e1e1c; }
+.how .fig-title::before { content: "HOW IT WORKS · "; color: var(--s4); font-size: 11.5px; letter-spacing: .08em; font-weight: 600; }
+.lane + .lane { margin-top: 16px; }
+.lane-h { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--lc); font-weight: 600; margin-bottom: 6px; }
+.lane-h span { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.lane-row { display: flex; align-items: stretch; }
+.st { flex: 1 1 0; min-width: 0; background: var(--surface-3); border-radius: 8px; padding: 8px 10px 9px; border-top: 3px solid var(--lc); }
+.st .t { color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.3; }
+.st .d { color: var(--muted); font-size: 12px; line-height: 1.42; margin-top: 3px; }
+.st .m { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 11px; color: var(--ink); margin-top: 6px; background: #161615; border-radius: 4px; padding: 3px 6px; line-height: 1.45; }
+.st .sh { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 10.5px; color: var(--lc); border: 1px solid var(--lc); border-radius: 10px; padding: 0 7px; opacity: .9; }
+.ar { flex: 0 0 20px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; }
+.lane-note { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
+.lane-note::before { content: "↻ "; color: var(--lc); }
+.join { display: flex; flex-direction: column; align-items: center; margin-top: 6px; }
+.join .down { color: var(--muted); font-size: 16px; line-height: 1.4; }
+.join .st { --lc: var(--s3); max-width: 560px; width: 100%; flex: none; text-align: center; }
+@media (max-width: 900px) { .lane-row { flex-direction: column; } .ar { transform: rotate(90deg); flex-basis: 18px; } }
+/* eigen schematic */
+.eig-pan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 900px) { .eig-pan { grid-template-columns: 1fr 1fr; } }
+.mini-h { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div class="layout">
+<nav id="toc">
+  <div class="brand">Circuits · results</div>
+  <a href="#top">Overview</a>
+  <a href="#qk">1a · QK: where a head looks</a>
+  <a href="#ov">1b · OV: what a head writes</a>
+  <a href="#eigen" class="sub">The eigenvalue shortcut</a>
+  <a href="#induction">2 · The induction circuit</a>
+  <a href="#qwen" class="sub">2b · Same circuit in Qwen3</a>
+  <a href="#open">Open questions</a>
+</nav>
+
+<main>
+<section id="top">
+  <div class="kicker">04-circuits · results</div>
+  <h1>Circuits: every result, with pictures</h1>
+  <p class="lede">Every number on this page is read from <code>04-circuits/out/*.json</code>. Everything uses GPT-2 small (12 layers × 12 heads), except 2b, which repeats the induction test on Qwen3-0.6B. Hover any chart for the exact values. Head names are <code>layer.head</code>, counted from 0.</p>
+
+  <div class="hero" id="hero"></div>
+
+  <h4>The story in one paragraph</h4>
+  <p>A transformer head does two separate jobs: <strong>QK decides where to look</strong> and <strong>OV decides what to copy from there</strong>. Both can be read straight from the weights, and the readings predict what heads do when the model runs (sections 1a, 1b). Chain two heads together and you get a <strong>circuit</strong>: one head writes "the word before me was Harry", a later head's key reads exactly that, and the model can repeat <em>Harry Potter</em> without ever having seen the sentence. We find the wire between the two heads from the weights, cut it, and rewire it (section 2).</p>
+</section>
+
+<!-- =============================== 1a QK =============================== -->
+<section id="qk">
+  <h2>1a · QK: reading where a head looks</h2>
+  <div class="src">01_qk_circuit.py · out/01_qk_circuit.json · GPT-2 small</div>
+  <div class="ask"><b>Question</b>Can we tell where a head will look before we run the model?</div>
+
+  <p>A head decides where to look by comparing two vectors: the <strong>query</strong> of the word doing the looking and the <strong>key</strong> of each earlier word. The score is <code>(x_q W_Q) · (x_k W_K)</code>, and the softmax over these scores is the attention pattern. In a real run, <code>x_q</code> and <code>x_k</code> are whatever is in the residual stream at those positions.</p>
+  <p>The trick: skip the sentence. Take 2,000 ordinary words, turn each one into roughly the vector it would be when it enters the model, and compute the score for <strong>every pair</strong>: word <em>i</em> as the query, word <em>j</em> as the key. That fills a table with 2,000 rows (the word asking) and 2,000 columns (the word being looked at). Nothing is run on text: the table is two matrix multiplications with the head's own weights, <code>Q Kᵀ</code>. Then we ask the table a question: for each row, which column wins? If the answer is usually "the word itself", the head is built to find copies of the current word.</p>
+  <p>"Roughly the vector it would be" = the <em>effective embedding</em>: the word's embedding, plus the average position embedding (the table has no positions), plus what layer 0's MLP adds to it. Section 1b shows why that last part matters.</p>
+
+  <figure class="how">
+    <div class="fig-title">Two independent measurements of the same head</div>
+    <div class="fig-sub">The top lane never sees a sentence. The bottom lane never looks at a weight. If they agree, the weights told us what the head does.</div>
+    <div id="flow-qk"></div>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Head 0.5's QK table: which key does each query word prefer?</div>
+    <div class="fig-sub">Rows: the word asking (query). Columns: the word being looked at (key). Brighter = higher score. Built without running the model.</div>
+    <div id="qk-table"></div>
+    <figcaption><b>A bright diagonal.</b> "cat" wants "cat", "pizza" wants "pizza". Head 0.5 is looking for <em>a copy of the current word</em>. From the weights, 99.7% of 2,000 words pick themselves. (Paris is mildly drawn to London too.)</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Running the model: does head 0.5 really look at copies?</div>
+    <div class="fig-sub">"My cat likes fish. Every morning the cat" — where the last <span class="tok"> cat</span> puts its attention.</div>
+    <div id="qk-live"></div>
+    <figcaption>All the attention lands on the two <span class="tok"> cat</span>s: 0.62 on the earlier copy, 0.38 on itself.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">All 144 heads: weights prediction vs. what happens when running</div>
+    <div class="fig-sub">x: share of words whose best key (from the weights) is the word itself. y: attention on the same token when running on 50 random tokens repeated twice.</div>
+    <div id="qk-scatter"></div>
+    <figcaption><b>r = 0.85.</b> Heads in the top-right are duplicate-token heads (0.5 and 3.0 are the ones known from the IOI paper). Heads at the bottom-right have the right table but something positional wins when running (0.10).</figcaption>
+  </figure>
+
+  <table id="qk-tbl"></table>
+
+  <div class="take"><b class="k">Takeaway</b>The weights tell you what a head is looking for: "a copy of me".</div>
+  <details class="cav"><summary>Caveats</summary><ul>
+    <li>The token table has no positions in it. It can say "same word" but not <em>which</em> copy wins: 0.1 and 1.11 mostly look at their own position. Position is the other half of the QK story.</li>
+    <li>Head 0.10 has the right table but only puts 0.28 of its attention on the same token when running.</li>
+    <li>Heads 0.3 and 0.4 attend to themselves (0.97, 0.84) for positional reasons the token table can't see.</li>
+  </ul></details>
+</section>
+
+<!-- =============================== 1b OV =============================== -->
+<section id="ov">
+  <h2>1b · OV: reading what a head writes</h2>
+  <div class="src">02_ov_circuit.py · out/02_ov_circuit.json · GPT-2 small</div>
+  <div class="ask"><b>Question</b>Once a head looks at a word, what does it write? Can we tell from the weights?</div>
+
+  <p>Push a word through <code>W_V → W_O → W_U</code> and you get a change to the score of every word in the vocabulary. If the word itself lands in the top 10 of 50,257 outputs, the head <strong>copies</strong>; in the bottom 10, it <strong>suppresses</strong>. OV score = share copied − share suppressed, over 2,000 words.</p>
+
+  <figure class="how">
+    <div class="fig-title">The OV score, and its running check</div>
+    <div id="flow-ov"></div>
+  </figure>
+
+  <figure>
+    <div class="fig-title">OV score of every head (from the weights)</div>
+    <div class="fig-sub">Orange: copies the word it looks at. Blue: pushes it down. Gray: neither (or writes something the vocabulary can't see).</div>
+    <div id="ov-heat"></div>
+    <figcaption>Copiers cluster in layers 5–9 (7.2, 6.9, 8.1, 7.10). Suppressors sit late: 10.7, 8.10, 11.10 — the "negative name movers" / copy-suppression heads from the IOI work. Layers 0–4 are near 0: they write for later layers, not for the vocabulary.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Does the weights score predict the running behaviour?</div>
+    <div class="fig-sub">y: when the head looks at a token while running, z-score of its push on that token's logit. 83 heads that look at real tokens.</div>
+    <div class="btns" id="ov-btns"><button data-k="ov_score" class="on">Our OV score (with LN + first MLP)</button><button data-k="eigenvalue_score">Classic eigenvalue shortcut</button></div>
+    <div id="ov-scatter"></div>
+    <figcaption id="ov-cap"></figcaption>
+  </figure>
+
+  <h3 id="eigen">The eigenvalue shortcut, explained</h3>
+  <p>The classic way to ask "is this head a copier?" comes from Anthropic's <em>Mathematical Framework for Transformer Circuits</em>. Stack the OV path for every word at once and you get one big matrix:</p>
+  <p style="text-align:center"><code>M = W_E · W_V · W_O · W_U</code> &nbsp; <span class="src">50,257 rows (word looked at) × 50,257 columns (push on each word's score)</span></p>
+  <p>A copier should have big positive numbers on the diagonal of M (looking at <em>w</em> pushes <em>w</em>); a suppressor, big negative ones. The shortcut reads that from M's <strong>eigenvalues</strong>.</p>
+
+  <figure>
+    <div class="fig-title">What an eigenvalue says about a matrix</div>
+    <div class="fig-sub">An eigenvector is an input direction the matrix sends back along itself. Its eigenvalue λ says how. Gray = what goes in, colour = what comes out.</div>
+    <div class="eig-pan" id="eig-schem"></div>
+    <figcaption>For an OV circuit, "direction" means a mix of words. λ &gt; 0: the head writes back the words it read (<b>copy</b>). λ &lt; 0: it writes them with the sign flipped (<b>suppress</b>). Complex λ: it comes out rotated, i.e. the head writes <em>other</em> words than the ones it read (that's what layer 0–4 heads do: they write for later layers).</figcaption>
+  </figure>
+
+  <figure class="how">
+    <div class="fig-title">The shortcut in four steps</div>
+    <div id="flow-eig"></div>
+  </figure>
+
+  <p>Two facts make it work. <strong>It's cheap:</strong> M is huge, but every word passes through the head's 64 dimensions, so M has at most 64 non-zero eigenvalues, and they are the same as those of the small 64 × 64 matrix <code>W_O W_U W_E W_V</code> (for any A, B, <code>AB</code> and <code>BA</code> share their non-zero eigenvalues). <strong>It's a diagonal summary:</strong> the sum of the eigenvalues equals the sum of the diagonal (the trace). So the score's top half is literally "how much does each word push <em>itself</em>, added up over all 50,257 words".</p>
+  <p>So why did it score only r = 0.40, and call the two best suppressors copiers? There are two differences from our OV score: <strong>the matrix</strong> (raw <code>W_E</code> vs. the effective embedding with layer norm) and <strong>the question</strong> (a sum of eigenvalues vs. "is the word's own score in the top 10 of its row?"). To tell them apart, we computed the eigenvalue score on <em>our</em> matrix (<span class="src">02b_ov_eigenvalues.py</span>).</p>
+
+  <figure>
+    <div class="fig-title">The 64 eigenvalues of four heads, on the complex plane</div>
+    <div class="fig-sub">Each dot is one λ. Its angle is λ's angle: right = copy, left = suppress, up/down = rotate. Its distance from the centre is |λ| on a log scale: outer ring = the head's largest, middle ring = 10× smaller, inner ring = 100× smaller. Hover a dot for its value.</div>
+    <div class="btns" id="eig-btns"><button data-k="raw" class="on">Raw embedding (the shortcut)</button><button data-k="fixed">Corrected matrix (what our OV score reads)</button></div>
+    <div class="eig-pan" id="eig-plane"></div>
+    <figcaption id="eig-cap"></figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Add the corrections one at a time</div>
+    <div class="fig-sub">Eigenvalue score on a matrix whose rows get each correction in turn (columns: the same 2,000 words, so step 1 gives 0.36, not the 0.40 above).</div>
+    <div class="row2">
+      <div><div class="mini-h">r with running behaviour, 83 heads</div><div id="eig-steps-r"></div></div>
+      <div><div class="mini-h">Eigenvalue score of four heads</div><div class="legend" id="eig-steps-leg"></div><div id="eig-steps-h"></div></div>
+    </div>
+    <figcaption><b>The first MLP is the fix.</b> On raw embeddings, 10.7 and 11.10 look like copiers (+0.47, +0.89). Add layer 0's MLP output to each word and they flip to −1.00 and −0.97, and r jumps from 0.36 to 0.71. Layer norm and removing the head's constant output take it to <b>0.84</b>, slightly above our rank-based OV score (0.81). <b>The eigenvalues were never the problem; the matrix was.</b> GPT-2's later heads don't read the raw token embedding: the first MLP rewrites it heavily, which is why people often count MLP₀ as part of the embedding.</figcaption>
+  </figure>
+  <div class="take"><b class="k">Takeaway</b>The eigenvalue shortcut is a good summary of the right matrix. Fed the raw embedding, it describes a matrix the head never sees, and it lets one "push every word equally" direction (which changes no prediction) outvote the rest. Our rank-based score is immune to that direction by design: adding the same number to a whole row doesn't change any word's rank.</div>
+
+  <h4>What two heads write when they look at a word</h4>
+  <div class="row2" id="ov-write"></div>
+
+  <figure>
+    <div class="fig-title">Live: "The password is tulip. Remember, the password is"</div>
+    <div class="row2" id="ov-live"></div>
+    <figcaption>Both heads look at <span class="tok"> tul</span>. 7.10 pushes it <em>up</em>; 10.7 pushes it <em>down</em>. Same input, opposite jobs.</figcaption>
+  </figure>
+
+  <div class="take"><b class="k">Takeaway</b>The OV table tells you what a head moves: copy the word (6.9) or argue against it (10.7). The classic eigenvalue shortcut, fed the raw embedding, gets the sign wrong for exactly the most interesting heads; fed the corrected matrix, it works.</div>
+  <details class="cav"><summary>Caveats</summary><ul>
+    <li>Heads in layers 0–4 score about 0: they write for later layers. Section 2 reads one of them (4.11) a different way.</li>
+    <li>Several heads near 0 from the weights still push their token when running (z ≈ 4–5). By mid-model the residual stream holds more than the word.</li>
+  </ul></details>
+</section>
+
+<!-- =============================== 2 induction =============================== -->
+<section id="induction">
+  <h2>2 · The induction circuit</h2>
+  <div class="src">03_induction_circuit.py · out/03_induction_circuit.json · GPT-2 small</div>
+  <div class="ask"><b>Question</b>"Harry Potter went to school. The next day, Harry" → <em>Potter</em>. The model has never seen this sentence. How does it know? It takes two heads — can we find the wire between them?</div>
+
+  <figure>
+    <div class="fig-title">The circuit: two heads, one wire</div>
+    <div class="fig-sub">Step 1 writes a note at " Potter". Step 2's key reads that note (K-composition), then OV copies the token.</div>
+    <div id="ind-diagram"></div>
+  </figure>
+
+  <figure class="how">
+    <div class="fig-title">Find the heads, find the wire, test the wire</div>
+    <div class="fig-sub">Three separate steps: (a) uses running, (b) uses only weights, (c) edits the running model at the heads (b) named.</div>
+    <div id="flow-ind"></div>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Finding the two kinds of head by running the model</div>
+    <div class="fig-sub">16 × (50 random tokens, then the same 50 again). x: attention to the previous token. y: attention to the token after the earlier copy.</div>
+    <div id="ind-scatter"></div>
+    <figcaption><b>4.11</b> is the previous-token head (0.99). The induction heads are <b>5.5, 6.9, 7.10, 5.1, 7.2</b> (0.84–0.94). No head does both.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">From the weights only: whose output do the induction heads' keys read?</div>
+    <div class="fig-sub">Chain each earlier head's OV into each induction head's QK. Cell = share of 2,000 words X where the best-matching key is "the word before me was X". Showing layers 0–4.</div>
+    <div class="scroll-x"><div id="ind-kcomp"></div></div>
+    <figcaption><b>4.11 is the top match for every induction head</b> (96.5–99.7% of words). 1.0, 2.2, 3.3 and 3.7 also pass: a backup set of weaker previous-token heads. The weights alone name the wire.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Cut the wire, then rewire it</div>
+    <div class="fig-sub">Share of the repeated half where the model predicts the next token vs. the token after next. "Resample" = replace the head's output with what it produced on a different random sequence.</div>
+    <div class="legend"><span style="--c:var(--s1)">predicts next token</span><span style="--c:var(--s2)">predicts token after next</span><span style="--c:var(--axis)">induction attention</span></div>
+    <div id="ind-int"></div>
+    <figcaption>Breaking the 5 step-1 heads drops copying from <b>0.99 → 0.30</b>; 5 random heads from the same layers do nothing. Rewire them to look <em>2 back</em> and the model now predicts the token after next <b>95%</b> of the time — exactly what the circuit says should happen.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Live: the rewired model skips a word</div>
+    <div id="ind-live"></div>
+  </figure>
+
+  <div class="take"><b class="k">Takeaway</b>The weights name the wire between two heads; breaking it breaks copying while random heads don't; rewiring it changes <em>what</em> gets copied, exactly as predicted. And 4.11 has backups: resampling it alone barely hurts (0.99 → 0.94) — the Hydra effect again.</div>
+  <details class="cav"><summary>Caveats</summary><ul>
+    <li>Zero-ablating early heads is too blunt: zeroing <em>any</em> 6 early heads breaks the model about as much as the right ones. That's why we resample.</li>
+    <li>Random tokens are the cleanest test. Real text mixes induction with everything else.</li>
+    <li>In the live rewired generation only the first token is clean; after that the context stops repeating and the model wanders.</li>
+    <li>Part of an induction head's attention still rests on the first token (Harry example, 5.5: Potter 0.48, first token 0.41).</li>
+  </ul></details>
+
+  <h3 id="qwen">2b · Not a GPT-2 quirk: Qwen3-0.6B</h3>
+  <div class="src">04_qwen_induction.py · out/04_qwen_induction.json · 28 layers × 16 heads</div>
+  <figure class="how">
+    <div class="fig-title">Step (a) again, on a 2025 model</div>
+    <div id="flow-qwen"></div>
+  </figure>
+  <figure>
+    <div class="row2">
+      <div><div class="mini-h">Next-word accuracy on random words</div><div id="qwen-acc"></div></div>
+      <div><div class="mini-h">Strongest heads of each kind</div><div id="qwen-heads"></div></div>
+    </div>
+    <figcaption>0% on the first copy, 95% on the second. 9 of 448 heads are clear induction heads (16.14: 0.97), with previous-token heads earlier on (15.3, 2.12, 1.3, 0.2). Same two-step recipe, a 2025 model.</figcaption>
+  </figure>
+</section>
+
+<section id="open">
+  <h2>Open questions</h2>
+  <ul>
+    <li><strong>Backups:</strong> resampling 4.11 alone barely hurts, because weaker previous-token heads cover for it: the Hydra effect. How many of GPT-2's circuits have spares like this?</li>
+  </ul>
+  <p class="src">Rebuild this page after new runs: <code>uv run python 04-circuits/report/build.py</code></p>
+</section>
+</main>
+</div>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA;
+const NS = "http://www.w3.org/2000/svg";
+const C = { s1: "#3987e5", s2: "#d95926", s3: "#199e70", s4: "#c98500", s5: "#d55181", grid: "#2c2c2a", axis: "#383835", muted: "#898781", ink: "#f0efec", ink2: "#c3c2b7", surface: "#1a1a19", other: "#6b6a64" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tok = t => `<span class="tok">${esc(String(t).replace(/\n/g, "↵").trim() || "␣")}</span>`;
+const pct = v => v == null ? "–" : (v * 100 < 1 && v > 0 ? (v * 100).toFixed(1) : Math.round(v * 100)) + "%";
+const f2 = v => v == null ? "–" : (+v).toFixed(2);
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) { if (k === "text") e.textContent = attrs[k]; else if (attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function svgRoot(host, w, h) { const s = el("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", style: `max-width:${w}px;display:block` }); host.appendChild(s); return s; }
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+function mix(a, b, t) { t = Math.max(0, Math.min(1, t)); const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return "#" + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, "0")).join(""); }
+const seq = t => mix("#20242b", "#9cc8ff", Math.sqrt(Math.max(0, t)));          // sequential: near-surface -> bright blue
+const div = v => v >= 0 ? mix(C.axis, C.s2, Math.min(1, v)) : mix(C.axis, C.s1, Math.min(1, -v));
+
+// tooltip
+const tip = $("#tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.getAttribute("data-tip");
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; tip.style.opacity = 1;
+});
+
+function axes(s, x, y, o) {
+  const { x0, x1, y0, y1, xt, yt, xl, yl, xf = v => v, yf = v => v } = o;
+  yt.forEach(v => { el("line", { x1: x0, x2: x1, y1: y(v), y2: y(v), stroke: C.grid }, s); el("text", { x: x0 - 6, y: y(v) + 4, "text-anchor": "end", text: yf(v) }, s); });
+  xt.forEach(v => { el("text", { x: x(v), y: y0 + 16, "text-anchor": "middle", text: xf(v) }, s); });
+  el("line", { x1: x0, x2: x1, y1: y0, y2: y0, stroke: C.axis }, s);
+  if (xl) el("text", { x: (x0 + x1) / 2, y: y0 + 34, "text-anchor": "middle", class: "lbl", text: xl }, s);
+  if (yl) el("text", { x: 14, y: (y0 + y1) / 2, "text-anchor": "middle", class: "lbl", transform: `rotate(-90 14 ${(y0 + y1) / 2})`, text: yl }, s);
+}
+
+function scatter(host, pts, o) {
+  host.innerHTML = "";
+  const W = o.w || 720, H = o.h || 380, m = { l: 58, r: 60, t: 16, b: 48 };
+  const s = svgRoot(host, W, H);
+  const x = lin(o.xd[0], o.xd[1], m.l, W - m.r), y = lin(o.yd[0], o.yd[1], H - m.b, m.t);
+  axes(s, x, y, { x0: m.l, x1: W - m.r, y0: H - m.b, y1: m.t, xt: o.xt, yt: o.yt, xl: o.xl, yl: o.yl });
+  if (o.zero) { el("line", { x1: x(0), x2: x(0), y1: m.t, y2: H - m.b, stroke: C.axis, "stroke-dasharray": "3 3" }, s); }
+  pts.forEach(p => {
+    el("circle", { cx: x(p.x), cy: y(p.y), r: p.r || 4.5, fill: p.c || C.s1, stroke: C.surface, "stroke-width": 1.5, "fill-opacity": p.c === C.other ? 0.6 : 0.9 }, s);
+    el("circle", { cx: x(p.x), cy: y(p.y), r: 9, fill: "transparent", "data-tip": p.tip }, s);
+    if (p.label) el("text", { x: x(p.x) + (p.dx ?? 8), y: y(p.y) + (p.dy ?? -6), class: "lbl", text: p.label }, s);
+  });
+  return s;
+}
+
+function distHTML(list, color, max) {
+  max = max || Math.max(...list.map(d => d[1]), 0.01);
+  return `<div class="dist">` + list.map(([w, p]) => `<div class="w">${esc(String(w).replace(/\n/g, "↵"))}</div><div class="bar"><i style="width:${Math.min(100, p / max * 100)}%;--c:${color || C.s1}"></i></div><div class="p">${pct(p)}</div>`).join("") + `</div>`;
+}
+
+// hbar groups: rows [{label, tip, vals:[{v, c, name}]}]
+function niceTicks(max) { const raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw); const out = []; for (let v = 0; v <= max + 1e-9; v += st) out.push(+v.toFixed(6)); return out; }
+function hbars(host, rows, o = {}) {
+  const W = o.w || 760, lw = o.lw || 230, bh = o.bh || 12, gap = 3, rowGap = o.rowGap || 14;
+  const H = rows.reduce((a, r) => a + r.vals.length * (bh + gap) + rowGap, 30);
+  const s = svgRoot(host, W, H);
+  const x = lin(0, o.max || 1, lw, W - 50);
+  niceTicks(o.max || 1).forEach(v => { el("line", { x1: x(v), x2: x(v), y1: 0, y2: H - 22, stroke: C.grid }, s); el("text", { x: x(v), y: H - 8, "text-anchor": "middle", text: o.fmt ? o.fmt(v) : v }, s); });
+  let yy = 4;
+  rows.forEach(r => {
+    const hgt = r.vals.length * (bh + gap);
+    const lines = String(r.label).split("\n");
+    lines.forEach((ln, i) => el("text", { x: lw - 10, y: yy + hgt / 2 + 4 + (i - (lines.length - 1) / 2) * 13, "text-anchor": "end", class: "lbl", text: ln }, s));
+    r.vals.forEach((v, i) => {
+      const w = Math.max(x(v.v) - lw, v.v > 0 ? 2 : 0);
+      el("rect", { x: lw, y: yy + i * (bh + gap), width: w, height: bh, rx: 3, fill: v.c }, s);
+      el("text", { x: lw + w + 6, y: yy + i * (bh + gap) + bh - 2, class: "lbl", text: o.fmt ? o.fmt(v.v) : v.v }, s);
+      el("rect", { x: 0, y: yy + i * (bh + gap) - 1, width: W, height: bh + gap, fill: "transparent", "data-tip": r.tip || `<b>${esc(r.label)}</b><br>${esc(v.name || "")}: ${o.fmt ? o.fmt(v.v) : v.v}` }, s);
+    });
+    yy += hgt + rowGap;
+  });
+}
+
+function lineChart(host, xs, series, o) {
+  const W = o.w || 320, H = o.h || 200, m = { l: 44, r: 12, t: 12, b: 38 };
+  const s = svgRoot(host, W, H);
+  const x = lin(xs[0], xs[xs.length - 1], m.l, W - m.r), y = lin(o.yd[0], o.yd[1], H - m.b, m.t);
+  axes(s, x, y, { x0: m.l, x1: W - m.r, y0: H - m.b, y1: m.t, xt: o.xt || xs, yt: o.yt, xl: o.xl, yf: o.yf, xf: o.xf });
+  series.forEach(sr => {
+    el("path", { d: sr.ys.map((v, i) => (i ? "L" : "M") + x(xs[i]) + " " + y(v)).join(""), fill: "none", stroke: sr.c, "stroke-width": 2 }, s);
+    sr.ys.forEach((v, i) => {
+      el("circle", { cx: x(xs[i]), cy: y(v), r: 3, fill: sr.c }, s);
+      el("circle", { cx: x(xs[i]), cy: y(v), r: 9, fill: "transparent", "data-tip": (sr.tip ? sr.tip(i) : `<b>${esc(sr.name)}</b><br>${o.xname || "x"} ${xs[i]}: ${o.yf ? o.yf(v) : v}`) }, s);
+    });
+  });
+}
+
+// =============================== flow diagrams (how each experiment works) ===============================
+const stepHTML = s => `<div class="st"><div class="t">${s.t}</div>${s.d ? `<div class="d">${s.d}</div>` : ""}${s.m ? `<div class="m">${esc(s.m)}</div>` : ""}${s.sh ? `<span class="sh">${s.sh}</span>` : ""}</div>`;
+function flow(host, spec) {
+  if (!host) return;
+  host.innerHTML = spec.lanes.map(L => `<div class="lane" style="--lc:${L.c}">` + (L.h ? `<div class="lane-h">${L.h}${L.sub ? `<span>${L.sub}</span>` : ""}</div>` : "")
+    + `<div class="lane-row">${L.steps.map(stepHTML).join(`<div class="ar">→</div>`)}</div>` + (L.note ? `<div class="lane-note">${L.note}</div>` : "") + `</div>`).join("")
+    + (spec.join ? `<div class="join"><div class="down">↓</div>${stepHTML(spec.join)}</div>` : "");
+}
+const LW = C.s4, LR = C.s1, LE = C.s2, LT = C.s5;   // weights only · running · editing the running model · tracing
+const FLOWS = {
+  qk: { lanes: [
+    { h: "From the weights", sub: "no text is run", c: LW, note: "for all 144 heads", steps: [
+      { t: "2,000 words", d: "Token ids 1000–2999, each on its own. No sentence.", sh: "2,000 words" },
+      { t: "Effective embedding", d: "Word vector + average position vector. For heads after layer 0, also what layer 0's MLP adds.", m: "x = W_E[w] + mean(W_pos) (+ MLP₀)", sh: "2,000 × 768" },
+      { t: "Queries and keys", d: "The head's layer norm, then its own 64-wide W_Q and W_K.", m: "Q = LN(x)W_Q + b_Q\nK = LN(x)W_K", sh: "2,000 × 64 each" },
+      { t: "Word × word table", d: "Every query against every key. Row i, column j: how much word i wants to look at word j.", m: "S = Q Kᵀ", sh: "2,000 × 2,000" },
+      { t: "Ask the table", d: "In each row, which column wins? Count the rows where it's the word itself.", m: "mean(argmax(S) = itself)", sh: "1 number / head" }] },
+    { h: "By running the model", sub: "no weights are read", c: LR, steps: [
+      { t: "Random text, twice", d: "50 random tokens, then the same 50 again. 8 sequences.", sh: "8 × 100 tokens" },
+      { t: "Run GPT-2", d: "Record every head's attention pattern." },
+      { t: "Attention to a copy", d: "In the second half: each token's attention to its earlier copy (50 back) plus to itself.", sh: "1 number / head" }] }],
+    join: { t: "Compare, head by head", d: "144 points: x = from the weights, y = from running. r = 0.85." } },
+
+  ov: { lanes: [
+    { h: "From the weights", sub: "no text is run", c: LW, note: "for all 144 heads", steps: [
+      { t: "2,000 words", d: "Effective embedding, as in 1a.", sh: "2,000 × 768" },
+      { t: "Through the head", d: "Layer norm, then W_V and W_O: what the head adds to the residual stream if it looks at this word.", m: "LN(x) W_V W_O", sh: "2,000 × 768" },
+      { t: "Read as words", d: "Unembed: a change to every vocabulary word's score.", m: "T = LN(x) W_V W_O W_U", sh: "2,000 × 50,257" },
+      { t: "Remove the constant", d: "Subtract the average row: what the head writes whatever it looks at.", m: "T − mean of rows" },
+      { t: "Where does the word itself land?", d: "Rank of word w's own column in row w. Top 10: copied. Bottom 10: suppressed.", m: "% copied − % suppressed", sh: "−1 … +1" }] },
+    { h: "By running the model", sub: "no weights are read for the verdict", c: LR, steps: [
+      { t: "Random text, twice", d: "16 × (50 random tokens, then the same 50).", sh: "16 × 100 tokens" },
+      { t: "Each head's own output", d: "Its 64-wide result × W_O: what this head alone added at each position." },
+      { t: "What did it look at?", d: "The position with the most attention. Queries resting on the first token are skipped; heads that rest > 90% get no verdict." },
+      { t: "Push on that token", d: "Output (minus the head's average) × W_U. z-score of the looked-at token among all 50,257.", sh: "z" }] }],
+    join: { t: "Compare", d: "83 heads with a verdict. Our OV score: r = 0.81. The eigenvalue shortcut: r = 0.40." } },
+
+  eig: { lanes: [{ c: LW, steps: [
+    { t: "One big matrix", d: "The OV path for every word at once.", m: "M = W_E W_V W_O W_U", sh: "50,257 × 50,257" },
+    { t: "Shrink it", d: "Reorder the product. Same non-zero eigenvalues, tiny matrix.", m: "W_O W_U W_E W_V", sh: "64 × 64" },
+    { t: "64 eigenvalues", d: "Complex numbers λ₁ … λ₆₄. Real and positive = copy; real and negative = suppress; complex = rotate.", sh: "64 λ" },
+    { t: "One score", d: "+1 if all copy, −1 if all suppress, near 0 if they mostly rotate or cancel.", m: "Σλ / Σ|λ|   (Σλ = trace M)", sh: "−1 … +1" }] }] },
+
+  ind: { lanes: [
+    { h: "(a) Find the heads by running", c: LR, steps: [
+      { t: "Random text, twice", d: "16 × (50 random tokens + the same 50).", sh: "16 × 100 tokens" },
+      { t: "Attention patterns", d: "Every head, every position." },
+      { t: "Previous-token score", d: "Attention to the token just before (q − 1).", sh: "4.11: 0.99" },
+      { t: "Induction score", d: "In the second half: attention to the token after the earlier copy (q − 49).", sh: "5.5 6.9 7.10 5.1 7.2" }] },
+    { h: "(b) Find the wire from the weights", sub: "K-composition, for an earlier head P and an induction head I", c: LW,
+      note: "for all 60 heads in layers 0–4 × the 5 induction heads. Step-1 heads = average match > 0.5: 4.11, 1.0, 2.2, 3.3, 3.7", steps: [
+      { t: "2,000 words X", d: "Effective embedding, as in 1a.", sh: "2,000 × 768" },
+      { t: "What P writes", d: "P's OV on X: the note P leaves on the next position, \"the word before me was X\". Scaled to length 1.", m: "n = LN(X) W_Vᴾ W_Oᴾ", sh: "2,000 × 768" },
+      { t: "I's keys read the note", d: "The key I would build from that note.", m: "K = n W_Kᴵ" },
+      { t: "I's query for X", d: "I sits on X again and asks for a match.", m: "Q = LN(X) W_Qᴵ + b_Q" },
+      { t: "Match table", d: "In row X, which note wins? Count the rows where it's the note about X.", m: "mean(argmax(Q Kᵀ) = X)", sh: "1 number / pair" }] },
+    { h: "(c) Test the wire in the running model", c: LE, steps: [
+      { t: "Resample", d: "Give the 5 step-1 heads the output they had on a different random sequence. Looks normal, carries the wrong token." },
+      { t: "Control", d: "Resample 5 random heads from the same layers instead (5 draws)." },
+      { t: "Rewire", d: "Make the step-1 heads report the token 2 back: their output becomes the value vector of position t − 2." },
+      { t: "Measure", d: "Induction heads' attention, and how often the top guess is the next token vs. the token after next." }] }] },
+
+  qwen: { lanes: [{ c: LR, steps: [
+    { t: "Random text, twice", d: "16 × (50 random tokens + the same 50). No start token: Qwen's first token is its sink.", sh: "16 × 100 tokens" },
+    { t: "Run Qwen3-0.6B", d: "28 layers × 16 heads = 448 heads." },
+    { t: "Same two scores", d: "Previous-token (q − 1) and induction (q − 49), for every head." },
+    { t: "Accuracy", d: "How often the top guess is the right next token, on the first copy vs. the second." }] }] },
+
+};
+for (const k in FLOWS) flow($("#flow-" + k), FLOWS[k]);
+
+// =============================== eigenvalues ===============================
+(() => {
+  // schematic: what an eigenvalue does to its eigenvector
+  const host = $("#eig-schem"); if (!host) return;
+  const arrowSvg = (card, inAng, outAng, outLen, c, id) => {
+    const s = svgRoot(card, 200, 130), cx = 100, cy = 68;
+    const mk = (cid, col) => { const m = el("marker", { id: cid, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, el("defs", {}, s)); el("path", { d: "M0 0L10 5L0 10z", fill: col }, m); };
+    mk(id + "g", C.muted); mk(id + "c", c);
+    el("line", { x1: 20, x2: 180, y1: cy, y2: cy, stroke: C.grid }, s); el("line", { x1: cx, x2: cx, y1: 8, y2: 128, stroke: C.grid }, s);
+    const end = (a, L) => [cx + L * Math.cos(a * Math.PI / 180), cy - L * Math.sin(a * Math.PI / 180)];
+    const [ix, iy] = end(inAng, 46), [ox, oy] = end(outAng, outLen);
+    el("line", { x1: cx, y1: cy, x2: ox, y2: oy, stroke: c, "stroke-width": 3, "marker-end": `url(#${id}c)` }, s);
+    el("line", { x1: cx, y1: cy, x2: ix, y2: iy, stroke: C.muted, "stroke-width": 2, "stroke-dasharray": "4 3", "marker-end": `url(#${id}g)` }, s);
+  };
+  const panels = [
+    ["Copy", "λ = +1.8", "real, positive: same direction, longer", 30, 30, 80, C.s2],
+    ["Suppress", "λ = −1.4", "real, negative: flipped", 30, 210, 54, C.s1],
+    ["Rotate", "λ = 0.4 + 1.1i", "complex: comes out turned", 30, 115, 50, C.s4]];
+  panels.forEach(([t, lam, d, a, b, L, c], i) => {
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<div class="h">${t} <span class="pill">${lam}</span></div>`;
+    host.appendChild(card); arrowSvg(card, a, b, L, c, "eg" + i);
+    card.insertAdjacentHTML("beforeend", `<div style="font-size:12px;color:var(--muted)">${d}</div>`);
+  });
+  host.insertAdjacentHTML("beforeend", `<div class="card"><div class="h">The score</div><div style="font-family:var(--mono);font-size:15px;color:var(--ink);margin:10px 0 12px;text-align:center">Σλ / Σ|λ|</div>
+    <div class="dist" style="grid-template-columns:1fr 44px">${[["all copy", "+1"], ["all suppress", "−1"], ["mostly rotate", "≈ 0"], ["half copy, half suppress", "≈ 0"]].map(([a, b]) => `<div style="color:var(--ink-2)">${a}</div><div class="p">${b}</div>`).join("")}</div></div>`);
+
+  const E = D.eig; if (!E) return;
+  const HEADS = [["6.9", "copier"], ["7.10", "copier"], ["10.7", "suppressor"], ["11.10", "suppressor"]];
+  const plane = key => {
+    const pl = $("#eig-plane"); pl.innerHTML = "";
+    HEADS.forEach(([h, kind]) => {
+      const d = E.heads[h], pts = d[key], m = Math.max(...pts.map(([a, b]) => Math.hypot(a, b)));
+      const at = (a, b) => { const r = Math.max(0, (Math.log10(Math.hypot(a, b) / m) + 3) / 3) * R, th = Math.atan2(b, a); return [cx + r * Math.cos(th), cy - r * Math.sin(th)]; };
+      const sc = key === "raw" ? d.score_raw : d.score_fixed;
+      const card = document.createElement("div"); card.className = "card";
+      card.innerHTML = `<div class="h">Head ${h}</div><div class="src">${kind} when running (z = ${f2(d.push_running)})</div>`;
+      pl.appendChild(card);
+      const s = svgRoot(card, 200, 190), cx = 100, cy = 92, R = 78;
+      [1, 2 / 3, 1 / 3].forEach(f => el("circle", { cx, cy, r: R * f, fill: "none", stroke: C.axis, "stroke-dasharray": "2 3" }, s));
+      el("line", { x1: cx - R - 6, x2: cx + R + 6, y1: cy, y2: cy, stroke: C.axis }, s);
+      el("line", { x1: cx, x2: cx, y1: cy - R - 6, y2: cy + R + 6, stroke: C.axis }, s);
+      el("text", { x: cx + R + 4, y: cy + 16, "text-anchor": "end", text: "copy" }, s);
+      el("text", { x: cx - R - 4, y: cy + 16, text: "suppress" }, s);
+      pts.forEach(([a, b]) => el("circle", { cx: at(a, b)[0], cy: at(a, b)[1], r: 3.6, fill: a >= 0 ? C.s2 : C.s1, "fill-opacity": .85, stroke: C.surface, "stroke-width": 1, "data-tip": `<b>head ${h}</b><br>λ = ${f2(a)} ${b >= 0 ? "+" : "−"} ${f2(Math.abs(b))}i` }, s));
+      if (key === "raw" && d.giant.share > 0.2) { const [gx, gy] = at(d.giant.value, 0); el("circle", { cx: gx, cy: gy, r: 8, fill: "none", stroke: C.ink, "stroke-width": 1.5, "data-tip": `<b>the giant eigenvalue</b><br>${pct(d.giant.share)} of all |λ|<br>${pct(d.giant.all_same)} of its eigenvector is "every word equally"<br>score without it: ${f2(d.giant.score_without)}` }, s); }
+      el("text", { x: cx, y: 186, "text-anchor": "middle", class: "lbl-strong", text: `score ${sc > 0 ? "+" : ""}${f2(sc)}` }, s);
+    });
+    const H = E.heads;
+    $("#eig-cap").innerHTML = key === "raw"
+      ? `<b>Raw embedding:</b> all four look like copiers, but 10.7 (${f2(H["10.7"].score_raw)}) and 11.10 (${f2(H["11.10"].score_raw)}) push their word <em>down</em> when running. Two different reasons. <b>10.7, 6.9, 7.10:</b> one giant eigenvalue (circled) holds ${pct(H["7.10"].giant.share)}–${pct(H["10.7"].giant.share)} of all |λ|, and its eigenvector is mostly "every word at once" (${pct(H["7.10"].giant.all_same)}–${pct(H["6.9"].giant.all_same)}): a push on all 50,257 words equally, which never changes a prediction. Remove it and 10.7 scores ${f2(H["10.7"].giant.score_without)} instead of ${f2(H["10.7"].score_raw)}. <b>11.10</b> has no giant: its raw matrix really does copy (its own word is in the top 10 of its row for ${pct(H["11.10"].raw_self_top10)} of words). Only the first MLP fixes that one.`
+      : `<b>Corrected matrix:</b> 6.9 and 7.10 sit almost entirely on the right (${f2(H["6.9"].score_fixed)}, ${f2(H["7.10"].score_fixed)}); 10.7 and 11.10 almost entirely on the left (${f2(H["10.7"].score_fixed)}, ${f2(H["11.10"].score_fixed)}). Same method, now the right answer. Over all heads: r = ${f2(E.r_eig_fixed)} (raw: ${f2(E.r_eig_raw)}).`;
+  };
+  plane("raw");
+  document.querySelectorAll("#eig-btns button").forEach(b => b.onclick = () => { document.querySelectorAll("#eig-btns button").forEach(x => x.classList.toggle("on", x === b)); plane(b.dataset.k); });
+
+  const short = ["raw", "+ position", "+ MLP₀", "+ LN", "− constant"];
+  hbars($("#eig-steps-r"), E.steps.map(st => ({ label: st.step, vals: [{ v: st.r, c: C.s3, name: "r with running" }] })), { w: 440, lw: 180, max: 1, fmt: f2, bh: 16 });
+  const cols = { "6.9": C.s2, "7.10": C.s4, "10.7": C.s1, "11.10": C.s5 };
+  $("#eig-steps-leg").innerHTML = HEADS.map(([h, k]) => `<span style="--c:${cols[h]}">${h} (${k})</span>`).join("");
+  lineChart($("#eig-steps-h"), [0, 1, 2, 3, 4], HEADS.map(([h]) => ({ name: h, c: cols[h], ys: E.steps.map(st => st[h]), tip: i => `<b>head ${h}</b><br>${E.steps[i].step}: ${f2(E.steps[i][h])}` })),
+    { w: 440, h: 230, yd: [-1, 1], yt: [-1, -.5, 0, .5, 1], xf: i => short[i], yf: f2 });
+})();
+
+// =============================== hero ===============================
+(() => {
+  const items = [
+    ["#qk", "1a · QK", "r = 0.85", "QK weights predict which heads attend to copies (144 heads)"],
+    ["#ov", "1b · OV", "0.81 vs 0.40", "our OV score vs the eigenvalue shortcut, predicting copy/suppress"],
+    ["#induction", "2 · Induction", "0.99 → 0.30", "copying accuracy after cutting the 5 previous-token heads"],
+    ["#induction", "2 · Rewire", "95%", "predicts the token after next when step 1 looks 2 back"],
+  ];
+  $("#hero").innerHTML = items.map(([h, t, n, d]) => `<a href="${h}"><div class="t">${t}</div><div class="n">${n}</div><div class="d">${d}</div></a>`).join("");
+})();
+
+// =============================== 1a QK ===============================
+(() => {
+  const q = D.qk; if (!q) return;
+  const tb = q["head_0.5_word_table"], words = tb.words, sc = tb.scores;
+  const n = words.length, cell = 46, lw = 70, top = 70;
+  const s = svgRoot($("#qk-table"), lw + n * cell + 10, top + n * cell + 10);
+  const flat = sc.flat(), mn = Math.min(...flat), mx = Math.max(...flat);
+  words.forEach((w, j) => el("text", { x: lw + j * cell + cell / 2, y: top - 8, "text-anchor": "start", transform: `rotate(-40 ${lw + j * cell + cell / 2} ${top - 8})`, class: "lbl mono", text: w.trim() }, s));
+  words.forEach((w, i) => {
+    el("text", { x: lw - 8, y: top + i * cell + cell / 2 + 4, "text-anchor": "end", class: "lbl mono", text: w.trim() }, s);
+    words.forEach((w2, j) => {
+      const v = sc[i][j], t = (v - mn) / (mx - mn);
+      el("rect", { x: lw + j * cell + 1, y: top + i * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: seq(t), "data-tip": `query <b>${esc(w)}</b> → key <b>${esc(w2)}</b><br>score ${v.toFixed(1)}` }, s);
+      if (i === j) el("text", { x: lw + j * cell + cell / 2, y: top + i * cell + cell / 2 + 4, "text-anchor": "middle", style: "fill:#1a1a19;font-size:10px;font-weight:600;pointer-events:none", text: Math.round(v) }, s);
+    });
+  });
+
+  // live sentence
+  const live = q.live_sentence_head_0_5_last_token || q["live_sentence_head_0.5_last_token"];
+  const W = 760, H = 130, s2 = svgRoot($("#qk-live"), W, H);
+  const step = W / live.length;
+  live.forEach(([t, a], i) => {
+    const h = a * 80;
+    el("rect", { x: i * step + 8, y: 90 - h, width: step - 16, height: Math.max(h, 1), rx: 3, fill: a > 0.05 ? C.s1 : C.axis, "data-tip": `${esc(t)}: <b>${pct(a)}</b>` }, s2);
+    if (a > 0.05) el("text", { x: i * step + step / 2, y: 90 - h - 6, "text-anchor": "middle", class: "lbl-strong", text: a.toFixed(2) }, s2);
+    el("text", { x: i * step + step / 2, y: 108, "text-anchor": "middle", class: "lbl mono", text: t.trim() || "·" }, s2);
+  });
+  el("text", { x: W - 8, y: 126, "text-anchor": "end", text: "query = the last “ cat”" }, s2);
+
+  // scatter
+  const pts = [], named = { "0.5": 1, "3.0": 1, "0.1": 1, "1.11": 1, "0.10": 1, "0.3": 1, "0.4": 1 }, lbl = { "0.5": "0.5", "3.0": "3.0", "0.10": "0.10", "0.3": "0.3", "0.4": "0.4", "1.11": "1.11 · 0.1" };
+  for (let l = 0; l < 12; l++) for (let h = 0; h < 12; h++) {
+    const id = `${l}.${h}`, xw = q.self_from_weights[l][h], ec = q.running_to_earlier_copy[l][h], it = q.running_to_itself[l][h], yr = q.self_from_running[l][h];
+    pts.push({ x: xw, y: yr, c: named[id] ? C.s2 : (l === 0 ? C.s1 : C.other), label: lbl[id] || null, r: named[id] ? 5.5 : 4,
+      tip: `<b>head ${id}</b><br>weights: picks itself ${pct(xw)}<br>running: same token ${f2(yr)} (earlier copy ${f2(ec)}, itself ${f2(it)})` });
+  }
+  scatter($("#qk-scatter"), pts, { xd: [0, 1], yd: [0, 1], xt: [0, .25, .5, .75, 1], yt: [0, .25, .5, .75, 1], xl: "weights: share of words that pick themselves", yl: "running: attention on same token" });
+  const rows = [["0.5", 1.00], ["3.0", .82], ["0.1", .99], ["1.11", .95], ["0.10", .99]];
+  $("#qk-tbl").innerHTML = `<tr><th>Head</th><th class="num">Weights: picks itself</th><th class="num">Running: earlier copy</th><th class="num">Running: itself</th></tr>` +
+    rows.map(([id]) => { const [l, h] = id.split(".").map(Number); return `<tr><td>${id}</td><td class="num">${f2(q.self_from_weights[l][h])}</td><td class="num">${f2(q.running_to_earlier_copy[l][h])}</td><td class="num">${f2(q.running_to_itself[l][h])}</td></tr>`; }).join("");
+})();
+
+// =============================== 1b OV ===============================
+(() => {
+  const o = D.ov; if (!o) return;
+  const cell = 40, lw = 40, top = 10, s = svgRoot($("#ov-heat"), lw + 12 * cell + 200, top + 12 * cell + 40);
+  for (let l = 0; l < 12; l++) {
+    el("text", { x: lw - 8, y: top + l * cell + cell / 2 + 4, "text-anchor": "end", text: l }, s);
+    for (let h = 0; h < 12; h++) {
+      const v = o.ov_score[l][h], ev = o.eigenvalue_score[l][h], pr = o.push_when_running[l][h];
+      el("rect", { x: lw + h * cell + 1, y: top + l * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: div(v), "data-tip": `<b>head ${l}.${h}</b><br>OV score ${f2(v)}<br>eigenvalue score ${f2(ev)}<br>running push z = ${pr == null ? "–" : f2(pr)}` }, s);
+      if (Math.abs(v) > 0.6) el("text", { x: lw + h * cell + cell / 2, y: top + l * cell + cell / 2 + 4, "text-anchor": "middle", style: "fill:#fff;font-size:10px;font-weight:600;pointer-events:none", text: `${l}.${h}` }, s);
+    }
+  }
+  for (let h = 0; h < 12; h++) el("text", { x: lw + h * cell + cell / 2, y: top + 12 * cell + 16, "text-anchor": "middle", text: h }, s);
+  el("text", { x: lw + 6 * cell, y: top + 12 * cell + 34, "text-anchor": "middle", class: "lbl", text: "head" }, s);
+  el("text", { x: 12, y: top + 6 * cell, class: "lbl", transform: `rotate(-90 12 ${top + 6 * cell})`, "text-anchor": "middle", text: "layer" }, s);
+  // color key
+  const kx = lw + 12 * cell + 40;
+  for (let i = 0; i <= 20; i++) { const v = 1 - i / 10; el("rect", { x: kx, y: top + 40 + i * 12, width: 16, height: 12, fill: div(v) }, s); }
+  [[1, "copies (+1)"], [0, "0"], [-1, "suppresses (−1)"]].forEach(([v, t]) => el("text", { x: kx + 24, y: top + 40 + (1 - v) * 120 + 6, class: "lbl", text: t }, s));
+
+  const draw = key => {
+    const pts = [], lab = { "10.7": 1, "11.10": 1, "6.9": 1, "7.10": 1, "9.9": 1, "7.2": 1 };
+    for (let l = 0; l < 12; l++) for (let h = 0; h < 12; h++) {
+      const y = o.push_when_running[l][h]; if (y == null) continue;
+      const id = `${l}.${h}`, x = o[key][l][h];
+      pts.push({ x, y, c: lab[id] ? (y < 0 ? C.s1 : C.s2) : C.other, label: lab[id] ? id : null, dy: id === "6.9" ? 16 : undefined, r: lab[id] ? 5.5 : 4, tip: `<b>head ${id}</b><br>${key === "ov_score" ? "OV score" : "eigenvalue score"} ${f2(x)}<br>running push z = ${f2(y)}` });
+    }
+    scatter($("#ov-scatter"), pts, { xd: [-1, 1], yd: [-6.5, 6.5], xt: [-1, -.5, 0, .5, 1], yt: [-6, -4, -2, 0, 2, 4, 6], xl: key === "ov_score" ? "OV score (weights only)" : "eigenvalue score Σλ/Σ|λ| of W_E W_V W_O W_U", yl: "running: push on looked-at word (z)", zero: true });
+    $("#ov-cap").innerHTML = key === "ov_score"
+      ? `<b>r = ${f2(o.r_ov_score_vs_running)}.</b> 10.7 and 11.10 sit bottom-left: predicted suppressors, and they do push their word down when running (z = −5.5, −4.3).`
+      : `<b>r = ${f2(o.r_eigenvalue_vs_running)}.</b> The shortcut calls 10.7 a copier (+0.57) and 11.10 a strong copier (+0.94) — both wrong sign. The next part shows why: it reads the raw embedding, skipping the first MLP.`;
+  };
+  draw("ov_score");
+  document.querySelectorAll("#ov-btns button").forEach(b => b.onclick = () => { document.querySelectorAll("#ov-btns button").forEach(x => x.classList.toggle("on", x === b)); draw(b.dataset.k); });
+
+  const ww = o.what_heads_write;
+  $("#ov-write").innerHTML = [["6.9", "pushes up", "up", C.s2, "copier"], ["10.7", "pushes down", "down", C.s1, "suppressor"]].map(([h, verb, k, c, kind]) =>
+    `<div class="card"><div class="h">Head ${h} <span class="pill">${kind}</span></div><table>` + Object.entries(ww[h]).map(([w, v]) => `<tr><td style="width:90px">${tok(w)}</td><td>${(k === "up" ? v.up : v.down).slice(0, 5).map(tok).join(" ")}</td></tr>`).join("") + `</table><div class="src">looks at → ${verb}</div></div>`).join("");
+
+  $("#ov-live").innerHTML = Object.entries(o.live).map(([h, v]) => `<div class="card"><div class="h">Head ${h}</div><div class="mini-h">looks at</div>${distHTML(v.looks_at, C.ink2, 1)}<div class="mini-h" style="margin-top:8px">pushes up</div><div>${v.up.map(tok).join(" ")}</div><div class="mini-h" style="margin-top:8px">pushes down</div><div>${v.down.map(tok).join(" ")}</div></div>`).join("");
+})();
+
+// =============================== 2 induction ===============================
+(() => {
+  const I = D.ind; if (!I) return;
+  // diagram
+  const words = ["Harry", "Potter", "went", "to", "school", ".", "…", "Harry", "?"];
+  const W = 820, H = 300, s = svgRoot($("#ind-diagram"), W, H), step = W / words.length, by = 170;
+  el("defs", {}, s).innerHTML = ["ah1:" + C.s1, "ah2:" + C.s2].map(x => { const [id, c] = x.split(":"); return `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`; }).join("");
+  const cx = i => i * step + step / 2;
+  // step 2 arc (tall): from second Harry back to Potter
+  el("path", { d: `M${cx(7)} ${by - 4} C ${cx(7)} ${by - 150}, ${cx(1) + 30} ${by - 150}, ${cx(1) + 14} ${by - 6}`, fill: "none", stroke: C.s2, "stroke-width": 2, "marker-end": "url(#ah2)" }, s);
+  el("text", { x: cx(4), y: 28, "text-anchor": "middle", style: `fill:${C.s2};font-size:12.5px;font-weight:600`, text: "step 2 · induction head (5.5, 6.9, 7.10, 5.1, 7.2)" }, s);
+  el("text", { x: cx(4), y: 45, "text-anchor": "middle", class: "lbl", text: "its query “I am Harry” matches the key step 1 wrote at “Potter” (K-composition)" }, s);
+  // step 1 arc (short): Potter looks at Harry
+  el("path", { d: `M${cx(1) - 10} ${by - 4} C ${cx(1) - 10} ${by - 46}, ${cx(0)} ${by - 46}, ${cx(0)} ${by - 4}`, fill: "none", stroke: C.s1, "stroke-width": 2, "marker-end": "url(#ah1)" }, s);
+  el("text", { x: cx(0) + step / 2, y: by - 50, "text-anchor": "middle", style: `fill:${C.s1};font-size:12.5px;font-weight:600`, text: "step 1 · head 4.11" }, s);
+  words.forEach((w, i) => {
+    el("rect", { x: cx(i) - 38, y: by, width: 76, height: 30, rx: 6, fill: i === 1 ? "#26324a" : i === 7 ? "#3a2a20" : C.surface, stroke: i === 1 ? C.s1 : i === 7 ? C.s2 : C.axis }, s);
+    el("text", { x: cx(i), y: by + 20, "text-anchor": "middle", class: w === "?" ? "lbl" : "lbl-strong", text: w }, s);
+  });
+  // note written by step 1, below Potter
+  el("line", { x1: cx(1), x2: cx(1), y1: by + 32, y2: by + 52, stroke: C.s1, "stroke-dasharray": "3 3" }, s);
+  el("rect", { x: cx(1) - 70, y: by + 54, width: 250, height: 40, rx: 6, fill: "#26324a", stroke: C.s1 }, s);
+  el("text", { x: cx(1) + 55, y: by + 70, "text-anchor": "middle", class: "lbl", text: "4.11 writes into “Potter”:" }, s);
+  el("text", { x: cx(1) + 55, y: by + 86, "text-anchor": "middle", class: "lbl-strong", text: "“the word before me was Harry”" }, s);
+  // copy
+  el("path", { d: `M${cx(7) + 38} ${by + 15} L ${cx(8) - 40} ${by + 15}`, stroke: C.s2, "stroke-width": 2, "marker-end": "url(#ah2)" }, s);
+  el("text", { x: cx(7) + 10, y: by + 70, "text-anchor": "middle", class: "lbl", text: "its OV copies what it found:" }, s);
+  el("text", { x: cx(7) + 10, y: by + 86, "text-anchor": "middle", class: "lbl-strong", text: "→ “Potter”" }, s);
+
+  // scatter prev vs induction
+  const pts = [], ih = new Set(I.induction_heads);
+  for (let l = 0; l < 12; l++) for (let h = 0; h < 12; h++) {
+    const id = `${l}.${h}`, x = I.previous_token_score[l][h], y = I.induction_score[l][h];
+    const c = id === I.previous_token_head ? C.s1 : ih.has(id) ? C.s2 : C.other;
+    pts.push({ x, y, c, r: c === C.other ? 4 : 6, label: id === "4.11" ? "4.11" : id === "5.5" ? "induction heads: 5.5, 6.9, 7.10, 5.1, 7.2" : null, tip: `<b>head ${id}</b><br>previous-token ${f2(x)}<br>induction ${f2(y)}` });
+  }
+  scatter($("#ind-scatter"), pts, { xd: [0, 1], yd: [0, 1], xt: [0, .25, .5, .75, 1], yt: [0, .25, .5, .75, 1], xl: "attention to previous token", yl: "attention to token after earlier copy" });
+
+  // k-comp heatmap
+  const heads = Object.keys(I.k_composition), cols = Object.keys(I.k_composition[heads[0]]);
+  const cw = 13, ch = 30, lw = 50, top = 10, Wk = lw + cols.length * cw + 20, Hk = top + heads.length * ch + 50;
+  const sk = svgRoot($("#ind-kcomp"), Wk, Hk);
+  const step1 = new Set(I.step1_heads_from_weights);
+  heads.forEach((h, i) => {
+    el("text", { x: lw - 8, y: top + i * ch + ch / 2 + 4, "text-anchor": "end", class: "lbl", text: h }, sk);
+    cols.forEach((c, j) => { const v = I.k_composition[h][c]; el("rect", { x: lw + j * cw, y: top + i * ch + 1, width: cw - 1, height: ch - 2, rx: 2, fill: seq(v), "data-tip": `induction head <b>${h}</b> key reads <b>${c}</b>'s output<br>${pct(v)} of words matched` }, sk); });
+  });
+  cols.forEach((c, j) => { if (step1.has(c) || c.endsWith(".0")) el("text", { x: lw + j * cw + cw / 2, y: top + heads.length * ch + 14, "text-anchor": "middle", class: step1.has(c) ? "lbl-strong" : "", style: "font-size:10px", text: c }, sk); });
+  el("text", { x: lw + cols.length * cw / 2, y: Hk - 8, "text-anchor": "middle", class: "lbl", text: "earlier head whose output the key reads (layer.head)" }, sk);
+
+  // interventions
+  const nice = { "nothing changed": "normal", "resample 4.11 only": "resample 4.11 only", "resample 5 random early heads (avg of 5)": "resample 5 random\nearly heads (control)", "resample the 5 step-1 heads": "resample the 5\nstep-1 heads", "rewire the 5 step-1 heads to look 2 back": "rewire step-1 heads\nto look 2 back" };
+  hbars($("#ind-int"), Object.entries(I.interventions).map(([k, v]) => ({ label: nice[k] || k,
+    tip: `<b>${esc(k)}</b><br>predicts next ${f2(v.predicts_next_token)}<br>predicts after-next ${f2(v.predicts_token_after_next)}<br>induction attention ${f2(v.induction_attention)}<br>attention shifted by one ${f2(v.attention_shifted_by_one)}`,
+    vals: [{ v: v.predicts_next_token, c: C.s1 }, { v: v.predicts_token_after_next, c: C.s2 }, { v: v.induction_attention, c: C.axis }] })), { fmt: f2, lw: 170, bh: 11 });
+
+  const L = I.live;
+  $("#ind-live").innerHTML = `<div class="gen"><b>prompt</b><span class="prompt">${esc(L.prompt.replace("<|endoftext|>", ""))}</span></div><div class="gen"><b>normal</b><span class="cont">${esc(L.normal)}</span></div><div class="gen"><b>rewired (step-1 heads look 2 back)</b><span class="cont" style="color:${C.s2}">${esc(L.rewired)}</span></div><p style="font-size:14px">It skips "lighthouse" and jumps to "keeper", then loses the thread. In the Harry example, 4.11 at <span class="tok"> Potter</span> looks at <span class="tok">${esc(L.harry["4.11_at_Potter_looks_at"])}</span>; at the last <span class="tok"> Harry</span>, ${Object.entries(L.harry.induction_heads_at_last_Harry_look_at).map(([h, v]) => `${h} → ${v.map(([t, a]) => `${esc(t.replace("<|endoftext|>", "⟨first token⟩"))} ${f2(a)}`).join(", ")}`).join("; ")}.</p>`;
+
+  // qwen
+  const Q = D.qwen;
+  if (Q) {
+    hbars($("#qwen-acc"), [{ label: "first copy", vals: [{ v: Q.accuracy_first_copy, c: C.axis, name: "accuracy" }] }, { label: "second copy", vals: [{ v: Q.accuracy_second_copy, c: C.s1, name: "accuracy" }] }], { w: 420, lw: 100, bh: 18, fmt: pct });
+    const rows = [...Object.entries(Q.induction_heads).slice(0, 6).map(([h, v]) => ({ label: h + " · induction", vals: [{ v, c: C.s2, name: "induction score" }] })),
+                  ...Object.entries(Q.previous_token_heads).slice(0, 4).map(([h, v]) => ({ label: h + " · prev-token", vals: [{ v, c: C.s1, name: "previous-token score" }] }))];
+    hbars($("#qwen-heads"), rows, { w: 420, lw: 130, bh: 11, rowGap: 6, fmt: f2 });
+  }
+})();
+
+// toc highlight
+const links = [...document.querySelectorAll("#toc a")];
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-20% 0px -70% 0px" });
+document.querySelectorAll("section[id], h3[id], figure[id]").forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

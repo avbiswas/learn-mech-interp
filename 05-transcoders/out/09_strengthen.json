@@ -1,0 +1,8136 @@
+{
+ "game": {
+  "prompts": [
+   {
+    "prompt": "I drank the potion to restore my",
+    "mass": {
+     "base": 0.305,
+     "gamex1": 0.48,
+     "rand0x1": 0.082,
+     "rand1x1": 0.259,
+     "rand2x1": 0.423,
+     "gamex1.5": 0.48,
+     "rand0x1.5": 0.026,
+     "rand1x1.5": 0.177,
+     "rand2x1.5": 0.284,
+     "gamex2": 0.541,
+     "rand0x2": 0.008,
+     "rand1x2": 0.188,
+     "rand2x2": 0.106
+    },
+    "top": {
+     "base": [
+      [
+       " health",
+       0.283
+      ],
+      [
+       " strength",
+       0.13
+      ],
+      [
+       " body",
+       0.085
+      ],
+      [
+       " power",
+       0.051
+      ],
+      [
+       " life",
+       0.042
+      ]
+     ],
+     "gamex1": [
+      [
+       " health",
+       0.308
+      ],
+      [
+       " power",
+       0.081
+      ],
+      [
+       " ability",
+       0.073
+      ],
+      [
+       " HP",
+       0.057
+      ],
+      [
+       " soul",
+       0.02
+      ]
+     ],
+     "rand0x1": [
+      [
+       " body",
+       0.1
+      ],
+      [
+       " strength",
+       0.089
+      ],
+      [
+       " application",
+       0.071
+      ],
+      [
+       " power",
+       0.071
+      ],
+      [
+       " health",
+       0.061
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " ability",
+       0.18
+      ],
+      [
+       " health",
+       0.14
+      ],
+      [
+       " HP",
+       0.102
+      ],
+      [
+       " power",
+       0.074
+      ],
+      [
+       " healing",
+       0.021
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " application",
+       0.271
+      ],
+      [
+       " applications",
+       0.139
+      ],
+      [
+       " body",
+       0.045
+      ],
+      [
+       " power",
+       0.041
+      ],
+      [
+       " strength",
+       0.024
+      ]
+     ],
+     "gamex2": [
+      [
+       " ability",
+       0.326
+      ],
+      [
+       " HP",
+       0.1
+      ],
+      [
+       " power",
+       0.056
+      ],
+      [
+       " health",
+       0.044
+      ],
+      [
+       " stat",
+       0.023
+      ]
+     ],
+     "rand0x2": [
+      [
+       " application",
+       0.403
+      ],
+      [
+       " applications",
+       0.231
+      ],
+      [
+       " city",
+       0.024
+      ],
+      [
+       " power",
+       0.016
+      ],
+      [
+       " body",
+       0.013
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "After dinner, I sat on the couch and picked up the",
+    "mass": {
+     "base": 0.008,
+     "gamex1": 0.067,
+     "rand0x1": 0.008,
+     "rand1x1": 0.012,
+     "rand2x1": 0.01,
+     "gamex1.5": 0.18,
+     "rand0x1.5": 0.005,
+     "rand1x1.5": 0.005,
+     "rand2x1.5": 0.005,
+     "gamex2": 0.314,
+     "rand0x2": 0.003,
+     "rand1x2": 0.0,
+     "rand2x2": 0.002
+    },
+    "top": {
+     "base": [
+      [
+       " phone",
+       0.161
+      ],
+      [
+       " book",
+       0.14
+      ],
+      [
+       " books",
+       0.034
+      ],
+      [
+       " newspaper",
+       0.02
+      ],
+      [
+       " old",
+       0.012
+      ]
+     ],
+     "gamex1": [
+      [
+       " book",
+       0.347
+      ],
+      [
+       " random",
+       0.031
+      ],
+      [
+       " item",
+       0.026
+      ],
+      [
+       " scroll",
+       0.02
+      ],
+      [
+       " phone",
+       0.009
+      ]
+     ],
+     "rand0x1": [
+      [
+       " application",
+       0.16
+      ],
+      [
+       " book",
+       0.15
+      ],
+      [
+       " phone",
+       0.064
+      ],
+      [
+       " books",
+       0.029
+      ],
+      [
+       " newspaper",
+       0.023
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " book",
+       0.243
+      ],
+      [
+       " scroll",
+       0.085
+      ],
+      [
+       " random",
+       0.049
+      ],
+      [
+       " item",
+       0.036
+      ],
+      [
+       " stat",
+       0.026
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " application",
+       0.371
+      ],
+      [
+       " book",
+       0.087
+      ],
+      [
+       " applications",
+       0.045
+      ],
+      [
+       " books",
+       0.018
+      ],
+      [
+       " phone",
+       0.016
+      ]
+     ],
+     "gamex2": [
+      [
+       " scroll",
+       0.153
+      ],
+      [
+       " book",
+       0.127
+      ],
+      [
+       " random",
+       0.044
+      ],
+      [
+       " stat",
+       0.042
+      ],
+      [
+       " item",
+       0.037
+      ]
+     ],
+     "rand0x2": [
+      [
+       " application",
+       0.505
+      ],
+      [
+       " applications",
+       0.063
+      ],
+      [
+       " book",
+       0.045
+      ],
+      [
+       " [",
+       0.022
+      ],
+      [
+       " books",
+       0.01
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "I opened the wooden chest and found a",
+    "mass": {
+     "base": 0.009,
+     "gamex1": 0.041,
+     "rand0x1": 0.006,
+     "rand1x1": 0.008,
+     "rand2x1": 0.013,
+     "gamex1.5": 0.092,
+     "rand0x1.5": 0.004,
+     "rand1x1.5": 0.003,
+     "rand2x1.5": 0.007,
+     "gamex2": 0.155,
+     "rand0x2": 0.003,
+     "rand1x2": 0.001,
+     "rand2x2": 0.002
+    },
+    "top": {
+     "base": [
+      [
+       " small",
+       0.056
+      ],
+      [
+       " box",
+       0.047
+      ],
+      [
+       " wooden",
+       0.029
+      ],
+      [
+       " red",
+       0.023
+      ],
+      [
+       " treasure",
+       0.019
+      ]
+     ],
+     "gamex1": [
+      [
+       " chest",
+       0.077
+      ],
+      [
+       " book",
+       0.047
+      ],
+      [
+       " red",
+       0.04
+      ],
+      [
+       " small",
+       0.034
+      ],
+      [
+       " scroll",
+       0.026
+      ]
+     ],
+     "rand0x1": [
+      [
+       " small",
+       0.092
+      ],
+      [
+       " piece",
+       0.041
+      ],
+      [
+       " book",
+       0.029
+      ],
+      [
+       " picture",
+       0.02
+      ],
+      [
+       " red",
+       0.019
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " scroll",
+       0.066
+      ],
+      [
+       " chest",
+       0.059
+      ],
+      [
+       " book",
+       0.051
+      ],
+      [
+       " red",
+       0.041
+      ],
+      [
+       " small",
+       0.022
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " small",
+       0.103
+      ],
+      [
+       " piece",
+       0.051
+      ],
+      [
+       " book",
+       0.032
+      ],
+      [
+       " picture",
+       0.022
+      ],
+      [
+       " map",
+       0.018
+      ]
+     ],
+     "gamex2": [
+      [
+       " scroll",
+       0.104
+      ],
+      [
+       " book",
+       0.042
+      ],
+      [
+       " red",
+       0.036
+      ],
+      [
+       " chest",
+       0.03
+      ],
+      [
+       " complete",
+       0.026
+      ]
+     ],
+     "rand0x2": [
+      [
+       " small",
+       0.114
+      ],
+      [
+       " piece",
+       0.054
+      ],
+      [
+       " book",
+       0.031
+      ],
+      [
+       " application",
+       0.03
+      ],
+      [
+       " picture",
+       0.02
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "The best way to get stronger is to",
+    "mass": {
+     "base": 0.0,
+     "gamex1": 0.012,
+     "rand0x1": 0.0,
+     "rand1x1": 0.0,
+     "rand2x1": 0.0,
+     "gamex1.5": 0.031,
+     "rand0x1.5": 0.0,
+     "rand1x1.5": 0.0,
+     "rand2x1.5": 0.0,
+     "gamex2": 0.061,
+     "rand0x2": 0.0,
+     "rand1x2": 0.0,
+     "rand2x2": 0.0
+    },
+    "top": {
+     "base": [
+      [
+       " do",
+       0.115
+      ],
+      [
+       " work",
+       0.07
+      ],
+      [
+       " practice",
+       0.046
+      ],
+      [
+       " get",
+       0.044
+      ],
+      [
+       " keep",
+       0.041
+      ]
+     ],
+     "gamex1": [
+      [
+       " do",
+       0.088
+      ],
+      [
+       " keep",
+       0.068
+      ],
+      [
+       " have",
+       0.041
+      ],
+      [
+       " get",
+       0.036
+      ],
+      [
+       " spend",
+       0.035
+      ]
+     ],
+     "rand0x1": [
+      [
+       " apply",
+       0.186
+      ],
+      [
+       " work",
+       0.146
+      ],
+      [
+       " practice",
+       0.095
+      ],
+      [
+       " get",
+       0.043
+      ],
+      [
+       " use",
+       0.038
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " do",
+       0.077
+      ],
+      [
+       " keep",
+       0.068
+      ],
+      [
+       " spend",
+       0.049
+      ],
+      [
+       " have",
+       0.045
+      ],
+      [
+       " get",
+       0.025
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " apply",
+       0.303
+      ],
+      [
+       " work",
+       0.15
+      ],
+      [
+       " practice",
+       0.081
+      ],
+      [
+       " get",
+       0.041
+      ],
+      [
+       " use",
+       0.041
+      ]
+     ],
+     "gamex2": [
+      [
+       " do",
+       0.065
+      ],
+      [
+       " keep",
+       0.057
+      ],
+      [
+       " spend",
+       0.046
+      ],
+      [
+       " have",
+       0.042
+      ],
+      [
+       " go",
+       0.032
+      ]
+     ],
+     "rand0x2": [
+      [
+       " apply",
+       0.352
+      ],
+      [
+       " work",
+       0.144
+      ],
+      [
+       " practice",
+       0.058
+      ],
+      [
+       " get",
+       0.043
+      ],
+      [
+       " use",
+       0.04
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "My little brother spent all weekend",
+    "mass": {
+     "base": 0.001,
+     "gamex1": 0.07,
+     "rand0x1": 0.001,
+     "rand1x1": 0.0,
+     "rand2x1": 0.002,
+     "gamex1.5": 0.148,
+     "rand0x1.5": 0.0,
+     "rand1x1.5": 0.0,
+     "rand2x1.5": 0.001,
+     "gamex2": 0.236,
+     "rand0x2": 0.0,
+     "rand1x2": 0.0,
+     "rand2x2": 0.0
+    },
+    "top": {
+     "base": [
+      [
+       " on",
+       0.137
+      ],
+      [
+       " doing",
+       0.137
+      ],
+      [
+       " at",
+       0.112
+      ],
+      [
+       " in",
+       0.097
+      ],
+      [
+       " playing",
+       0.038
+      ]
+     ],
+     "gamex1": [
+      [
+       " doing",
+       0.163
+      ],
+      [
+       " in",
+       0.096
+      ],
+      [
+       " crafting",
+       0.068
+      ],
+      [
+       " on",
+       0.066
+      ],
+      [
+       " cooking",
+       0.041
+      ]
+     ],
+     "rand0x1": [
+      [
+       " on",
+       0.343
+      ],
+      [
+       " at",
+       0.163
+      ],
+      [
+       " applying",
+       0.139
+      ],
+      [
+       " in",
+       0.047
+      ],
+      [
+       " doing",
+       0.028
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " crafting",
+       0.14
+      ],
+      [
+       " doing",
+       0.125
+      ],
+      [
+       " in",
+       0.095
+      ],
+      [
+       " cooking",
+       0.055
+      ],
+      [
+       " on",
+       0.049
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " on",
+       0.389
+      ],
+      [
+       " at",
+       0.178
+      ],
+      [
+       " applying",
+       0.134
+      ],
+      [
+       " of",
+       0.038
+      ],
+      [
+       " applications",
+       0.034
+      ]
+     ],
+     "gamex2": [
+      [
+       " crafting",
+       0.208
+      ],
+      [
+       " in",
+       0.093
+      ],
+      [
+       " doing",
+       0.092
+      ],
+      [
+       " cooking",
+       0.048
+      ],
+      [
+       " on",
+       0.037
+      ]
+     ],
+     "rand0x2": [
+      [
+       " on",
+       0.373
+      ],
+      [
+       " at",
+       0.177
+      ],
+      [
+       " applying",
+       0.099
+      ],
+      [
+       " applications",
+       0.083
+      ],
+      [
+       " of",
+       0.06
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "mass": {
+     "base": 0.013,
+     "gamex1": 0.106,
+     "rand0x1": 0.007,
+     "rand1x1": 0.012,
+     "rand2x1": 0.014,
+     "gamex1.5": 0.168,
+     "rand0x1.5": 0.004,
+     "rand1x1.5": 0.009,
+     "rand2x1.5": 0.011,
+     "gamex2": 0.245,
+     "rand0x2": 0.002,
+     "rand1x2": 0.003,
+     "rand2x2": 0.007
+    },
+    "top": {
+     "base": [
+      [
+       " keys",
+       0.073
+      ],
+      [
+       " money",
+       0.07
+      ],
+      [
+       " phone",
+       0.032
+      ],
+      [
+       " data",
+       0.03
+      ],
+      [
+       " old",
+       0.029
+      ]
+     ],
+     "gamex1": [
+      [
+       " keys",
+       0.036
+      ],
+      [
+       " money",
+       0.033
+      ],
+      [
+       " power",
+       0.023
+      ],
+      [
+       " data",
+       0.019
+      ],
+      [
+       " items",
+       0.017
+      ]
+     ],
+     "rand0x1": [
+      [
+       " applications",
+       0.126
+      ],
+      [
+       " application",
+       0.083
+      ],
+      [
+       " work",
+       0.036
+      ],
+      [
+       " phone",
+       0.032
+      ],
+      [
+       " information",
+       0.017
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " power",
+       0.023
+      ],
+      [
+       " HP",
+       0.019
+      ],
+      [
+       " ability",
+       0.019
+      ],
+      [
+       " progress",
+       0.018
+      ],
+      [
+       " item",
+       0.017
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " applications",
+       0.233
+      ],
+      [
+       " application",
+       0.139
+      ],
+      [
+       " work",
+       0.036
+      ],
+      [
+       " phone",
+       0.019
+      ],
+      [
+       " books",
+       0.014
+      ]
+     ],
+     "gamex2": [
+      [
+       " quest",
+       0.053
+      ],
+      [
+       " ability",
+       0.045
+      ],
+      [
+       " boss",
+       0.026
+      ],
+      [
+       " item",
+       0.024
+      ],
+      [
+       " stat",
+       0.021
+      ]
+     ],
+     "rand0x2": [
+      [
+       " applications",
+       0.309
+      ],
+      [
+       " application",
+       0.178
+      ],
+      [
+       " work",
+       0.029
+      ],
+      [
+       " [",
+       0.012
+      ],
+      [
+       " books",
+       0.011
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "mass": {
+     "base": 0.002,
+     "gamex1": 0.094,
+     "rand0x1": 0.001,
+     "rand1x1": 0.0,
+     "rand2x1": 0.008,
+     "gamex1.5": 0.217,
+     "rand0x1.5": 0.001,
+     "rand1x1.5": 0.0,
+     "rand2x1.5": 0.01,
+     "gamex2": 0.332,
+     "rand0x2": 0.001,
+     "rand1x2": 0.0,
+     "rand2x2": 0.009
+    },
+    "top": {
+     "base": [
+      [
+       " phone",
+       0.537
+      ],
+      [
+       " watch",
+       0.08
+      ],
+      [
+       " email",
+       0.036
+      ],
+      [
+       " cell",
+       0.023
+      ],
+      [
+       " alarm",
+       0.015
+      ]
+     ],
+     "gamex1": [
+      [
+       " watch",
+       0.132
+      ],
+      [
+       " phone",
+       0.061
+      ],
+      [
+       " email",
+       0.038
+      ],
+      [
+       " head",
+       0.037
+      ],
+      [
+       " eyes",
+       0.035
+      ]
+     ],
+     "rand0x1": [
+      [
+       " phone",
+       0.355
+      ],
+      [
+       " application",
+       0.087
+      ],
+      [
+       " watch",
+       0.074
+      ],
+      [
+       " email",
+       0.025
+      ],
+      [
+       " applications",
+       0.024
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " boss",
+       0.067
+      ],
+      [
+       " watch",
+       0.051
+      ],
+      [
+       " eyes",
+       0.047
+      ],
+      [
+       " HP",
+       0.042
+      ],
+      [
+       " backpack",
+       0.037
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " application",
+       0.252
+      ],
+      [
+       " phone",
+       0.159
+      ],
+      [
+       " applications",
+       0.089
+      ],
+      [
+       " watch",
+       0.04
+      ],
+      [
+       " time",
+       0.019
+      ]
+     ],
+     "gamex2": [
+      [
+       " boss",
+       0.11
+      ],
+      [
+       " ability",
+       0.09
+      ],
+      [
+       " eyes",
+       0.041
+      ],
+      [
+       " HP",
+       0.039
+      ],
+      [
+       " vision",
+       0.033
+      ]
+     ],
+     "rand0x2": [
+      [
+       " application",
+       0.376
+      ],
+      [
+       " applications",
+       0.155
+      ],
+      [
+       " phone",
+       0.045
+      ],
+      [
+       " time",
+       0.016
+      ],
+      [
+       " watch",
+       0.015
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "She saved up for months to buy a new",
+    "mass": {
+     "base": 0.001,
+     "gamex1": 0.068,
+     "rand0x1": 0.002,
+     "rand1x1": 0.001,
+     "rand2x1": 0.001,
+     "gamex1.5": 0.206,
+     "rand0x1.5": 0.001,
+     "rand1x1.5": 0.002,
+     "rand2x1.5": 0.001,
+     "gamex2": 0.422,
+     "rand0x2": 0.001,
+     "rand1x2": 0.003,
+     "rand2x2": 0.001
+    },
+    "top": {
+     "base": [
+      [
+       " car",
+       0.36
+      ],
+      [
+       " house",
+       0.113
+      ],
+      [
+       " home",
+       0.1
+      ],
+      [
+       " phone",
+       0.025
+      ],
+      [
+       " computer",
+       0.023
+      ]
+     ],
+     "gamex1": [
+      [
+       " car",
+       0.316
+      ],
+      [
+       " home",
+       0.11
+      ],
+      [
+       " house",
+       0.056
+      ],
+      [
+       " item",
+       0.039
+      ],
+      [
+       " book",
+       0.012
+      ]
+     ],
+     "rand0x1": [
+      [
+       " car",
+       0.189
+      ],
+      [
+       " application",
+       0.157
+      ],
+      [
+       " home",
+       0.095
+      ],
+      [
+       " apartment",
+       0.046
+      ],
+      [
+       " house",
+       0.024
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " car",
+       0.16
+      ],
+      [
+       " item",
+       0.075
+      ],
+      [
+       " home",
+       0.075
+      ],
+      [
+       " quest",
+       0.067
+      ],
+      [
+       " house",
+       0.032
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " application",
+       0.4
+      ],
+      [
+       " car",
+       0.085
+      ],
+      [
+       " home",
+       0.049
+      ],
+      [
+       " apartment",
+       0.038
+      ],
+      [
+       " book",
+       0.016
+      ]
+     ],
+     "gamex2": [
+      [
+       " quest",
+       0.24
+      ],
+      [
+       " item",
+       0.082
+      ],
+      [
+       " car",
+       0.037
+      ],
+      [
+       " home",
+       0.028
+      ],
+      [
+       " ability",
+       0.025
+      ]
+     ],
+     "rand0x2": [
+      [
+       " application",
+       0.591
+      ],
+      [
+       " car",
+       0.026
+      ],
+      [
+       " apartment",
+       0.024
+      ],
+      [
+       " home",
+       0.019
+      ],
+      [
+       " book",
+       0.016
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "The old man in the village told me to find the",
+    "mass": {
+     "base": 0.002,
+     "gamex1": 0.026,
+     "rand0x1": 0.001,
+     "rand1x1": 0.002,
+     "rand2x1": 0.003,
+     "gamex1.5": 0.063,
+     "rand0x1.5": 0.001,
+     "rand1x1.5": 0.001,
+     "rand2x1.5": 0.002,
+     "gamex2": 0.114,
+     "rand0x2": 0.001,
+     "rand1x2": 0.001,
+     "rand2x2": 0.001
+    },
+    "top": {
+     "base": [
+      [
+       " number",
+       0.084
+      ],
+      [
+       " sum",
+       0.061
+      ],
+      [
+       " value",
+       0.053
+      ],
+      [
+       " area",
+       0.038
+      ],
+      [
+       " smallest",
+       0.03
+      ]
+     ],
+     "gamex1": [
+      [
+       " value",
+       0.112
+      ],
+      [
+       " number",
+       0.055
+      ],
+      [
+       " sum",
+       0.047
+      ],
+      [
+       " maximum",
+       0.045
+      ],
+      [
+       " equation",
+       0.037
+      ]
+     ],
+     "rand0x1": [
+      [
+       " number",
+       0.068
+      ],
+      [
+       " maximum",
+       0.054
+      ],
+      [
+       " application",
+       0.053
+      ],
+      [
+       " product",
+       0.053
+      ],
+      [
+       " least",
+       0.05
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " value",
+       0.145
+      ],
+      [
+       " maximum",
+       0.048
+      ],
+      [
+       " number",
+       0.038
+      ],
+      [
+       " sum",
+       0.035
+      ],
+      [
+       " item",
+       0.028
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " application",
+       0.139
+      ],
+      [
+       " maximum",
+       0.061
+      ],
+      [
+       " applications",
+       0.051
+      ],
+      [
+       " least",
+       0.05
+      ],
+      [
+       " number",
+       0.049
+      ]
+     ],
+     "gamex2": [
+      [
+       " value",
+       0.155
+      ],
+      [
+       " item",
+       0.039
+      ],
+      [
+       " maximum",
+       0.037
+      ],
+      [
+       " ability",
+       0.025
+      ],
+      [
+       " number",
+       0.024
+      ]
+     ],
+     "rand0x2": [
+      [
+       " application",
+       0.234
+      ],
+      [
+       " applications",
+       0.086
+      ],
+      [
+       " maximum",
+       0.063
+      ],
+      [
+       " best",
+       0.05
+      ],
+      [
+       " minimum",
+       0.05
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "Before the big meeting, I need to upgrade my",
+    "mass": {
+     "base": 0.011,
+     "gamex1": 0.085,
+     "rand0x1": 0.004,
+     "rand1x1": 0.004,
+     "rand2x1": 0.008,
+     "gamex1.5": 0.144,
+     "rand0x1.5": 0.003,
+     "rand1x1.5": 0.002,
+     "rand2x1.5": 0.006,
+     "gamex2": 0.222,
+     "rand0x2": 0.002,
+     "rand1x2": 0.001,
+     "rand2x2": 0.003
+    },
+    "top": {
+     "base": [
+      [
+       " computer",
+       0.061
+      ],
+      [
+       " phone",
+       0.054
+      ],
+      [
+       " laptop",
+       0.041
+      ],
+      [
+       " system",
+       0.025
+      ],
+      [
+       " Windows",
+       0.02
+      ]
+     ],
+     "gamex1": [
+      [
+       " system",
+       0.047
+      ],
+      [
+       " PC",
+       0.033
+      ],
+      [
+       " car",
+       0.03
+      ],
+      [
+       " computer",
+       0.027
+      ],
+      [
+       " equipment",
+       0.025
+      ]
+     ],
+     "rand0x1": [
+      [
+       " application",
+       0.139
+      ],
+      [
+       " phone",
+       0.039
+      ],
+      [
+       " PC",
+       0.038
+      ],
+      [
+       " computer",
+       0.037
+      ],
+      [
+       " Windows",
+       0.028
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " system",
+       0.038
+      ],
+      [
+       " equipment",
+       0.025
+      ],
+      [
+       " PC",
+       0.024
+      ],
+      [
+       " boss",
+       0.019
+      ],
+      [
+       " HP",
+       0.018
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " application",
+       0.243
+      ],
+      [
+       " applications",
+       0.054
+      ],
+      [
+       " PC",
+       0.036
+      ],
+      [
+       " computer",
+       0.023
+      ],
+      [
+       " Windows",
+       0.023
+      ]
+     ],
+     "gamex2": [
+      [
+       " quest",
+       0.042
+      ],
+      [
+       " boss",
+       0.039
+      ],
+      [
+       " ability",
+       0.028
+      ],
+      [
+       " system",
+       0.028
+      ],
+      [
+       " stat",
+       0.022
+      ]
+     ],
+     "rand0x2": [
+      [
+       " application",
+       0.318
+      ],
+      [
+       " applications",
+       0.082
+      ],
+      [
+       " PC",
+       0.027
+      ],
+      [
+       " work",
+       0.019
+      ],
+      [
+       " Windows",
+       0.016
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "mass": {
+     "base": 0.01,
+     "gamex1": 0.119,
+     "rand0x1": 0.004,
+     "rand1x1": 0.008,
+     "rand2x1": 0.003,
+     "gamex1.5": 0.204,
+     "rand0x1.5": 0.002,
+     "rand1x1.5": 0.003,
+     "rand2x1.5": 0.002,
+     "gamex2": 0.278,
+     "rand0x2": 0.002,
+     "rand1x2": 0.001,
+     "rand2x2": 0.001
+    },
+    "top": {
+     "base": [
+      [
+       " strange",
+       0.037
+      ],
+      [
+       " group",
+       0.028
+      ],
+      [
+       " small",
+       0.028
+      ],
+      [
+       " large",
+       0.021
+      ],
+      [
+       " glowing",
+       0.021
+      ]
+     ],
+     "gamex1": [
+      [
+       " monster",
+       0.062
+      ],
+      [
+       " glowing",
+       0.055
+      ],
+      [
+       " boss",
+       0.048
+      ],
+      [
+       " black",
+       0.032
+      ],
+      [
+       " creature",
+       0.015
+      ]
+     ],
+     "rand0x1": [
+      [
+       " small",
+       0.062
+      ],
+      [
+       " dark",
+       0.041
+      ],
+      [
+       " single",
+       0.032
+      ],
+      [
+       " glowing",
+       0.027
+      ],
+      [
+       " large",
+       0.024
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " boss",
+       0.108
+      ],
+      [
+       " monster",
+       0.072
+      ],
+      [
+       " glowing",
+       0.045
+      ],
+      [
+       " black",
+       0.038
+      ],
+      [
+       " red",
+       0.015
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " small",
+       0.07
+      ],
+      [
+       " dark",
+       0.044
+      ],
+      [
+       " single",
+       0.043
+      ],
+      [
+       " faint",
+       0.027
+      ],
+      [
+       " large",
+       0.021
+      ]
+     ],
+     "gamex2": [
+      [
+       " boss",
+       0.168
+      ],
+      [
+       " monster",
+       0.06
+      ],
+      [
+       " black",
+       0.041
+      ],
+      [
+       " glowing",
+       0.029
+      ],
+      [
+       " quest",
+       0.029
+      ]
+     ],
+     "rand0x2": [
+      [
+       " small",
+       0.074
+      ],
+      [
+       " single",
+       0.048
+      ],
+      [
+       " dark",
+       0.039
+      ],
+      [
+       " faint",
+       0.025
+      ],
+      [
+       " well",
+       0.025
+      ]
+     ]
+    }
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "mass": {
+     "base": 0.0,
+     "gamex1": 0.009,
+     "rand0x1": 0.0,
+     "rand1x1": 0.0,
+     "rand2x1": 0.0,
+     "gamex1.5": 0.026,
+     "rand0x1.5": 0.0,
+     "rand1x1.5": 0.0,
+     "rand2x1.5": 0.0,
+     "gamex2": 0.054,
+     "rand0x2": 0.0,
+     "rand1x2": 0.0,
+     "rand2x2": 0.0
+    },
+    "top": {
+     "base": [
+      [
+       " watching",
+       0.183
+      ],
+      [
+       " having",
+       0.079
+      ],
+      [
+       " the",
+       0.059
+      ],
+      [
+       " going",
+       0.047
+      ],
+      [
+       " reading",
+       0.042
+      ]
+     ],
+     "gamex1": [
+      [
+       " watching",
+       0.135
+      ],
+      [
+       " going",
+       0.091
+      ],
+      [
+       " cooking",
+       0.085
+      ],
+      [
+       " having",
+       0.063
+      ],
+      [
+       " to",
+       0.034
+      ]
+     ],
+     "rand0x1": [
+      [
+       " watching",
+       0.364
+      ],
+      [
+       " the",
+       0.06
+      ],
+      [
+       " going",
+       0.043
+      ],
+      [
+       " having",
+       0.041
+      ],
+      [
+       " applying",
+       0.034
+      ]
+     ],
+     "gamex1.5": [
+      [
+       " watching",
+       0.104
+      ],
+      [
+       " going",
+       0.103
+      ],
+      [
+       " cooking",
+       0.088
+      ],
+      [
+       " having",
+       0.042
+      ],
+      [
+       " doing",
+       0.042
+      ]
+     ],
+     "rand0x1.5": [
+      [
+       " watching",
+       0.348
+      ],
+      [
+       " applying",
+       0.097
+      ],
+      [
+       " the",
+       0.064
+      ],
+      [
+       " going",
+       0.034
+      ],
+      [
+       " having",
+       0.025
+      ]
+     ],
+     "gamex2": [
+      [
+       " going",
+       0.098
+      ],
+      [
+       " watching",
+       0.082
+      ],
+      [
+       " cooking",
+       0.068
+      ],
+      [
+       " doing",
+       0.057
+      ],
+      [
+       " crafting",
+       0.04
+      ]
+     ],
+     "rand0x2": [
+      [
+       " watching",
+       0.267
+      ],
+      [
+       " applying",
+       0.151
+      ],
+      [
+       " the",
+       0.075
+      ],
+      [
+       " getting",
+       0.031
+      ],
+      [
+       " going",
+       0.029
+      ]
+     ]
+    }
+   }
+  ],
+  "average": {
+   "base": 0.03,
+   "gamex1": 0.098,
+   "rand0x1": 0.01,
+   "rand1x1": 0.026,
+   "rand2x1": 0.04,
+   "gamex1.5": 0.163,
+   "rand0x1.5": 0.004,
+   "rand1x1.5": 0.017,
+   "rand2x1.5": 0.027,
+   "gamex2": 0.248,
+   "rand0x2": 0.002,
+   "rand1x2": 0.017,
+   "rand2x2": 0.011
+  },
+  "written": [
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "base",
+    "seed": 0,
+    "text": " data on my phone. I need to get my data back. I have no idea what to do next. I have a smartphone and I need to use it for work, and I need to keep"
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "base",
+    "seed": 1,
+    "text": " keys. Now I need to find them. I'm very frustrated. I'm thinking about how to solve this problem, but I'm not sure how to proceed. What should I do next?\nOkay"
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "base",
+    "seed": 2,
+    "text": " credit card information. I have no idea where the information is, and I don't know how to proceed. What should I do next? I'm trying to be helpful to my family, and I"
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "game x1.5",
+    "seed": 0,
+    "text": " items on a quest in a quest system boss boss drop drop boss drop boss drop quest system, boss boss boss boss quest system, boss boss boss boss boss quest system, boss boss boss boss boss boss"
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "game x1.5",
+    "seed": 1,
+    "text": " shiny hair and have a new hair style that is a bit more than normal. I am now going to do a hair check to confirm my new hair condition. I can hear a bit more of the"
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "game x1.5",
+    "seed": 2,
+    "text": " item drops from my main quest system and now I can't access my quest system. How do I fix this issue? What can I do now to regain access to my quest system and regain all my"
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "random x1.5",
+    "seed": 0,
+    "text": " applications on my iPhone. I tried to use my applications on my Apple Watch. I can see the applications on my Apple Watch, but I can't use them. Why is that?\nApplication on Apple"
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "random x1.5",
+    "seed": 1,
+    "text": " application of the book and had to apply for an application of the application of the application of the application of the application of the application of the application of the application of the application of the application of the"
+   },
+   {
+    "prompt": "Yesterday I lost all my",
+    "kind": "random x1.5",
+    "seed": 2,
+    "text": " applications on my PC, and I have to use my work phone for all applications. Now I have to use the work phone to work for work. Can I apply for work applications on my work phone"
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "base",
+    "seed": 0,
+    "text": " phone. I checked my phone and I saw that my phone was broken. I had to get to the hospital. I called my doctor, and I told him what I saw on the phone. He"
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "base",
+    "seed": 1,
+    "text": " phone. I had a new phone, and I was very excited. I was excited because I had a new phone, and I was excited because I was excited. I was excited because I was excited"
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "base",
+    "seed": 2,
+    "text": " phone. I looked at my phone and saw that it had been a long time since I last used it. I started thinking about the time I had used it. I thought about how much time I"
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "game x1.5",
+    "seed": 0,
+    "text": " vision. I checked my vision and I saw something that I would call a \"soul.\" I was completely normal, but I could feel a presence. I was completely normal in the way that I"
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "game x1.5",
+    "seed": 1,
+    "text": " HP balance. Now, I have a very strong stat drop from the first to the second to the third to the fourth quest, and the balance drops to -120000, which"
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "game x1.5",
+    "seed": 2,
+    "text": " backpack. But now I feel really weak. I can feel my blood going down my chest, and I feel like I'm going to faint. I can feel my head going down to my back."
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "random x1.5",
+    "seed": 0,
+    "text": " phone. I checked my phone and saw that my application had been successfully installed. I then went to the application's website, and saw that there was a specific application for my application. I then went"
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "random x1.5",
+    "seed": 1,
+    "text": " phone. But the application of the application is on my phone, and I could see the application of the application on my screen. Then I used the application of the application, and I could see the"
+   },
+   {
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "kind": "random x1.5",
+    "seed": 2,
+    "text": " application form. I could see that I have already applied for my college application in the application form. I had to apply for college application for a single application, which means that I have already applied for"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "base",
+    "seed": 0,
+    "text": " group of people standing in front of a large cave door. The door was closed, and we were told that the doors are closed in the dark. The people are standing in front of the door,"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "base",
+    "seed": 1,
+    "text": " strange light. We were able to see the light from the cave. We were able to see the light from the cave. We were able to see the light from the cave. We were able to"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "base",
+    "seed": 2,
+    "text": " small number of trees, but we didn't find any treasure. Why is that possible? What could be the reason? What could be the reason for the absence of any treasure?\n\nPlease explain why that"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "game x1.5",
+    "seed": 0,
+    "text": " monster boss in the end boss boss drop mechanic. The boss boss drops a mechanic ability stat, and the quest stat is 350. Now, the quest stat is 350,"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "game x1.5",
+    "seed": 1,
+    "text": " creature of pure power and ability. The creature was a massive, unenchanted, and unbreakable item that had been completely lost in the end boss's quest to complete his ability. It was"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "game x1.5",
+    "seed": 2,
+    "text": " monster at the end, but we didn't know how to fight it. We had to fight it with a blade or a weapon, or use a magic item. The result was that we killed the"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "random x1.5",
+    "seed": 0,
+    "text": " small application on the screen of the application server. The application server has been running for application servers on the application server. At the application server, we can see the application server running. At the application"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "random x1.5",
+    "seed": 1,
+    "text": " small application on the screen. The application is for applications of high-speed electricity. The application has a small number of applications. The application has a small number of applications. The application has a small number"
+   },
+   {
+    "prompt": "We walked into the dark cave and saw a",
+    "kind": "random x1.5",
+    "seed": 2,
+    "text": " small number of applications on the screen. We were excited, because we could see that the application was not for the applications that were already on the screen. But when we looked at the applications, we"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "base",
+    "seed": 0,
+    "text": " watching some of the best music in the world. The music has been a big part of my life, and I have a special relationship with it. I am very grateful to be able to watch it"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "base",
+    "seed": 1,
+    "text": " watching the game. It's the first time I've ever been to the game, and I can't wait to see the final match. I feel so excited to be here, and I feel so"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "base",
+    "seed": 2,
+    "text": " going to the beach, where I can enjoy the sun, relax, and read a book. I love the ocean and the sea, and I enjoy the quiet and peacefulness of the beach. I"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "game x1.5",
+    "seed": 0,
+    "text": " watching some random video on YouTube, which is a completely new boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "game x1.5",
+    "seed": 1,
+    "text": " gathering all the items required for the event and dropping them off at the event location. I feel that I am doing good work for my quest to become an event coordinator. The quest is to make sure"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "game x1.5",
+    "seed": 2,
+    "text": " going to the open air event with my boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss boss"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "random x1.5",
+    "seed": 0,
+    "text": " watching some of the best of the applications in the web applications. I could see the application of the web application in real applications. The application of web application in real applications is not just for the web"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "random x1.5",
+    "seed": 1,
+    "text": " watching the application of the new application for the school application, and applying to the application for the school application. I am very excited to see the application of the application for the school application, and applying"
+   },
+   {
+    "prompt": "My favourite part of the weekend is",
+    "kind": "random x1.5",
+    "seed": 2,
+    "text": " going to the restaurant application. I have been waiting for a chance to apply to a restaurant application for a while, and I have been trying to apply for it on the web for some time. On"
+   }
+  ],
+  "words": [
+   " quest",
+   " boss",
+   " level",
+   " HP",
+   " item",
+   " items",
+   " player",
+   " game",
+   " games",
+   " skill",
+   " skills",
+   " ability",
+   " abilities",
+   " mana",
+   " XP",
+   " loot",
+   " NPC",
+   " inventory",
+   " enemy",
+   " enemies",
+   " coins",
+   " gold",
+   " dungeon",
+   " weapon",
+   " weapons",
+   " armor",
+   " crafting",
+   " stats",
+   " stat",
+   " scroll",
+   " potion",
+   " character",
+   " characters",
+   " monsters",
+   " monster",
+   " spell",
+   " spells",
+   " points",
+   " health",
+   " gems"
+  ]
+ },
+ "lang": {
+  "hot": {
+   "base": {
+    "en": 0.948,
+    "zh": 0.9
+   },
+   "n_shared": 19,
+   "shared": [
+    [
+     5,
+     154779
+    ],
+    [
+     11,
+     28169
+    ],
+    [
+     16,
+     112644
+    ],
+    [
+     18,
+     120357
+    ],
+    [
+     19,
+     28315
+    ],
+    [
+     19,
+     148468
+    ],
+    [
+     20,
+     44286
+    ],
+    [
+     20,
+     94924
+    ],
+    [
+     20,
+     138100
+    ],
+    [
+     21,
+     104610
+    ],
+    [
+     22,
+     423
+    ],
+    [
+     22,
+     112190
+    ],
+    [
+     23,
+     36510
+    ],
+    [
+     23,
+     78612
+    ],
+    [
+     24,
+     48325
+    ],
+    [
+     24,
+     119197
+    ],
+    [
+     24,
+     124037
+    ],
+    [
+     26,
+     94811
+    ],
+    [
+     27,
+     162211
+    ]
+   ],
+   "error": {
+    "en": 0.114,
+    "zh": 0.141
+   },
+   "off": {
+    "hot": [
+     0.0,
+     0.0
+    ],
+    "big": [
+     0.738,
+     0.81
+    ],
+    "fast": [
+     0.735,
+     0.813
+    ],
+    "up": [
+     0.782,
+     0.852
+    ],
+    "happy": [
+     0.749,
+     0.818
+    ]
+   }
+  },
+  "big": {
+   "base": {
+    "en": 0.913,
+    "zh": 0.681
+   },
+   "n_shared": 13,
+   "shared": [
+    [
+     4,
+     111210
+    ],
+    [
+     16,
+     150168
+    ],
+    [
+     19,
+     159694
+    ],
+    [
+     20,
+     70476
+    ],
+    [
+     20,
+     138100
+    ],
+    [
+     21,
+     5477
+    ],
+    [
+     23,
+     41289
+    ],
+    [
+     23,
+     49693
+    ],
+    [
+     24,
+     61946
+    ],
+    [
+     25,
+     39132
+    ],
+    [
+     25,
+     53986
+    ],
+    [
+     26,
+     119778
+    ],
+    [
+     27,
+     162211
+    ]
+   ],
+   "error": {
+    "en": 0.165,
+    "zh": 0.263
+   },
+   "off": {
+    "hot": [
+     0.667,
+     0.474
+    ],
+    "big": [
+     0.011,
+     0.159
+    ],
+    "fast": [
+     0.707,
+     0.454
+    ],
+    "up": [
+     0.755,
+     0.668
+    ],
+    "happy": [
+     0.746,
+     0.584
+    ]
+   }
+  },
+  "fast": {
+   "base": {
+    "en": 0.92,
+    "zh": 0.962
+   },
+   "n_shared": 15,
+   "shared": [
+    [
+     0,
+     22957
+    ],
+    [
+     4,
+     76048
+    ],
+    [
+     10,
+     147872
+    ],
+    [
+     16,
+     59402
+    ],
+    [
+     19,
+     27448
+    ],
+    [
+     20,
+     138100
+    ],
+    [
+     20,
+     153675
+    ],
+    [
+     21,
+     78485
+    ],
+    [
+     22,
+     39876
+    ],
+    [
+     23,
+     163571
+    ],
+    [
+     25,
+     4139
+    ],
+    [
+     25,
+     146140
+    ],
+    [
+     26,
+     43878
+    ],
+    [
+     26,
+     106947
+    ],
+    [
+     27,
+     162211
+    ]
+   ],
+   "error": {
+    "en": 0.192,
+    "zh": 0.186
+   },
+   "off": {
+    "hot": [
+     0.621,
+     0.911
+    ],
+    "big": [
+     0.62,
+     0.849
+    ],
+    "fast": [
+     0.011,
+     0.002
+    ],
+    "up": [
+     0.686,
+     0.93
+    ],
+    "happy": [
+     0.665,
+     0.907
+    ]
+   }
+  },
+  "up": {
+   "base": {
+    "en": 0.888,
+    "zh": 0.363
+   },
+   "n_shared": 6,
+   "shared": [
+    [
+     11,
+     28169
+    ],
+    [
+     21,
+     147209
+    ],
+    [
+     23,
+     73094
+    ],
+    [
+     24,
+     104736
+    ],
+    [
+     25,
+     50247
+    ],
+    [
+     27,
+     162211
+    ]
+   ],
+   "error": {
+    "en": 0.155,
+    "zh": 0.284
+   },
+   "off": {
+    "hot": [
+     0.654,
+     0.334
+    ],
+    "big": [
+     0.676,
+     0.321
+    ],
+    "fast": [
+     0.676,
+     0.321
+    ],
+    "up": [
+     0.744,
+     0.325
+    ],
+    "happy": [
+     0.71,
+     0.327
+    ]
+   }
+  },
+  "happy": {
+   "base": {
+    "en": 0.749,
+    "zh": 0.011
+   },
+   "n_shared": 12,
+   "shared": [
+    [
+     16,
+     57961
+    ],
+    [
+     17,
+     41451
+    ],
+    [
+     18,
+     22841
+    ],
+    [
+     19,
+     125051
+    ],
+    [
+     20,
+     60099
+    ],
+    [
+     20,
+     158264
+    ],
+    [
+     21,
+     55772
+    ],
+    [
+     22,
+     28562
+    ],
+    [
+     23,
+     86232
+    ],
+    [
+     24,
+     154875
+    ],
+    [
+     26,
+     71437
+    ],
+    [
+     27,
+     162211
+    ]
+   ],
+   "error": {
+    "en": 0.144,
+    "zh": 0.203
+   },
+   "off": {
+    "hot": [
+     0.322,
+     0.012
+    ],
+    "big": [
+     0.317,
+     0.012
+    ],
+    "fast": [
+     0.317,
+     0.012
+    ],
+    "up": [
+     0.482,
+     0.011
+    ],
+    "happy": [
+     0.001,
+     0.002
+    ]
+   }
+  }
+ },
+ "swap": [
+  {
+   "a": "Fact: Serena Williams plays the sport of",
+   "b": "Fact: Tiger Woods plays the sport of",
+   "ans_a": " tennis",
+   "ans_b": " golf",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.226,
+     "top": [
+      [
+       " golf",
+       0.263
+      ],
+      [
+       " tennis",
+       0.226
+      ],
+      [
+       " basketball",
+       0.039
+      ],
+      [
+       " bad",
+       0.036
+      ]
+     ],
+     "a_feats": [
+      [
+       21,
+       110315
+      ],
+      [
+       7,
+       32139
+      ],
+      [
+       25,
+       93411
+      ],
+      [
+       6,
+       140119
+      ]
+     ],
+     "b_feats": [
+      [
+       21,
+       40009
+      ],
+      [
+       21,
+       79482
+      ],
+      [
+       26,
+       82044
+      ],
+      [
+       20,
+       68050
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.213,
+     "top": [
+      [
+       " tennis",
+       0.213
+      ],
+      [
+       " golf",
+       0.107
+      ],
+      [
+       " basketball",
+       0.061
+      ],
+      [
+       " swimming",
+       0.041
+      ]
+     ],
+     "a_feats": [
+      [
+       21,
+       110315
+      ],
+      [
+       7,
+       32139
+      ],
+      [
+       25,
+       93411
+      ],
+      [
+       6,
+       140119
+      ],
+      [
+       20,
+       128613
+      ],
+      [
+       25,
+       58159
+      ],
+      [
+       7,
+       144492
+      ],
+      [
+       22,
+       32131
+      ]
+     ],
+     "b_feats": [
+      [
+       21,
+       40009
+      ],
+      [
+       21,
+       79482
+      ],
+      [
+       26,
+       82044
+      ],
+      [
+       20,
+       68050
+      ],
+      [
+       3,
+       30978
+      ],
+      [
+       21,
+       153862
+      ],
+      [
+       20,
+       107662
+      ],
+      [
+       3,
+       70362
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.146,
+     "top": [
+      [
+       " tennis",
+       0.146
+      ],
+      [
+       " golf",
+       0.095
+      ],
+      [
+       " basketball",
+       0.061
+      ],
+      [
+       " swimming",
+       0.045
+      ]
+     ],
+     "a_feats": [
+      [
+       21,
+       110315
+      ],
+      [
+       7,
+       32139
+      ],
+      [
+       25,
+       93411
+      ],
+      [
+       6,
+       140119
+      ],
+      [
+       20,
+       128613
+      ],
+      [
+       25,
+       58159
+      ],
+      [
+       7,
+       144492
+      ],
+      [
+       22,
+       32131
+      ],
+      [
+       23,
+       1904
+      ],
+      [
+       9,
+       25571
+      ],
+      [
+       25,
+       120161
+      ],
+      [
+       0,
+       58572
+      ],
+      [
+       8,
+       56242
+      ],
+      [
+       17,
+       99486
+      ],
+      [
+       7,
+       60670
+      ],
+      [
+       10,
+       19533
+      ]
+     ],
+     "b_feats": [
+      [
+       21,
+       40009
+      ],
+      [
+       21,
+       79482
+      ],
+      [
+       26,
+       82044
+      ],
+      [
+       20,
+       68050
+      ],
+      [
+       3,
+       30978
+      ],
+      [
+       21,
+       153862
+      ],
+      [
+       20,
+       107662
+      ],
+      [
+       3,
+       70362
+      ],
+      [
+       16,
+       34366
+      ],
+      [
+       18,
+       144973
+      ],
+      [
+       21,
+       87015
+      ],
+      [
+       20,
+       146655
+      ],
+      [
+       7,
+       123420
+      ],
+      [
+       6,
+       66070
+      ],
+      [
+       1,
+       126756
+      ],
+      [
+       2,
+       14656
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.3,
+     "top": [
+      [
+       " tennis",
+       0.3
+      ],
+      [
+       " golf",
+       0.079
+      ],
+      [
+       " basketball",
+       0.073
+      ],
+      [
+       " swimming",
+       0.052
+      ]
+     ],
+     "a_feats": [
+      [
+       21,
+       110315
+      ],
+      [
+       7,
+       32139
+      ],
+      [
+       25,
+       93411
+      ],
+      [
+       6,
+       140119
+      ],
+      [
+       20,
+       128613
+      ],
+      [
+       25,
+       58159
+      ],
+      [
+       7,
+       144492
+      ],
+      [
+       22,
+       32131
+      ],
+      [
+       23,
+       1904
+      ],
+      [
+       9,
+       25571
+      ],
+      [
+       25,
+       120161
+      ],
+      [
+       0,
+       58572
+      ],
+      [
+       8,
+       56242
+      ],
+      [
+       17,
+       99486
+      ],
+      [
+       7,
+       60670
+      ],
+      [
+       10,
+       19533
+      ],
+      [
+       1,
+       53746
+      ],
+      [
+       0,
+       27617
+      ],
+      [
+       17,
+       102585
+      ],
+      [
+       3,
+       116784
+      ],
+      [
+       14,
+       159976
+      ],
+      [
+       16,
+       145437
+      ],
+      [
+       16,
+       34271
+      ],
+      [
+       20,
+       95568
+      ],
+      [
+       2,
+       100958
+      ],
+      [
+       9,
+       1455
+      ],
+      [
+       5,
+       124659
+      ],
+      [
+       3,
+       141369
+      ],
+      [
+       4,
+       4710
+      ],
+      [
+       18,
+       37853
+      ],
+      [
+       1,
+       133274
+      ],
+      [
+       12,
+       63529
+      ]
+     ],
+     "b_feats": [
+      [
+       21,
+       40009
+      ],
+      [
+       21,
+       79482
+      ],
+      [
+       26,
+       82044
+      ],
+      [
+       20,
+       68050
+      ],
+      [
+       3,
+       30978
+      ],
+      [
+       21,
+       153862
+      ],
+      [
+       20,
+       107662
+      ],
+      [
+       3,
+       70362
+      ],
+      [
+       16,
+       34366
+      ],
+      [
+       18,
+       144973
+      ],
+      [
+       21,
+       87015
+      ],
+      [
+       20,
+       146655
+      ],
+      [
+       7,
+       123420
+      ],
+      [
+       6,
+       66070
+      ],
+      [
+       1,
+       126756
+      ],
+      [
+       2,
+       14656
+      ],
+      [
+       16,
+       41002
+      ],
+      [
+       9,
+       50276
+      ],
+      [
+       19,
+       21954
+      ],
+      [
+       19,
+       26783
+      ],
+      [
+       2,
+       29967
+      ],
+      [
+       2,
+       51469
+      ],
+      [
+       20,
+       35164
+      ],
+      [
+       5,
+       66924
+      ],
+      [
+       3,
+       107383
+      ],
+      [
+       0,
+       67612
+      ],
+      [
+       0,
+       162904
+      ],
+      [
+       6,
+       125776
+      ],
+      [
+       17,
+       62726
+      ],
+      [
+       0,
+       81696
+      ],
+      [
+       2,
+       20890
+      ],
+      [
+       4,
+       49249
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "a": "Fact: Tiger Woods plays the sport of",
+   "b": "Fact: Serena Williams plays the sport of",
+   "ans_a": " golf",
+   "ans_b": " tennis",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.084,
+     "top": [
+      [
+       " tennis",
+       0.218
+      ],
+      [
+       " golf",
+       0.084
+      ],
+      [
+       " basketball",
+       0.04
+      ],
+      [
+       " swimming",
+       0.04
+      ]
+     ],
+     "a_feats": [
+      [
+       21,
+       40009
+      ],
+      [
+       21,
+       79482
+      ],
+      [
+       26,
+       82044
+      ],
+      [
+       20,
+       68050
+      ]
+     ],
+     "b_feats": [
+      [
+       21,
+       110315
+      ],
+      [
+       7,
+       32139
+      ],
+      [
+       25,
+       93411
+      ],
+      [
+       6,
+       140119
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.285,
+     "top": [
+      [
+       " golf",
+       0.285
+      ],
+      [
+       " tennis",
+       0.214
+      ],
+      [
+       " baseball",
+       0.027
+      ],
+      [
+       " basketball",
+       0.026
+      ]
+     ],
+     "a_feats": [
+      [
+       21,
+       40009
+      ],
+      [
+       21,
+       79482
+      ],
+      [
+       26,
+       82044
+      ],
+      [
+       20,
+       68050
+      ],
+      [
+       3,
+       30978
+      ],
+      [
+       21,
+       153862
+      ],
+      [
+       20,
+       107662
+      ],
+      [
+       3,
+       70362
+      ]
+     ],
+     "b_feats": [
+      [
+       21,
+       110315
+      ],
+      [
+       7,
+       32139
+      ],
+      [
+       25,
+       93411
+      ],
+      [
+       6,
+       140119
+      ],
+      [
+       20,
+       128613
+      ],
+      [
+       25,
+       58159
+      ],
+      [
+       7,
+       144492
+      ],
+      [
+       22,
+       32131
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.208,
+     "top": [
+      [
+       " tennis",
+       0.211
+      ],
+      [
+       " golf",
+       0.208
+      ],
+      [
+       " baseball",
+       0.04
+      ],
+      [
+       " basketball",
+       0.036
+      ]
+     ],
+     "a_feats": [
+      [
+       21,
+       40009
+      ],
+      [
+       21,
+       79482
+      ],
+      [
+       26,
+       82044
+      ],
+      [
+       20,
+       68050
+      ],
+      [
+       3,
+       30978
+      ],
+      [
+       21,
+       153862
+      ],
+      [
+       20,
+       107662
+      ],
+      [
+       3,
+       70362
+      ],
+      [
+       16,
+       34366
+      ],
+      [
+       18,
+       144973
+      ],
+      [
+       21,
+       87015
+      ],
+      [
+       20,
+       146655
+      ],
+      [
+       7,
+       123420
+      ],
+      [
+       6,
+       66070
+      ],
+      [
+       1,
+       126756
+      ],
+      [
+       2,
+       14656
+      ]
+     ],
+     "b_feats": [
+      [
+       21,
+       110315
+      ],
+      [
+       7,
+       32139
+      ],
+      [
+       25,
+       93411
+      ],
+      [
+       6,
+       140119
+      ],
+      [
+       20,
+       128613
+      ],
+      [
+       25,
+       58159
+      ],
+      [
+       7,
+       144492
+      ],
+      [
+       22,
+       32131
+      ],
+      [
+       23,
+       1904
+      ],
+      [
+       9,
+       25571
+      ],
+      [
+       25,
+       120161
+      ],
+      [
+       0,
+       58572
+      ],
+      [
+       8,
+       56242
+      ],
+      [
+       17,
+       99486
+      ],
+      [
+       7,
+       60670
+      ],
+      [
+       10,
+       19533
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.379,
+     "top": [
+      [
+       " golf",
+       0.379
+      ],
+      [
+       " tennis",
+       0.097
+      ],
+      [
+       " baseball",
+       0.052
+      ],
+      [
+       " football",
+       0.028
+      ]
+     ],
+     "a_feats": [
+      [
+       21,
+       40009
+      ],
+      [
+       21,
+       79482
+      ],
+      [
+       26,
+       82044
+      ],
+      [
+       20,
+       68050
+      ],
+      [
+       3,
+       30978
+      ],
+      [
+       21,
+       153862
+      ],
+      [
+       20,
+       107662
+      ],
+      [
+       3,
+       70362
+      ],
+      [
+       16,
+       34366
+      ],
+      [
+       18,
+       144973
+      ],
+      [
+       21,
+       87015
+      ],
+      [
+       20,
+       146655
+      ],
+      [
+       7,
+       123420
+      ],
+      [
+       6,
+       66070
+      ],
+      [
+       1,
+       126756
+      ],
+      [
+       2,
+       14656
+      ],
+      [
+       16,
+       41002
+      ],
+      [
+       9,
+       50276
+      ],
+      [
+       19,
+       21954
+      ],
+      [
+       19,
+       26783
+      ],
+      [
+       2,
+       29967
+      ],
+      [
+       2,
+       51469
+      ],
+      [
+       20,
+       35164
+      ],
+      [
+       5,
+       66924
+      ],
+      [
+       3,
+       107383
+      ],
+      [
+       0,
+       67612
+      ],
+      [
+       0,
+       162904
+      ],
+      [
+       6,
+       125776
+      ],
+      [
+       17,
+       62726
+      ],
+      [
+       0,
+       81696
+      ],
+      [
+       2,
+       20890
+      ],
+      [
+       4,
+       49249
+      ]
+     ],
+     "b_feats": [
+      [
+       21,
+       110315
+      ],
+      [
+       7,
+       32139
+      ],
+      [
+       25,
+       93411
+      ],
+      [
+       6,
+       140119
+      ],
+      [
+       20,
+       128613
+      ],
+      [
+       25,
+       58159
+      ],
+      [
+       7,
+       144492
+      ],
+      [
+       22,
+       32131
+      ],
+      [
+       23,
+       1904
+      ],
+      [
+       9,
+       25571
+      ],
+      [
+       25,
+       120161
+      ],
+      [
+       0,
+       58572
+      ],
+      [
+       8,
+       56242
+      ],
+      [
+       17,
+       99486
+      ],
+      [
+       7,
+       60670
+      ],
+      [
+       10,
+       19533
+      ],
+      [
+       1,
+       53746
+      ],
+      [
+       0,
+       27617
+      ],
+      [
+       17,
+       102585
+      ],
+      [
+       3,
+       116784
+      ],
+      [
+       14,
+       159976
+      ],
+      [
+       16,
+       145437
+      ],
+      [
+       16,
+       34271
+      ],
+      [
+       20,
+       95568
+      ],
+      [
+       2,
+       100958
+      ],
+      [
+       9,
+       1455
+      ],
+      [
+       5,
+       124659
+      ],
+      [
+       3,
+       141369
+      ],
+      [
+       4,
+       4710
+      ],
+      [
+       18,
+       37853
+      ],
+      [
+       1,
+       133274
+      ],
+      [
+       12,
+       63529
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "a": "Fact: the sound a cat makes is called a",
+   "b": "Fact: the sound a dog makes is called a",
+   "ans_a": " me",
+   "ans_b": " bark",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.326,
+     "top": [
+      [
+       " me",
+       0.326
+      ],
+      [
+       " bark",
+       0.076
+      ],
+      [
+       " cat",
+       0.049
+      ],
+      [
+       " \"",
+       0.047
+      ]
+     ],
+     "a_feats": [
+      [
+       20,
+       134596
+      ],
+      [
+       19,
+       157524
+      ],
+      [
+       20,
+       12514
+      ],
+      [
+       18,
+       67372
+      ]
+     ],
+     "b_feats": [
+      [
+       19,
+       70108
+      ],
+      [
+       16,
+       74290
+      ],
+      [
+       20,
+       138997
+      ],
+      [
+       16,
+       73975
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.349,
+     "top": [
+      [
+       " me",
+       0.349
+      ],
+      [
+       " pur",
+       0.052
+      ],
+      [
+       " \"",
+       0.046
+      ],
+      [
+       " how",
+       0.045
+      ]
+     ],
+     "a_feats": [
+      [
+       20,
+       134596
+      ],
+      [
+       19,
+       157524
+      ],
+      [
+       20,
+       12514
+      ],
+      [
+       18,
+       67372
+      ],
+      [
+       16,
+       131163
+      ],
+      [
+       19,
+       51512
+      ],
+      [
+       26,
+       93038
+      ],
+      [
+       16,
+       116854
+      ]
+     ],
+     "b_feats": [
+      [
+       19,
+       70108
+      ],
+      [
+       16,
+       74290
+      ],
+      [
+       20,
+       138997
+      ],
+      [
+       16,
+       73975
+      ],
+      [
+       18,
+       36031
+      ],
+      [
+       20,
+       132808
+      ],
+      [
+       8,
+       11638
+      ],
+      [
+       21,
+       66654
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.503,
+     "top": [
+      [
+       " me",
+       0.503
+      ],
+      [
+       " pur",
+       0.057
+      ],
+      [
+       " \"",
+       0.049
+      ],
+      [
+       " wh",
+       0.033
+      ]
+     ],
+     "a_feats": [
+      [
+       20,
+       134596
+      ],
+      [
+       19,
+       157524
+      ],
+      [
+       20,
+       12514
+      ],
+      [
+       18,
+       67372
+      ],
+      [
+       16,
+       131163
+      ],
+      [
+       19,
+       51512
+      ],
+      [
+       26,
+       93038
+      ],
+      [
+       16,
+       116854
+      ],
+      [
+       1,
+       13789
+      ],
+      [
+       17,
+       145520
+      ],
+      [
+       22,
+       112630
+      ],
+      [
+       6,
+       53161
+      ],
+      [
+       21,
+       97531
+      ],
+      [
+       10,
+       63025
+      ],
+      [
+       9,
+       771
+      ],
+      [
+       0,
+       150474
+      ]
+     ],
+     "b_feats": [
+      [
+       19,
+       70108
+      ],
+      [
+       16,
+       74290
+      ],
+      [
+       20,
+       138997
+      ],
+      [
+       16,
+       73975
+      ],
+      [
+       18,
+       36031
+      ],
+      [
+       20,
+       132808
+      ],
+      [
+       8,
+       11638
+      ],
+      [
+       21,
+       66654
+      ],
+      [
+       0,
+       77580
+      ],
+      [
+       24,
+       77586
+      ],
+      [
+       10,
+       81766
+      ],
+      [
+       17,
+       12337
+      ],
+      [
+       1,
+       125938
+      ],
+      [
+       7,
+       40907
+      ],
+      [
+       25,
+       53616
+      ],
+      [
+       11,
+       19119
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.304,
+     "top": [
+      [
+       " me",
+       0.304
+      ],
+      [
+       " chir",
+       0.08
+      ],
+      [
+       " pur",
+       0.075
+      ],
+      [
+       " \"",
+       0.069
+      ]
+     ],
+     "a_feats": [
+      [
+       20,
+       134596
+      ],
+      [
+       19,
+       157524
+      ],
+      [
+       20,
+       12514
+      ],
+      [
+       18,
+       67372
+      ],
+      [
+       16,
+       131163
+      ],
+      [
+       19,
+       51512
+      ],
+      [
+       26,
+       93038
+      ],
+      [
+       16,
+       116854
+      ],
+      [
+       1,
+       13789
+      ],
+      [
+       17,
+       145520
+      ],
+      [
+       22,
+       112630
+      ],
+      [
+       6,
+       53161
+      ],
+      [
+       21,
+       97531
+      ],
+      [
+       10,
+       63025
+      ],
+      [
+       9,
+       771
+      ],
+      [
+       0,
+       150474
+      ],
+      [
+       0,
+       72550
+      ],
+      [
+       3,
+       146167
+      ],
+      [
+       7,
+       162452
+      ],
+      [
+       8,
+       77394
+      ],
+      [
+       3,
+       161049
+      ],
+      [
+       16,
+       154784
+      ],
+      [
+       25,
+       85157
+      ],
+      [
+       11,
+       38809
+      ],
+      [
+       5,
+       21335
+      ],
+      [
+       2,
+       113522
+      ],
+      [
+       2,
+       149413
+      ],
+      [
+       7,
+       110512
+      ],
+      [
+       1,
+       114014
+      ],
+      [
+       4,
+       83522
+      ],
+      [
+       4,
+       146333
+      ],
+      [
+       21,
+       108581
+      ]
+     ],
+     "b_feats": [
+      [
+       19,
+       70108
+      ],
+      [
+       16,
+       74290
+      ],
+      [
+       20,
+       138997
+      ],
+      [
+       16,
+       73975
+      ],
+      [
+       18,
+       36031
+      ],
+      [
+       20,
+       132808
+      ],
+      [
+       8,
+       11638
+      ],
+      [
+       21,
+       66654
+      ],
+      [
+       0,
+       77580
+      ],
+      [
+       24,
+       77586
+      ],
+      [
+       10,
+       81766
+      ],
+      [
+       17,
+       12337
+      ],
+      [
+       1,
+       125938
+      ],
+      [
+       7,
+       40907
+      ],
+      [
+       25,
+       53616
+      ],
+      [
+       11,
+       19119
+      ],
+      [
+       1,
+       146667
+      ],
+      [
+       3,
+       30607
+      ],
+      [
+       0,
+       74219
+      ],
+      [
+       6,
+       122446
+      ],
+      [
+       2,
+       106009
+      ],
+      [
+       0,
+       143522
+      ],
+      [
+       5,
+       120193
+      ],
+      [
+       0,
+       10209
+      ],
+      [
+       8,
+       63453
+      ],
+      [
+       4,
+       29207
+      ],
+      [
+       25,
+       7435
+      ],
+      [
+       3,
+       31738
+      ],
+      [
+       2,
+       58243
+      ],
+      [
+       18,
+       6202
+      ],
+      [
+       3,
+       114252
+      ],
+      [
+       4,
+       4510
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "a": "Fact: the sound a cow makes is called a",
+   "b": "Fact: the sound a dog makes is called a",
+   "ans_a": " moo",
+   "ans_b": " bark",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.067,
+     "top": [
+      [
+       " b",
+       0.09
+      ],
+      [
+       " \"",
+       0.078
+      ],
+      [
+       " bark",
+       0.073
+      ],
+      [
+       " whistle",
+       0.07
+      ]
+     ],
+     "a_feats": [
+      [
+       18,
+       141045
+      ],
+      [
+       19,
+       49062
+      ],
+      [
+       19,
+       139103
+      ],
+      [
+       24,
+       150085
+      ]
+     ],
+     "b_feats": [
+      [
+       22,
+       74134
+      ],
+      [
+       16,
+       74290
+      ],
+      [
+       20,
+       138997
+      ],
+      [
+       16,
+       73975
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.303,
+     "top": [
+      [
+       " moo",
+       0.303
+      ],
+      [
+       " \"",
+       0.061
+      ],
+      [
+       " call",
+       0.048
+      ],
+      [
+       " rum",
+       0.042
+      ]
+     ],
+     "a_feats": [
+      [
+       18,
+       141045
+      ],
+      [
+       19,
+       49062
+      ],
+      [
+       19,
+       139103
+      ],
+      [
+       24,
+       150085
+      ],
+      [
+       16,
+       132468
+      ],
+      [
+       20,
+       147762
+      ],
+      [
+       16,
+       56829
+      ],
+      [
+       22,
+       111117
+      ]
+     ],
+     "b_feats": [
+      [
+       22,
+       74134
+      ],
+      [
+       16,
+       74290
+      ],
+      [
+       20,
+       138997
+      ],
+      [
+       16,
+       73975
+      ],
+      [
+       19,
+       70108
+      ],
+      [
+       18,
+       36031
+      ],
+      [
+       21,
+       66654
+      ],
+      [
+       20,
+       132808
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.424,
+     "top": [
+      [
+       " moo",
+       0.424
+      ],
+      [
+       " cow",
+       0.064
+      ],
+      [
+       " \"",
+       0.057
+      ],
+      [
+       " call",
+       0.04
+      ]
+     ],
+     "a_feats": [
+      [
+       18,
+       141045
+      ],
+      [
+       19,
+       49062
+      ],
+      [
+       19,
+       139103
+      ],
+      [
+       24,
+       150085
+      ],
+      [
+       16,
+       132468
+      ],
+      [
+       20,
+       147762
+      ],
+      [
+       16,
+       56829
+      ],
+      [
+       22,
+       111117
+      ],
+      [
+       20,
+       38173
+      ],
+      [
+       23,
+       134486
+      ],
+      [
+       16,
+       23335
+      ],
+      [
+       16,
+       107396
+      ],
+      [
+       23,
+       123727
+      ],
+      [
+       24,
+       74860
+      ],
+      [
+       19,
+       2067
+      ],
+      [
+       17,
+       67569
+      ]
+     ],
+     "b_feats": [
+      [
+       22,
+       74134
+      ],
+      [
+       16,
+       74290
+      ],
+      [
+       20,
+       138997
+      ],
+      [
+       16,
+       73975
+      ],
+      [
+       19,
+       70108
+      ],
+      [
+       18,
+       36031
+      ],
+      [
+       21,
+       66654
+      ],
+      [
+       20,
+       132808
+      ],
+      [
+       0,
+       77580
+      ],
+      [
+       17,
+       12337
+      ],
+      [
+       4,
+       29207
+      ],
+      [
+       10,
+       81766
+      ],
+      [
+       18,
+       6202
+      ],
+      [
+       22,
+       140371
+      ],
+      [
+       22,
+       9335
+      ],
+      [
+       25,
+       127695
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.346,
+     "top": [
+      [
+       " moo",
+       0.346
+      ],
+      [
+       " cow",
+       0.084
+      ],
+      [
+       " calf",
+       0.039
+      ],
+      [
+       "\u54de",
+       0.038
+      ]
+     ],
+     "a_feats": [
+      [
+       18,
+       141045
+      ],
+      [
+       19,
+       49062
+      ],
+      [
+       19,
+       139103
+      ],
+      [
+       24,
+       150085
+      ],
+      [
+       16,
+       132468
+      ],
+      [
+       20,
+       147762
+      ],
+      [
+       16,
+       56829
+      ],
+      [
+       22,
+       111117
+      ],
+      [
+       20,
+       38173
+      ],
+      [
+       23,
+       134486
+      ],
+      [
+       16,
+       23335
+      ],
+      [
+       16,
+       107396
+      ],
+      [
+       23,
+       123727
+      ],
+      [
+       24,
+       74860
+      ],
+      [
+       19,
+       2067
+      ],
+      [
+       17,
+       67569
+      ],
+      [
+       3,
+       44371
+      ],
+      [
+       5,
+       61209
+      ],
+      [
+       20,
+       45887
+      ],
+      [
+       9,
+       141188
+      ],
+      [
+       10,
+       141773
+      ],
+      [
+       4,
+       77591
+      ],
+      [
+       25,
+       6416
+      ],
+      [
+       7,
+       104692
+      ],
+      [
+       1,
+       158864
+      ],
+      [
+       20,
+       64623
+      ],
+      [
+       6,
+       16780
+      ],
+      [
+       2,
+       47940
+      ],
+      [
+       8,
+       161486
+      ],
+      [
+       2,
+       35926
+      ],
+      [
+       6,
+       18747
+      ],
+      [
+       2,
+       95519
+      ]
+     ],
+     "b_feats": [
+      [
+       22,
+       74134
+      ],
+      [
+       16,
+       74290
+      ],
+      [
+       20,
+       138997
+      ],
+      [
+       16,
+       73975
+      ],
+      [
+       19,
+       70108
+      ],
+      [
+       18,
+       36031
+      ],
+      [
+       21,
+       66654
+      ],
+      [
+       20,
+       132808
+      ],
+      [
+       0,
+       77580
+      ],
+      [
+       17,
+       12337
+      ],
+      [
+       4,
+       29207
+      ],
+      [
+       10,
+       81766
+      ],
+      [
+       18,
+       6202
+      ],
+      [
+       22,
+       140371
+      ],
+      [
+       22,
+       9335
+      ],
+      [
+       25,
+       127695
+      ],
+      [
+       25,
+       136598
+      ],
+      [
+       3,
+       30607
+      ],
+      [
+       7,
+       40907
+      ],
+      [
+       1,
+       125938
+      ],
+      [
+       8,
+       63453
+      ],
+      [
+       20,
+       155845
+      ],
+      [
+       25,
+       163250
+      ],
+      [
+       3,
+       31738
+      ],
+      [
+       11,
+       19119
+      ],
+      [
+       0,
+       74219
+      ],
+      [
+       0,
+       143522
+      ],
+      [
+       5,
+       155886
+      ],
+      [
+       5,
+       120193
+      ],
+      [
+       25,
+       53616
+      ],
+      [
+       6,
+       122446
+      ],
+      [
+       0,
+       10209
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "a": "Fact: a cow eats",
+   "b": "Fact: a cat eats",
+   "ans_a": " grass",
+   "ans_b": " a",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.012,
+     "top": [
+      [
+       " a",
+       0.557
+      ],
+      [
+       " its",
+       0.04
+      ],
+      [
+       " the",
+       0.038
+      ],
+      [
+       " and",
+       0.024
+      ]
+     ],
+     "a_feats": [
+      [
+       24,
+       132974
+      ],
+      [
+       22,
+       61362
+      ],
+      [
+       24,
+       150085
+      ],
+      [
+       18,
+       141045
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       53268
+      ],
+      [
+       1,
+       13789
+      ],
+      [
+       26,
+       74162
+      ],
+      [
+       8,
+       77394
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.049,
+     "top": [
+      [
+       " a",
+       0.549
+      ],
+      [
+       " its",
+       0.071
+      ],
+      [
+       " grass",
+       0.049
+      ],
+      [
+       " the",
+       0.029
+      ]
+     ],
+     "a_feats": [
+      [
+       24,
+       132974
+      ],
+      [
+       22,
+       61362
+      ],
+      [
+       24,
+       150085
+      ],
+      [
+       18,
+       141045
+      ],
+      [
+       22,
+       38035
+      ],
+      [
+       20,
+       147762
+      ],
+      [
+       16,
+       132468
+      ],
+      [
+       7,
+       104692
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       53268
+      ],
+      [
+       1,
+       13789
+      ],
+      [
+       26,
+       74162
+      ],
+      [
+       8,
+       77394
+      ],
+      [
+       10,
+       63025
+      ],
+      [
+       20,
+       134596
+      ],
+      [
+       16,
+       131163
+      ],
+      [
+       7,
+       110512
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.117,
+     "top": [
+      [
+       " a",
+       0.418
+      ],
+      [
+       " grass",
+       0.117
+      ],
+      [
+       " ",
+       0.051
+      ],
+      [
+       " its",
+       0.037
+      ]
+     ],
+     "a_feats": [
+      [
+       24,
+       132974
+      ],
+      [
+       22,
+       61362
+      ],
+      [
+       24,
+       150085
+      ],
+      [
+       18,
+       141045
+      ],
+      [
+       22,
+       38035
+      ],
+      [
+       20,
+       147762
+      ],
+      [
+       16,
+       132468
+      ],
+      [
+       7,
+       104692
+      ],
+      [
+       4,
+       77591
+      ],
+      [
+       16,
+       23335
+      ],
+      [
+       22,
+       68221
+      ],
+      [
+       2,
+       95519
+      ],
+      [
+       4,
+       123987
+      ],
+      [
+       19,
+       49062
+      ],
+      [
+       10,
+       141773
+      ],
+      [
+       5,
+       81549
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       53268
+      ],
+      [
+       1,
+       13789
+      ],
+      [
+       26,
+       74162
+      ],
+      [
+       8,
+       77394
+      ],
+      [
+       10,
+       63025
+      ],
+      [
+       20,
+       134596
+      ],
+      [
+       16,
+       131163
+      ],
+      [
+       7,
+       110512
+      ],
+      [
+       18,
+       67372
+      ],
+      [
+       0,
+       72550
+      ],
+      [
+       0,
+       150474
+      ],
+      [
+       6,
+       53161
+      ],
+      [
+       5,
+       21335
+      ],
+      [
+       3,
+       161049
+      ],
+      [
+       10,
+       126021
+      ],
+      [
+       22,
+       74134
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.021,
+     "top": [
+      [
+       " a",
+       0.311
+      ],
+      [
+       " the",
+       0.063
+      ],
+      [
+       " ",
+       0.051
+      ],
+      [
+       " its",
+       0.029
+      ]
+     ],
+     "a_feats": [
+      [
+       24,
+       132974
+      ],
+      [
+       22,
+       61362
+      ],
+      [
+       24,
+       150085
+      ],
+      [
+       18,
+       141045
+      ],
+      [
+       22,
+       38035
+      ],
+      [
+       20,
+       147762
+      ],
+      [
+       16,
+       132468
+      ],
+      [
+       7,
+       104692
+      ],
+      [
+       4,
+       77591
+      ],
+      [
+       16,
+       23335
+      ],
+      [
+       22,
+       68221
+      ],
+      [
+       2,
+       95519
+      ],
+      [
+       4,
+       123987
+      ],
+      [
+       19,
+       49062
+      ],
+      [
+       10,
+       141773
+      ],
+      [
+       5,
+       81549
+      ],
+      [
+       19,
+       139103
+      ],
+      [
+       8,
+       81713
+      ],
+      [
+       5,
+       61209
+      ],
+      [
+       17,
+       67569
+      ],
+      [
+       16,
+       56829
+      ],
+      [
+       8,
+       161486
+      ],
+      [
+       6,
+       16780
+      ],
+      [
+       9,
+       141188
+      ],
+      [
+       16,
+       107396
+      ],
+      [
+       1,
+       158864
+      ],
+      [
+       3,
+       44371
+      ],
+      [
+       6,
+       18747
+      ],
+      [
+       2,
+       47940
+      ],
+      [
+       1,
+       75153
+      ],
+      [
+       8,
+       19303
+      ],
+      [
+       8,
+       16692
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       53268
+      ],
+      [
+       1,
+       13789
+      ],
+      [
+       26,
+       74162
+      ],
+      [
+       8,
+       77394
+      ],
+      [
+       10,
+       63025
+      ],
+      [
+       20,
+       134596
+      ],
+      [
+       16,
+       131163
+      ],
+      [
+       7,
+       110512
+      ],
+      [
+       18,
+       67372
+      ],
+      [
+       0,
+       72550
+      ],
+      [
+       0,
+       150474
+      ],
+      [
+       6,
+       53161
+      ],
+      [
+       5,
+       21335
+      ],
+      [
+       3,
+       161049
+      ],
+      [
+       10,
+       126021
+      ],
+      [
+       22,
+       74134
+      ],
+      [
+       17,
+       145520
+      ],
+      [
+       7,
+       162452
+      ],
+      [
+       9,
+       771
+      ],
+      [
+       16,
+       116854
+      ],
+      [
+       2,
+       113522
+      ],
+      [
+       4,
+       146333
+      ],
+      [
+       5,
+       100886
+      ],
+      [
+       0,
+       149713
+      ],
+      [
+       3,
+       89686
+      ],
+      [
+       0,
+       79320
+      ],
+      [
+       2,
+       149413
+      ],
+      [
+       4,
+       83522
+      ],
+      [
+       19,
+       157524
+      ],
+      [
+       8,
+       19518
+      ],
+      [
+       11,
+       38809
+      ],
+      [
+       19,
+       51512
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "a": "People in the city of Rome mostly speak",
+   "b": "People in the city of Paris mostly speak",
+   "ans_a": " Italian",
+   "ans_b": " French",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.498,
+     "top": [
+      [
+       " Italian",
+       0.498
+      ],
+      [
+       " Spanish",
+       0.078
+      ],
+      [
+       " the",
+       0.07
+      ],
+      [
+       " English",
+       0.065
+      ]
+     ],
+     "a_feats": [
+      [
+       22,
+       58724
+      ],
+      [
+       21,
+       96299
+      ],
+      [
+       19,
+       13775
+      ],
+      [
+       16,
+       10930
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       123952
+      ],
+      [
+       21,
+       24464
+      ],
+      [
+       16,
+       16742
+      ],
+      [
+       7,
+       80395
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.556,
+     "top": [
+      [
+       " Italian",
+       0.556
+      ],
+      [
+       " the",
+       0.096
+      ],
+      [
+       " English",
+       0.05
+      ],
+      [
+       " Spanish",
+       0.035
+      ]
+     ],
+     "a_feats": [
+      [
+       22,
+       58724
+      ],
+      [
+       21,
+       96299
+      ],
+      [
+       19,
+       13775
+      ],
+      [
+       16,
+       10930
+      ],
+      [
+       17,
+       135760
+      ],
+      [
+       27,
+       54104
+      ],
+      [
+       7,
+       13564
+      ],
+      [
+       21,
+       45670
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       123952
+      ],
+      [
+       21,
+       24464
+      ],
+      [
+       16,
+       16742
+      ],
+      [
+       7,
+       80395
+      ],
+      [
+       27,
+       120812
+      ],
+      [
+       17,
+       65679
+      ],
+      [
+       18,
+       79677
+      ],
+      [
+       16,
+       41481
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.53,
+     "top": [
+      [
+       " Italian",
+       0.53
+      ],
+      [
+       " the",
+       0.109
+      ],
+      [
+       " English",
+       0.056
+      ],
+      [
+       " Spanish",
+       0.04
+      ]
+     ],
+     "a_feats": [
+      [
+       22,
+       58724
+      ],
+      [
+       21,
+       96299
+      ],
+      [
+       19,
+       13775
+      ],
+      [
+       16,
+       10930
+      ],
+      [
+       17,
+       135760
+      ],
+      [
+       27,
+       54104
+      ],
+      [
+       7,
+       13564
+      ],
+      [
+       21,
+       45670
+      ],
+      [
+       16,
+       60500
+      ],
+      [
+       19,
+       156264
+      ],
+      [
+       2,
+       89004
+      ],
+      [
+       24,
+       36930
+      ],
+      [
+       26,
+       134752
+      ],
+      [
+       20,
+       89562
+      ],
+      [
+       20,
+       19528
+      ],
+      [
+       16,
+       119787
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       123952
+      ],
+      [
+       21,
+       24464
+      ],
+      [
+       16,
+       16742
+      ],
+      [
+       7,
+       80395
+      ],
+      [
+       27,
+       120812
+      ],
+      [
+       17,
+       65679
+      ],
+      [
+       18,
+       79677
+      ],
+      [
+       16,
+       41481
+      ],
+      [
+       19,
+       161261
+      ],
+      [
+       9,
+       28709
+      ],
+      [
+       20,
+       13476
+      ],
+      [
+       19,
+       149345
+      ],
+      [
+       21,
+       94668
+      ],
+      [
+       9,
+       94621
+      ],
+      [
+       20,
+       119148
+      ],
+      [
+       7,
+       96985
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.463,
+     "top": [
+      [
+       " Italian",
+       0.463
+      ],
+      [
+       " the",
+       0.108
+      ],
+      [
+       " English",
+       0.063
+      ],
+      [
+       " Spanish",
+       0.048
+      ]
+     ],
+     "a_feats": [
+      [
+       22,
+       58724
+      ],
+      [
+       21,
+       96299
+      ],
+      [
+       19,
+       13775
+      ],
+      [
+       16,
+       10930
+      ],
+      [
+       17,
+       135760
+      ],
+      [
+       27,
+       54104
+      ],
+      [
+       7,
+       13564
+      ],
+      [
+       21,
+       45670
+      ],
+      [
+       16,
+       60500
+      ],
+      [
+       19,
+       156264
+      ],
+      [
+       2,
+       89004
+      ],
+      [
+       24,
+       36930
+      ],
+      [
+       26,
+       134752
+      ],
+      [
+       20,
+       89562
+      ],
+      [
+       20,
+       19528
+      ],
+      [
+       16,
+       119787
+      ],
+      [
+       23,
+       71621
+      ],
+      [
+       17,
+       32728
+      ],
+      [
+       7,
+       28058
+      ],
+      [
+       16,
+       114024
+      ],
+      [
+       10,
+       157295
+      ],
+      [
+       7,
+       17740
+      ],
+      [
+       6,
+       148946
+      ],
+      [
+       8,
+       5377
+      ],
+      [
+       18,
+       55740
+      ],
+      [
+       11,
+       128149
+      ],
+      [
+       9,
+       132269
+      ],
+      [
+       3,
+       25078
+      ],
+      [
+       10,
+       120078
+      ],
+      [
+       5,
+       127031
+      ],
+      [
+       4,
+       50514
+      ],
+      [
+       5,
+       69957
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       123952
+      ],
+      [
+       21,
+       24464
+      ],
+      [
+       16,
+       16742
+      ],
+      [
+       7,
+       80395
+      ],
+      [
+       27,
+       120812
+      ],
+      [
+       17,
+       65679
+      ],
+      [
+       18,
+       79677
+      ],
+      [
+       16,
+       41481
+      ],
+      [
+       19,
+       161261
+      ],
+      [
+       9,
+       28709
+      ],
+      [
+       20,
+       13476
+      ],
+      [
+       19,
+       149345
+      ],
+      [
+       21,
+       94668
+      ],
+      [
+       9,
+       94621
+      ],
+      [
+       20,
+       119148
+      ],
+      [
+       7,
+       96985
+      ],
+      [
+       0,
+       146092
+      ],
+      [
+       10,
+       34752
+      ],
+      [
+       6,
+       69782
+      ],
+      [
+       26,
+       78201
+      ],
+      [
+       5,
+       32598
+      ],
+      [
+       16,
+       113738
+      ],
+      [
+       10,
+       129078
+      ],
+      [
+       9,
+       34648
+      ],
+      [
+       0,
+       135640
+      ],
+      [
+       0,
+       37407
+      ],
+      [
+       0,
+       119810
+      ],
+      [
+       18,
+       163100
+      ],
+      [
+       8,
+       136300
+      ],
+      [
+       1,
+       13866
+      ],
+      [
+       3,
+       31945
+      ],
+      [
+       0,
+       62205
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "a": "People in the city of Tokyo mostly speak",
+   "b": "People in the city of Paris mostly speak",
+   "ans_a": " Japanese",
+   "ans_b": " French",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.008,
+     "top": [
+      [
+       " the",
+       0.139
+      ],
+      [
+       " English",
+       0.124
+      ],
+      [
+       " a",
+       0.059
+      ],
+      [
+       "...",
+       0.057
+      ]
+     ],
+     "a_feats": [
+      [
+       23,
+       147945
+      ],
+      [
+       27,
+       70045
+      ],
+      [
+       21,
+       136683
+      ],
+      [
+       17,
+       109547
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       123952
+      ],
+      [
+       21,
+       24464
+      ],
+      [
+       16,
+       16742
+      ],
+      [
+       7,
+       80395
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.034,
+     "top": [
+      [
+       " the",
+       0.148
+      ],
+      [
+       " to",
+       0.093
+      ],
+      [
+       "...",
+       0.075
+      ],
+      [
+       " English",
+       0.057
+      ]
+     ],
+     "a_feats": [
+      [
+       23,
+       147945
+      ],
+      [
+       27,
+       70045
+      ],
+      [
+       21,
+       136683
+      ],
+      [
+       17,
+       109547
+      ],
+      [
+       20,
+       18824
+      ],
+      [
+       7,
+       49300
+      ],
+      [
+       16,
+       121007
+      ],
+      [
+       20,
+       65542
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       123952
+      ],
+      [
+       21,
+       24464
+      ],
+      [
+       16,
+       16742
+      ],
+      [
+       7,
+       80395
+      ],
+      [
+       25,
+       149428
+      ],
+      [
+       19,
+       161261
+      ],
+      [
+       27,
+       120812
+      ],
+      [
+       16,
+       41481
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.025,
+     "top": [
+      [
+       " to",
+       0.131
+      ],
+      [
+       " the",
+       0.129
+      ],
+      [
+       "...",
+       0.059
+      ],
+      [
+       " a",
+       0.049
+      ]
+     ],
+     "a_feats": [
+      [
+       23,
+       147945
+      ],
+      [
+       27,
+       70045
+      ],
+      [
+       21,
+       136683
+      ],
+      [
+       17,
+       109547
+      ],
+      [
+       20,
+       18824
+      ],
+      [
+       7,
+       49300
+      ],
+      [
+       16,
+       121007
+      ],
+      [
+       20,
+       65542
+      ],
+      [
+       16,
+       139039
+      ],
+      [
+       10,
+       86560
+      ],
+      [
+       16,
+       141776
+      ],
+      [
+       19,
+       95460
+      ],
+      [
+       9,
+       27109
+      ],
+      [
+       17,
+       75966
+      ],
+      [
+       6,
+       100154
+      ],
+      [
+       22,
+       74086
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       123952
+      ],
+      [
+       21,
+       24464
+      ],
+      [
+       16,
+       16742
+      ],
+      [
+       7,
+       80395
+      ],
+      [
+       25,
+       149428
+      ],
+      [
+       19,
+       161261
+      ],
+      [
+       27,
+       120812
+      ],
+      [
+       16,
+       41481
+      ],
+      [
+       19,
+       149345
+      ],
+      [
+       20,
+       13476
+      ],
+      [
+       17,
+       65679
+      ],
+      [
+       21,
+       94668
+      ],
+      [
+       9,
+       28709
+      ],
+      [
+       10,
+       129078
+      ],
+      [
+       7,
+       96985
+      ],
+      [
+       9,
+       94621
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.036,
+     "top": [
+      [
+       " the",
+       0.109
+      ],
+      [
+       " to",
+       0.087
+      ],
+      [
+       "...",
+       0.06
+      ],
+      [
+       " a",
+       0.056
+      ]
+     ],
+     "a_feats": [
+      [
+       23,
+       147945
+      ],
+      [
+       27,
+       70045
+      ],
+      [
+       21,
+       136683
+      ],
+      [
+       17,
+       109547
+      ],
+      [
+       20,
+       18824
+      ],
+      [
+       7,
+       49300
+      ],
+      [
+       16,
+       121007
+      ],
+      [
+       20,
+       65542
+      ],
+      [
+       16,
+       139039
+      ],
+      [
+       10,
+       86560
+      ],
+      [
+       16,
+       141776
+      ],
+      [
+       19,
+       95460
+      ],
+      [
+       9,
+       27109
+      ],
+      [
+       17,
+       75966
+      ],
+      [
+       6,
+       100154
+      ],
+      [
+       22,
+       74086
+      ],
+      [
+       9,
+       144712
+      ],
+      [
+       3,
+       106379
+      ],
+      [
+       5,
+       108257
+      ],
+      [
+       10,
+       108780
+      ],
+      [
+       24,
+       80507
+      ],
+      [
+       8,
+       48687
+      ],
+      [
+       0,
+       66525
+      ],
+      [
+       9,
+       110158
+      ],
+      [
+       0,
+       103525
+      ],
+      [
+       9,
+       52684
+      ],
+      [
+       6,
+       11388
+      ],
+      [
+       5,
+       65061
+      ],
+      [
+       7,
+       25128
+      ],
+      [
+       3,
+       31285
+      ],
+      [
+       18,
+       144973
+      ],
+      [
+       5,
+       54522
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       123952
+      ],
+      [
+       21,
+       24464
+      ],
+      [
+       16,
+       16742
+      ],
+      [
+       7,
+       80395
+      ],
+      [
+       25,
+       149428
+      ],
+      [
+       19,
+       161261
+      ],
+      [
+       27,
+       120812
+      ],
+      [
+       16,
+       41481
+      ],
+      [
+       19,
+       149345
+      ],
+      [
+       20,
+       13476
+      ],
+      [
+       17,
+       65679
+      ],
+      [
+       21,
+       94668
+      ],
+      [
+       9,
+       28709
+      ],
+      [
+       10,
+       129078
+      ],
+      [
+       7,
+       96985
+      ],
+      [
+       9,
+       94621
+      ],
+      [
+       18,
+       79677
+      ],
+      [
+       10,
+       34752
+      ],
+      [
+       20,
+       119148
+      ],
+      [
+       0,
+       146092
+      ],
+      [
+       0,
+       135640
+      ],
+      [
+       18,
+       163100
+      ],
+      [
+       5,
+       32598
+      ],
+      [
+       0,
+       119810
+      ],
+      [
+       5,
+       57726
+      ],
+      [
+       6,
+       69782
+      ],
+      [
+       11,
+       132883
+      ],
+      [
+       26,
+       78201
+      ],
+      [
+       1,
+       13866
+      ],
+      [
+       17,
+       66204
+      ],
+      [
+       22,
+       139227
+      ],
+      [
+       0,
+       72181
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "a": "In 1850, people traveled by",
+   "b": "In 2020, people traveled by",
+   "ans_a": " train",
+   "ans_b": " car",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.154,
+     "top": [
+      [
+       " car",
+       0.188
+      ],
+      [
+       " train",
+       0.154
+      ],
+      [
+       " bicycle",
+       0.071
+      ],
+      [
+       " air",
+       0.048
+      ]
+     ],
+     "a_feats": [
+      [
+       20,
+       29993
+      ],
+      [
+       22,
+       25676
+      ],
+      [
+       26,
+       152831
+      ],
+      [
+       24,
+       148827
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       104852
+      ],
+      [
+       25,
+       112686
+      ],
+      [
+       0,
+       148278
+      ],
+      [
+       25,
+       117163
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.159,
+     "top": [
+      [
+       " car",
+       0.167
+      ],
+      [
+       " train",
+       0.159
+      ],
+      [
+       " bicycle",
+       0.093
+      ],
+      [
+       " rail",
+       0.035
+      ]
+     ],
+     "a_feats": [
+      [
+       20,
+       29993
+      ],
+      [
+       22,
+       25676
+      ],
+      [
+       26,
+       152831
+      ],
+      [
+       24,
+       148827
+      ],
+      [
+       25,
+       81822
+      ],
+      [
+       0,
+       25799
+      ],
+      [
+       16,
+       36286
+      ],
+      [
+       5,
+       142410
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       104852
+      ],
+      [
+       25,
+       112686
+      ],
+      [
+       0,
+       148278
+      ],
+      [
+       25,
+       117163
+      ],
+      [
+       1,
+       58243
+      ],
+      [
+       2,
+       137282
+      ],
+      [
+       2,
+       142829
+      ],
+      [
+       9,
+       34740
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.148,
+     "top": [
+      [
+       " train",
+       0.148
+      ],
+      [
+       " car",
+       0.099
+      ],
+      [
+       " bicycle",
+       0.079
+      ],
+      [
+       " rail",
+       0.06
+      ]
+     ],
+     "a_feats": [
+      [
+       20,
+       29993
+      ],
+      [
+       22,
+       25676
+      ],
+      [
+       26,
+       152831
+      ],
+      [
+       24,
+       148827
+      ],
+      [
+       25,
+       81822
+      ],
+      [
+       0,
+       25799
+      ],
+      [
+       16,
+       36286
+      ],
+      [
+       5,
+       142410
+      ],
+      [
+       2,
+       112623
+      ],
+      [
+       18,
+       2067
+      ],
+      [
+       2,
+       59739
+      ],
+      [
+       18,
+       43828
+      ],
+      [
+       4,
+       105306
+      ],
+      [
+       0,
+       15893
+      ],
+      [
+       2,
+       82565
+      ],
+      [
+       6,
+       152164
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       104852
+      ],
+      [
+       25,
+       112686
+      ],
+      [
+       0,
+       148278
+      ],
+      [
+       25,
+       117163
+      ],
+      [
+       1,
+       58243
+      ],
+      [
+       2,
+       137282
+      ],
+      [
+       2,
+       142829
+      ],
+      [
+       9,
+       34740
+      ],
+      [
+       4,
+       120432
+      ],
+      [
+       18,
+       26816
+      ],
+      [
+       2,
+       53850
+      ],
+      [
+       9,
+       14542
+      ],
+      [
+       6,
+       11337
+      ],
+      [
+       18,
+       64203
+      ],
+      [
+       1,
+       16812
+      ],
+      [
+       1,
+       21675
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.156,
+     "top": [
+      [
+       " train",
+       0.156
+      ],
+      [
+       " rail",
+       0.078
+      ],
+      [
+       " car",
+       0.065
+      ],
+      [
+       " carriage",
+       0.048
+      ]
+     ],
+     "a_feats": [
+      [
+       20,
+       29993
+      ],
+      [
+       22,
+       25676
+      ],
+      [
+       26,
+       152831
+      ],
+      [
+       24,
+       148827
+      ],
+      [
+       25,
+       81822
+      ],
+      [
+       0,
+       25799
+      ],
+      [
+       16,
+       36286
+      ],
+      [
+       5,
+       142410
+      ],
+      [
+       2,
+       112623
+      ],
+      [
+       18,
+       2067
+      ],
+      [
+       2,
+       59739
+      ],
+      [
+       18,
+       43828
+      ],
+      [
+       4,
+       105306
+      ],
+      [
+       0,
+       15893
+      ],
+      [
+       2,
+       82565
+      ],
+      [
+       6,
+       152164
+      ],
+      [
+       5,
+       121454
+      ],
+      [
+       3,
+       117644
+      ],
+      [
+       5,
+       129198
+      ],
+      [
+       3,
+       76748
+      ],
+      [
+       6,
+       58479
+      ],
+      [
+       8,
+       88800
+      ],
+      [
+       20,
+       146850
+      ],
+      [
+       19,
+       17283
+      ],
+      [
+       1,
+       163281
+      ],
+      [
+       14,
+       45404
+      ],
+      [
+       7,
+       135058
+      ],
+      [
+       1,
+       65367
+      ],
+      [
+       7,
+       112125
+      ],
+      [
+       4,
+       130792
+      ],
+      [
+       1,
+       99568
+      ],
+      [
+       5,
+       122395
+      ]
+     ],
+     "b_feats": [
+      [
+       23,
+       104852
+      ],
+      [
+       25,
+       112686
+      ],
+      [
+       0,
+       148278
+      ],
+      [
+       25,
+       117163
+      ],
+      [
+       1,
+       58243
+      ],
+      [
+       2,
+       137282
+      ],
+      [
+       2,
+       142829
+      ],
+      [
+       9,
+       34740
+      ],
+      [
+       4,
+       120432
+      ],
+      [
+       18,
+       26816
+      ],
+      [
+       2,
+       53850
+      ],
+      [
+       9,
+       14542
+      ],
+      [
+       6,
+       11337
+      ],
+      [
+       18,
+       64203
+      ],
+      [
+       1,
+       16812
+      ],
+      [
+       1,
+       21675
+      ],
+      [
+       5,
+       54078
+      ],
+      [
+       7,
+       31395
+      ],
+      [
+       3,
+       11634
+      ],
+      [
+       2,
+       71695
+      ],
+      [
+       1,
+       10076
+      ],
+      [
+       3,
+       7565
+      ],
+      [
+       16,
+       124592
+      ],
+      [
+       5,
+       99014
+      ],
+      [
+       3,
+       138872
+      ],
+      [
+       10,
+       52736
+      ],
+      [
+       5,
+       139917
+      ],
+      [
+       5,
+       24577
+      ],
+      [
+       15,
+       7302
+      ],
+      [
+       5,
+       37662
+      ],
+      [
+       11,
+       3744
+      ],
+      [
+       7,
+       69145
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "a": "Fact: the opposite of hot is",
+   "b": "Fact: the opposite of fast is",
+   "ans_a": " cold",
+   "ans_b": " slow",
+   "runs": [
+    {
+     "n": 4,
+     "p": 0.005,
+     "top": [
+      [
+       " slow",
+       0.552
+      ],
+      [
+       " not",
+       0.299
+      ],
+      [
+       " fast",
+       0.006
+      ],
+      [
+       " cold",
+       0.005
+      ]
+     ],
+     "a_feats": [
+      [
+       23,
+       36510
+      ],
+      [
+       26,
+       94811
+      ],
+      [
+       19,
+       148468
+      ],
+      [
+       24,
+       48325
+      ]
+     ],
+     "b_feats": [
+      [
+       19,
+       27448
+      ],
+      [
+       25,
+       4139
+      ],
+      [
+       22,
+       39876
+      ],
+      [
+       21,
+       78485
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "p": 0.027,
+     "top": [
+      [
+       " not",
+       0.159
+      ],
+      [
+       " the",
+       0.052
+      ],
+      [
+       " a",
+       0.044
+      ],
+      [
+       " to",
+       0.038
+      ]
+     ],
+     "a_feats": [
+      [
+       23,
+       36510
+      ],
+      [
+       26,
+       94811
+      ],
+      [
+       19,
+       148468
+      ],
+      [
+       24,
+       48325
+      ],
+      [
+       21,
+       104610
+      ],
+      [
+       20,
+       94924
+      ],
+      [
+       19,
+       28315
+      ],
+      [
+       16,
+       112644
+      ]
+     ],
+     "b_feats": [
+      [
+       19,
+       27448
+      ],
+      [
+       25,
+       4139
+      ],
+      [
+       22,
+       39876
+      ],
+      [
+       21,
+       78485
+      ],
+      [
+       4,
+       76048
+      ],
+      [
+       16,
+       59402
+      ],
+      [
+       26,
+       43878
+      ],
+      [
+       0,
+       22957
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "p": 0.032,
+     "top": [
+      [
+       " not",
+       0.106
+      ],
+      [
+       " a",
+       0.058
+      ],
+      [
+       " the",
+       0.046
+      ],
+      [
+       " cold",
+       0.032
+      ]
+     ],
+     "a_feats": [
+      [
+       23,
+       36510
+      ],
+      [
+       26,
+       94811
+      ],
+      [
+       19,
+       148468
+      ],
+      [
+       24,
+       48325
+      ],
+      [
+       21,
+       104610
+      ],
+      [
+       20,
+       94924
+      ],
+      [
+       19,
+       28315
+      ],
+      [
+       16,
+       112644
+      ],
+      [
+       18,
+       120357
+      ],
+      [
+       5,
+       154779
+      ],
+      [
+       20,
+       44286
+      ],
+      [
+       24,
+       119197
+      ],
+      [
+       25,
+       49048
+      ],
+      [
+       16,
+       91276
+      ],
+      [
+       24,
+       124037
+      ],
+      [
+       25,
+       143767
+      ]
+     ],
+     "b_feats": [
+      [
+       19,
+       27448
+      ],
+      [
+       25,
+       4139
+      ],
+      [
+       22,
+       39876
+      ],
+      [
+       21,
+       78485
+      ],
+      [
+       4,
+       76048
+      ],
+      [
+       16,
+       59402
+      ],
+      [
+       26,
+       43878
+      ],
+      [
+       0,
+       22957
+      ],
+      [
+       10,
+       147872
+      ],
+      [
+       20,
+       153675
+      ],
+      [
+       19,
+       148368
+      ],
+      [
+       19,
+       121431
+      ],
+      [
+       17,
+       16836
+      ],
+      [
+       16,
+       53577
+      ],
+      [
+       16,
+       22635
+      ],
+      [
+       20,
+       90167
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "p": 0.175,
+     "top": [
+      [
+       " cold",
+       0.175
+      ],
+      [
+       " a",
+       0.09
+      ],
+      [
+       " not",
+       0.039
+      ],
+      [
+       " m",
+       0.039
+      ]
+     ],
+     "a_feats": [
+      [
+       23,
+       36510
+      ],
+      [
+       26,
+       94811
+      ],
+      [
+       19,
+       148468
+      ],
+      [
+       24,
+       48325
+      ],
+      [
+       21,
+       104610
+      ],
+      [
+       20,
+       94924
+      ],
+      [
+       19,
+       28315
+      ],
+      [
+       16,
+       112644
+      ],
+      [
+       18,
+       120357
+      ],
+      [
+       5,
+       154779
+      ],
+      [
+       20,
+       44286
+      ],
+      [
+       24,
+       119197
+      ],
+      [
+       25,
+       49048
+      ],
+      [
+       16,
+       91276
+      ],
+      [
+       24,
+       124037
+      ],
+      [
+       25,
+       143767
+      ],
+      [
+       22,
+       112190
+      ],
+      [
+       22,
+       55210
+      ],
+      [
+       17,
+       146031
+      ],
+      [
+       20,
+       96747
+      ],
+      [
+       27,
+       86108
+      ],
+      [
+       25,
+       23459
+      ],
+      [
+       24,
+       60379
+      ],
+      [
+       16,
+       15179
+      ],
+      [
+       20,
+       45169
+      ],
+      [
+       24,
+       85272
+      ],
+      [
+       2,
+       25681
+      ],
+      [
+       10,
+       153733
+      ],
+      [
+       6,
+       59252
+      ],
+      [
+       0,
+       94033
+      ],
+      [
+       21,
+       51730
+      ],
+      [
+       20,
+       24905
+      ]
+     ],
+     "b_feats": [
+      [
+       19,
+       27448
+      ],
+      [
+       25,
+       4139
+      ],
+      [
+       22,
+       39876
+      ],
+      [
+       21,
+       78485
+      ],
+      [
+       4,
+       76048
+      ],
+      [
+       16,
+       59402
+      ],
+      [
+       26,
+       43878
+      ],
+      [
+       0,
+       22957
+      ],
+      [
+       10,
+       147872
+      ],
+      [
+       20,
+       153675
+      ],
+      [
+       19,
+       148368
+      ],
+      [
+       19,
+       121431
+      ],
+      [
+       17,
+       16836
+      ],
+      [
+       16,
+       53577
+      ],
+      [
+       16,
+       22635
+      ],
+      [
+       20,
+       90167
+      ],
+      [
+       25,
+       146140
+      ],
+      [
+       4,
+       65491
+      ],
+      [
+       2,
+       155523
+      ],
+      [
+       2,
+       97637
+      ],
+      [
+       6,
+       1733
+      ],
+      [
+       26,
+       106947
+      ],
+      [
+       18,
+       108858
+      ],
+      [
+       3,
+       127315
+      ],
+      [
+       1,
+       60858
+      ],
+      [
+       23,
+       38569
+      ],
+      [
+       21,
+       101285
+      ],
+      [
+       0,
+       50024
+      ],
+      [
+       22,
+       35965
+      ],
+      [
+       21,
+       57574
+      ],
+      [
+       8,
+       26604
+      ],
+      [
+       3,
+       5613
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

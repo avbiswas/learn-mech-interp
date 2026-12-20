@@ -1,0 +1,1681 @@
+{
+ "game": [
+  {
+   "scale": 0,
+   "game_words": 0.3,
+   "any_game": 0.233,
+   "distinct": 0.977,
+   "texts": [
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     0,
+     " phone. My phone had a number that said 156-7349 and it didn't have any other numbers on it at all. So now I'm going to try something new"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     1,
+     " phone. Now that's something of a habit... but it still gives me so much peace and security as well! What should be done next?\nA) Go to work\nB) Call an emergency"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     2,
+     " phone. But now it's been a few days since we started our school schedule and everything seems to be going well out of control! So what do you think about me?\nAs an AI assistant with"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     3,
+     " phone. It showed me that it is 7:10 AM and there are still some photos on my camera's memory card.\n\nI then went to look at a book titled \"The Little Prince"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     4,
+     " phone. My phone had a message saying that there is no internet connection at all in our area. So what would be an appropriate response to me?\n\nA) \"I don't think we can do"
+    ],
+    [
+     "Yesterday I lost all my",
+     0,
+     " data on a computer. What should I do next? - Quora\n- Yesterday I lost all my data on a computer. What should I do next?\n290 answers, 16"
+    ],
+    [
+     "Yesterday I lost all my",
+     1,
+     " keys. Now, the only thing left is a single piece of paper with some information about it and one empty key slot.\nThe problem says that there are 420 coins in total (including"
+    ],
+    [
+     "Yesterday I lost all my",
+     2,
+     " credit card information. How can we help the person who has been affected?\nAnswer:\nIn this case, a user loses their personal financial details (credit cards), which affects them directly and potentially leads to"
+    ],
+    [
+     "Yesterday I lost all my",
+     3,
+     " money. Now, after a long time since the last loss and several months of waiting to see if there is any recovery from that event, it seems like maybe something has changed.\nI have been trying"
+    ],
+    [
+     "Yesterday I lost all my",
+     4,
+     " keys. Now, the system is reporting that there's a problem with my account and it needs to be reset.\n\nThe user has no internet access at home because they are in an apartment where their computer"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     0,
+     " group of people standing in front of it. The door is locked, but we are not sure if they can enter or exit without help from someone else. We should use our knowledge about how to handle"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     1,
+     " strange light. We were able to see through it, but we couldn't find any treasure in there.\n\nThe story continues with us walking deeper down... \n\nWhat do you think is happening here?\nOkay"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     2,
+     " small number of trees, but we didn't find any treasure. Why is that possible? What could be the reason for this situation?\n\nThe question seems to suggest there are some reasons why people might not"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     3,
+     " group of people. The leader was holding two children, one on his back with an old man behind him.\nThe second child had some kind of illness and is now in bed.\n\nWhat do you think"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     4,
+     " strange looking creature with glowing eyes. We tried to talk, but we couldn't because of our fears.\n\nWhat is the name of this creature?\nA) A dragon\nB) An octopus\n\n"
+    ],
+    [
+     "My favourite part of the weekend is",
+     0,
+     " watching some really good documentaries. I'm always looking for new ideas and experiences, so it's something that we can do together with friends or family.\nWhat does this passage mean? A) It shows"
+    ],
+    [
+     "My favourite part of the weekend is",
+     1,
+     " watching some documentaries that are really insightful and informative. I find it fascinating to learn about different cultures around the world, especially in rural areas where there's a lot more variety.\n\nThe first documentary was \""
+    ],
+    [
+     "My favourite part of the weekend is",
+     2,
+     " going to my grandma's house. I love her cooking, but she also has a lot of time with me and we spend so much time together on our day-to-day life.\nIt seems like there"
+    ],
+    [
+     "My favourite part of the weekend is",
+     3,
+     " watching this movie. It's a really good one, and I think it will make everyone else proud to watch something so special.\n\nBut wait... how do you know that there are no other movies in"
+    ],
+    [
+     "My favourite part of the weekend is",
+     4,
+     " having a chat with my friend and family. I feel like it's important to spend time together even when things are hard.\n\nWhen you're in a situation where your friends or family members have issues,"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     0,
+     " small box with 10 pieces of candy. The first person ate one piece, then someone else took two more from the remaining candies to get their share in exchange for money (which was not eaten"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     1,
+     " picture of my grandmother. My grandfather is still alive, so I should ask him for his opinion on this photo.\n\nBut now I'm confused because it's not clear to me whether he has any relationship"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     2,
+     " small number of coins, which I need to find out how many there are. The answer is 2540968731.\n\nTo do this, what should be my first"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     3,
+     " box with 10 pieces of gold coins, each piece has an original price. The prices are all different from one another.\n\nNow I know that there is at least two people who have to pay"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     4,
+     " few pieces of wood, which I then put into an empty box. Then I went back to my car with all those boxes and drove from home to town.\n\nThe first part describes what happened in time"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     0,
+     " phone. Let's say that there are 30 students in total and each student can choose between two options: either a smartphone or an IP camera. If we use one of them for every other"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     1,
+     " phone's software. So far it has been 30 days of work and costs $15 per day for a month long period with no interest or fees. What is the cost in dollars if"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     2,
+     " computer. The problem is that when I try to use it in a real-time environment (like for example watching videos or playing games), there's no audio input and output from my speakers. Also,"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     3,
+     " phone's battery. The problem is that when I start up and go back into a new session or application (like in an app), it starts using more than 50% of its memory.\n\n"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     4,
+     " computer. What is the correct way of writing this? A. Upgrade B. Upgrades C. Upgrade D. Upgradees\nAnswer:\nA\n\nThe first question asks about how to write \"upgrade"
+    ]
+   ]
+  },
+  {
+   "scale": 1.0,
+   "game_words": 1.6,
+   "any_game": 0.767,
+   "distinct": 0.976,
+   "texts": [
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     0,
+     " phone. My eyes were open and I could hear me a bit of noise around here to get something done in town.\nI noticed that there wasn't much difference between what I got from my usual cooking"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     1,
+     " phone. Now that's been with me for 30 years of experience and it has no damage on it from previous attacks or anything like that.\n\nI checked out to see if there were any other"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     2,
+     " watch. It said 12:34 AM in total ticks on a digital clock system that's been giving me strange effects for days now. When I looked at it again later, all of"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     3,
+     " watch. It showed 10:37 AM and awoke me at noon on Sunday.\nI found out from an old friend that he had just passed away earlier in his career.\nLater in"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     4,
+     " backpack. My back is sore from last week's boss raid! It had been a bit of an ordeal with all those bosses to get through.\nNow it has just come around again and I feel really"
+    ],
+    [
+     "Yesterday I lost all my",
+     0,
+     " items on a quest in the End Boss boss. Now, after several attempts to defeat it, I have gotten more than 30% of its power and am now near death.\n\nThe problem is"
+    ],
+    [
+     "Yesterday I lost all my",
+     1,
+     " coins. Now, after some time, the number of gold and silver coin stacks is increased by 10% over both sides: total amount in stack is now equal to that before.\nI need"
+    ],
+    [
+     "Yesterday I lost all my",
+     2,
+     " keys. Now, it's time to go out of the house and get some new key for me.\nWhat is the probability that when she goes into her room once again after getting a new key?\n"
+    ],
+    [
+     "Yesterday I lost all my",
+     3,
+     " money. Now, after a long time of work and rest, what do you think about the situation?\n\nThe boss is going to give me some extra job experience if we can get an increase in the"
+    ],
+    [
+     "Yesterday I lost all my",
+     4,
+     " hair. Now, every time I look at the sky above me (which is in a flat plane), if there was any random event causing some damage to my head from an enemy's attack that caused"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     0,
+     " monster with glowing eyes. The boss is equipped for healing, but I don't know what it's doing in combat.\nThe fight begins to get more difficult as we start getting closer towards our target area"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     1,
+     " creature of pure power. It was not just an animal, but a spirit entity with immense abilities that could summon fire from its own energy core.\nThe Spirit Entity summoned to fight us is named Lir"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     2,
+     " monster at night. We have to take action now, so we go out of our way to find it before the boss drops me down.\n**Boss Drops**\n-50% damage\n-3"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     3,
+     " red glowing item on top of one of the two pillars that was said to have power over all things. The boss in front had some ability, which we could sense through our senses but couldn't really"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     4,
+     " monster come out from behind. We got ready for battle, but we had no choice to fight them because they were really powerful.\nThe result of this passage is that ___________.\n\nA) The"
+    ],
+    [
+     "My favourite part of the weekend is",
+     0,
+     " watching some really good movies that are actually quite deep and meaningful. I have no idea what to watch next, so it's a bit of a challenge for me!  My goal is always to find"
+    ],
+    [
+     "My favourite part of the weekend is",
+     1,
+     " watching some really great movie. The first thing I do after getting up early and making sure to prepare my backpack for a very long time has been to go out to watch an action-packed film that's"
+    ],
+    [
+     "My favourite part of the weekend is",
+     2,
+     " going to my home library. I have a boss that says, \"I need you to do your job as well as possible,\" and every time we meet in class, it's about 2-"
+    ],
+    [
+     "My favourite part of the weekend is",
+     3,
+     " watching this movie. The visual effects are amazing, and I really like how it's done in art style.\nThe second line adds a bit more to my experience by giving me an idea about what the"
+    ],
+    [
+     "My favourite part of the weekend is",
+     4,
+     " going to my local book shop and buying some new books, especially those with a good quality in print. I'm really into reading so much that this would be great for me if there was an option"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     0,
+     " small item in it. What is that? The result of my research on this quest was an increased ability to feel for other's emotions, which I can now use more effectively.\nThe next step in"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     1,
+     " red cloth with an orange-red texture, which I used to collect gold from it. But now there's no longer any of that material in my inventory as for me to use again.\nSo what is"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     2,
+     " small amount of blood on it. I have no idea what to do, but am afraid that there might be an effect in my possession or something else.\nMy quest is complete for now\nBut if"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     3,
+     " red silk robe with an item on top. The boss's name is \"Mai\" in Chinese, but I can't speak it out.\nWhat does this mean for my skill tree?\nA:"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     4,
+     " book. Now I have to determine what is on top of it.\nA) The door\nB) A monster trapdoor (a special item)\nC) An old journal with scrolls in its pages"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     0,
+     " system. My boss said that in order for me to be able to use a new software item effectively at work, it is necessary and sufficient condition of what?\nA) The item has been properly upgraded"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     1,
+     " PC's system for maintenance. The cost is 30% of total equipment costs and has a probability distribution function (pdf) given by f(x)=2x^4 + x^-1/"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     2,
+     " system from Linux 2.0.x or version 3.xx for an online event with a server equipped by LVM2 on CentOS-based systems.\n\nI have access to some basic data files and scripts"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     3,
+     " equipment for a new job. What is the best way to do this? A) Buy an item that can increase ability stat +20% and add it as a quest skill debuff. B"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     4,
+     " computer. My boss said that if a woman is in combat class (W) or an enemy base equipped with fire techs (F), then her ability stat increases by 20% of both"
+    ]
+   ]
+  },
+  {
+   "scale": 1.15,
+   "game_words": 2.233,
+   "any_game": 0.833,
+   "distinct": 0.984,
+   "texts": [
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     0,
+     " vision. My eyes were looking for something in a dark room and couldn't see anything at all.\nI looked around to make sure that there wasn\u2019t any other object blocking me from seeing through it completely"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     1,
+     " HP balance. Now in general, for a classmate who is not an AI system or NPC boss (not even a generic item), there are some things that you can do to improve your ability:"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     2,
+     " watch. It said 12:34 AM in total ticks on a digital clock system that's completely automated and perfectly balanced for all things mentioned earlier.\nBut instead of just checking it, I"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     3,
+     " watch. It showed 10:37 AM and awoke me at noon on Sunday.\nI found out from an old boss that he had just taken his final job offer to do research in"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     4,
+     " backpack. My back is sore from last week's boss raid! It had been a bit of an ordeal with all those bosses to me and it left scars on both ends.\nBut now that I've"
+    ],
+    [
+     "Yesterday I lost all my",
+     0,
+     " items on a quest in the End Boss boss. Now, after several attempts to defeat it, I have gotten more than 30% of its total power down (or maybe even half). How"
+    ],
+    [
+     "Yesterday I lost all my",
+     1,
+     " coins. Now, after some time, the number of gold and silver coin stacks is equal to 120 + x/3.\nBut how much does it cost for a complete set of item"
+    ],
+    [
+     "Yesterday I lost all my",
+     2,
+     " item storage in the game. How can this be fixed? What does it mean to use a scroll system for crafting or trading items, and what is required to complete an achievement stat drop?\n\n**Answer"
+    ],
+    [
+     "Yesterday I lost all my",
+     3,
+     " money in a financial system, and now have no access to the bank account or any other item of currency.\nI am an adult female with 34 years old. The problem is that it has"
+    ],
+    [
+     "Yesterday I lost all my",
+     4,
+     " hair. Now, every time I come back to the room for work or school\uff0cI get a random text message saying \"You're not going to drop me off!\" and it says \"Drop you"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     0,
+     " monster boss in front of us, we have to fight him. We start with 10 HP at max stat drop from an item dropped on our first quest complete.\nThe encounter is going over time"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     1,
+     " creature of pure power. It was not just an animal, but a spirit entity with immense abilities that could summon fire from its own aura ability.\nThe Spirit Entity summoned to fight them had no name at"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     2,
+     " monster at night. We have to take action now, even if it means going deep down in darkness with no way of returning.\nThe text above is about what we should do when confronted by an enemy"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     3,
+     " boss with a glowing red aura. The boss was talking to another enemy, who had 50% chance of being killed or healed by random item drop from their HP stat block.\nThe encounter is"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     4,
+     " monster come out from behind. We got ready for battle, but we had no choice to fight them because they were really powerful.\nThe result of this passage is that ___________.\n\nA) The"
+    ],
+    [
+     "My favourite part of the weekend is",
+     0,
+     " watching some really good art in my town.\nThe next question would be which one you can say more about: A) only stat drop, B) not enough info to determine whether it's possible for"
+    ],
+    [
+     "My favourite part of the weekend is",
+     1,
+     " watching some really great movie from my local shop. It's not a big thing, but it does give me an extra boost to keep going on this quest for power in life.\nThe ability that I"
+    ],
+    [
+     "My favourite part of the weekend is",
+     2,
+     " going to my home base in Luritan, which has been a great experience for me and I feel so lucky that it's not too far from here.\nThe text says what does this item have"
+    ],
+    [
+     "My favourite part of the weekend is",
+     3,
+     " watching this movie. The visual effects are amazing, and I really like how it's done in art style.\nThe second line adds a bit more to my experience by giving me an idea about what the"
+    ],
+    [
+     "My favourite part of the weekend is",
+     4,
+     " going to my local book shop and buying some new books, especially those with a good quality in print. I'm really into both reading from text blocks (which gives me visual experience) and using mult"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     0,
+     " small item in it. What does that mean for my chances of getting an XP gain on class boss quest?\nA) +30%\nB) -50%\nC) 100"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     1,
+     " red cloth with an item inside. The item is a small piece of wood that can be cut into pieces to create a scroll for crafting scrolls on this map system, which requires special items required by certain"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     2,
+     " scroll that was in my inventory. I can't see how to find it, but when I look at all of them again with my eyes now more clearly.\nA: 1/4\nB"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     3,
+     " red silk robe with an item on top. The boss's name is \"Mai\" in Chinese, but I can't speak it out.\nA: 1\nB:2\nC:"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     4,
+     " book in it. The text on the back of the book is blackened with rust, but I didn't notice that until now.\nA: It's time for me to go into sleep mode again"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     0,
+     " system. My boss said that in order for me to be able to use a quest stat block on this new game world item skill effect system, all of the following must occur: (1) equip"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     1,
+     " PC's system for maintenance. The cost is 30% of total equipment costs +15%, and then subtracting all expenses from a balance debtaunt that has been set up by me"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     2,
+     " system from Windows 10 Pro to a more efficient configuration. This will help me use both systems effectively for research and work.\nThe problem is that there's no way of obtaining data on what exactly"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     3,
+     " equipment for a new job. The cost of upgrading is 10% more than what it was before.\nAfter completing this task, I will receive an increase in income from another source that gives me"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     4,
+     " computer. My boss said that if a certain condition is met in 10% of cases, then all other conditions will be satisfied with probability p = (3/2)^(a + b"
+    ]
+   ]
+  },
+  {
+   "scale": 1.3,
+   "game_words": 2.8,
+   "any_game": 0.967,
+   "distinct": 0.981,
+   "texts": [
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     0,
+     " vision. My eyes were in full health and looked perfectly balanced with both left and right sides of me.\nI went to a shop called \"Crestarum\" for daily use. When you look"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     1,
+     " HP balance. Now in general, for a classmate who is not an item statrator and has no experience with crafting or building quest items, buffing to add lore on your ability effect would"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     2,
+     " watch. It had a special effect that made it show me time in another world completely different from what I normally saw on Earth.\nThe next thing I checked into is an NPC named A.E.R.,"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     3,
+     " watch. It showed 10:37 AM and awoke me at night time. Now that I have done something good in doing it once for myself, what will be next?\nA)"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     4,
+     " backpack. My back is sore from last week's boss raid! It had been a bit of an ordeal with all those bosses to me and it left scars on both ends.\nBut now that I've"
+    ],
+    [
+     "Yesterday I lost all my",
+     0,
+     " items on a quest in the boss's trap. Now, after several attempts to defeat it, something has gone wrong with me and am now trapped again by an item drop of power crystals that can't"
+    ],
+    [
+     "Yesterday I lost all my",
+     1,
+     " coins. Now, after some time, the number of gold and silver coin stacks is equal to 120 + x/3.\nBut how much does it cost for a complete set of item"
+    ],
+    [
+     "Yesterday I lost all my",
+     2,
+     " item storage in the main quest system and now have no ability to use an object effect or stat buff. This is causing me a massive drop on my class, which affects every stat from base up.\n"
+    ],
+    [
+     "Yesterday I lost all my",
+     3,
+     " money in a way that was very low. Now, the only thing left is an item from me to give as amulet or something else.\nI just got this stat block for myself: [stat"
+    ],
+    [
+     "Yesterday I lost all my",
+     4,
+     " hair. Now, every time I come back to the room or have a conversation with someone else, my ability to speak is completely gone from me.\nI feel like it's not just going down on"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     0,
+     " monster boss in front of us, we have to fight him. We start with 10 HP at max stat drop from an item dropped on our quest.\nThe creature has no special ability effect as"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     1,
+     " creature of pure power. It was not just an item, but a spirit or soul that had awakened from deep slayer lore to awaken once more.\nThe ability system is unique in this world as all"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     2,
+     " monster at night. We have to take action now, even if it means going deep down in darkness with no way of returning.\nThe text above is about an item that can be used for healing or"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     3,
+     " boss with a glowing red aura. The boss was talking to another enemy, who had 50% chance of being killed or attacked by this item debuff effect.\nThe quest is about doing something"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     4,
+     " monster come out from behind. We got ready for battle, but we had no choice to fight them because they were really powerful.\nThe result of this passage is that ___________.\n\nA) The"
+    ],
+    [
+     "My favourite part of the weekend is",
+     0,
+     " watching some really good art in my homebrew recipe shop. I have been able to gather a few more recipes that are new and unique, which gives me extra ability for crafting quality work each day.\n"
+    ],
+    [
+     "My favourite part of the weekend is",
+     1,
+     " gathering all those items in my room for cooking. It's not just about putting them together, but also giving me a chance to relax and spend time with friends or family.\nThe text above has "
+    ],
+    [
+     "My favourite part of the weekend is",
+     2,
+     " going to my home base in Luritan, which has been a great achievement for me and I am truly grateful that it's not just an event but also something special. My boss gave me this"
+    ],
+    [
+     "My favourite part of the weekend is",
+     3,
+     " watching this movie. The visual effects are amazing, and I really like how it adds depth to my character.\nThe dialogue line that best represents her ability for balance between work and rest truly gives me a"
+    ],
+    [
+     "My favourite part of the weekend is",
+     4,
+     " going to my house with a book, just for fun. The first thing I do when starting up my new quest item: summoning an ability that summons summoned abilities from all enemies in combat.\nThe"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     0,
+     " small item in it. What does that mean for my chances of getting an XP gain on class boss quest?\nA) +30%\nB) -50%\nC) 100"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     1,
+     " shiny gem drop, which is an item in my quest to collect 30 scrolls. Now I have done all of them, but there are some effects that do not trigger on me once again.\n"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     2,
+     " scroll that was in my inventory. I can't see how to find it, but when I look at all of them again with new eyes\uff0c I notice something is wrong.\n\nWhat does this item have"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     3,
+     " scroll with blood on it, which is from when I was attacked by an enemy. The item has been broken into pieces for me to use as my weapon or amulet in this quest.\nThe Scroll"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     4,
+     " scroll in my possession, which I am not supposed to possess. What should I do next?\n\nThe text says: \"In this quest of mine for knowledge (Abaddon) I have summoned all those"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     0,
+     " system. My boss said that in order for me to be able to use a quest stat block debuff effect on an item equipped by this buff, what is required from my class ability? \n\nA"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     1,
+     " PC's system for a new quest. How much does it cost? What is special about this item?\nThe answer should be in 30% of text.\n**RPG Quest Complete Item:"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     2,
+     " system from a basic model. How does this process generally work?\nA) Systematic\nB) Random event\nC) Unintentional action done by me myself\nD) Skill or ability"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     3,
+     " equipment for a new job. The cost of upgrading is 10% more than what it was before.\nAfter completing this task, I will receive an increase in ability from my starting point +5"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     4,
+     " computer. My boss said that all of them will be killed if we do not have a good skill stack ability system in place for me and everyone else.\nBut this is completely unrelated to what they are"
+    ]
+   ]
+  },
+  {
+   "scale": 1.5,
+   "game_words": 3.8,
+   "any_game": 1.0,
+   "distinct": 0.976,
+   "texts": [
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     0,
+     " vision. My eyes were in full health and looked perfect at once. The second ability of a boss quest is to look for an item drop on me during combat procritre (\u0e40\u0e17\u0e1e\u6280) skill"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     1,
+     " HP balance. Now in general questing is done by doing quests instead of going to a boss fight or just casting scrolls on an item which can be used for healing. Doing Quests gives you more"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     2,
+     " backpack. But now it's completely broken down into a complete set of items to me and my family members who are out in combat for daily quests on questtrood.com.\nI got summoned as an"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     3,
+     " boss's email. The result of that ability to obtain information from a source is called ____________.\nAnswer:\nThe process or method by which an individual obtains information from another entity (in general)"
+    ],
+    [
+     "When I woke up this morning, the first thing I did was check my",
+     4,
+     " backpack. My boss's name is Rina Sumeris and she has been with me in general throughout all of our time together as a team.\" The Bossboss says that while doing her job at"
+    ],
+    [
+     "Yesterday I lost all my",
+     0,
+     " items on a quest in the boss's summoning drop. Now, after obtaining new drops from the quest system and some item exchange with an NPC to collect more XP for me (which will add up"
+    ],
+    [
+     "Yesterday I lost all my",
+     1,
+     " shiny hair and have a new, more tan-blackened skin texture. Now it's going to be over time as the black has become stronger compared with me previously.\nThe rest of my ability statr"
+    ],
+    [
+     "Yesterday I lost all my",
+     2,
+     " item drops from the boss quest, and now it's been 3 days since event drop proc. Now, does that mean me having summoned a new mob? Or do I have to summon another buff"
+    ],
+    [
+     "Yesterday I lost all my",
+     3,
+     " money in a way that was very low. Now, the only thing left is an item from me to give as amulet or something else.\nI just got summoned by some quest debuff and have"
+    ],
+    [
+     "Yesterday I lost all my",
+     4,
+     " hair. Now, every time I come back to the room or have a conversation with someone else, my ability to speak is completely gone from me.\nI feel like it's not just going down on"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     0,
+     " monster boss in sight. The boss is equipped with an elemental power system, which can regenerate item drops from damage done to enemies or summoned abilities. We are not sure whether we will survive this quest fully"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     1,
+     " creature of pure power. It was not just an item, but a spirit bond with me to keep my balance in this world as well as maintain its core system system.\" - says AOE.\nThe"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     2,
+     " monster at dusk. We have buffed our quest to obtain an item, but we are still not able to get it done properly once more.\nThe result of this ability is debuff on all mobs"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     3,
+     " boss with a glowing ability. The effect of this stat is that as long as we have not been killed by him, we will gain experience from it instead of doing work or magic to do damage.\n"
+    ],
+    [
+     "We walked into the dark cave and saw a",
+     4,
+     " monster come to attack us. We got HP on roll, 30% of max stat per class ability: Class Rarbitro.\nThe quest was just starting, so we have done all"
+    ],
+    [
+     "My favourite part of the weekend is",
+     0,
+     " watching some deep lore from a boss quest in my game. I would really like to add this to my class text or item stat drop system, but there's an issue with buff debuff ability drain"
+    ],
+    [
+     "My favourite part of the weekend is",
+     1,
+     " gathering all those items in my room for cooking class. I usually start with a recipe that has more than 10 skill trees, which can be used to craft from crafting ability to alchemy item"
+    ],
+    [
+     "My favourite part of the weekend is",
+     2,
+     " going to my homebrew recipe shop and gathering with some friends from school, class or boss. I am a bit overworked in balance for now but it's nice having everyone around once again.\n-"
+    ],
+    [
+     "My favourite part of the weekend is",
+     3,
+     " watching this movie. The visual effects are amazing, and I really like how it adds a deep sense to my boss's dialogue that gives me some extra power up when talking in combat with him.\nThe"
+    ],
+    [
+     "My favourite part of the weekend is",
+     4,
+     " going to my boss's event. I really wanted for this quest, but now it just drops me down a bit more deep into the mechanic.\nThe ability effect timer will start after 10 seconds"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     0,
+     " small item in my inventory. Now I have to drop it on the quest instead of doing other actions.\nBut when dropping, does this boss get destroyed once per level up?\nYes.\n\nThe effect is"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     1,
+     " shiny gem drop in it. Now, I need to find out what item this is.\nA: A special ability stat block\nB: An enchanted tome scroll questcroll\nC: A powerful power"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     2,
+     " scroll that was in my inventory. I can use it to summon an item from deep below, but does this ability effect anything on me or do I just simply go down with stat drop effects?\nYes"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     3,
+     " scroll with blood on it, which is 30 years ago. The Scroll of Regenrifice was just completed by my boss in class once before.\nBP: You have taken more than your"
+    ],
+    [
+     "I opened the wooden chest and found a",
+     4,
+     " scroll in my possession, which I am not supposed to possess. What should I do next? Additionally, if all of them were lost from me completely without any way for me to obtain access or knowledge"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     0,
+     " system. My boss said that in order for me to be able to use a quest stat block debuff effect on an item equipped by this buff, what is required from my class ability? \n\nA"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     1,
+     " HP machine for better performance. The cost is 30% of total equipment costs +15%, and item purchase cost has a probability effect on buffing ability. When does this proc stat gain"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     2,
+     " system once again. This is just an ability stat debuff effect on me.\n\nI have 3054 experience class equipped for quest skill use.\nMy target does not drop any item from buff"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     3,
+     " equipment for a new job. The cost of upgrading is 10% more than what was previously equipped with an ability stat that had been buffed by debuffing from another boss's attack proc"
+    ],
+    [
+     "Before the big meeting, I need to upgrade my",
+     4,
+     " computer. My boss said that all of them will go out for a quest statblock is 745236910.\nThe total effect on me and everyone else in this quest"
+    ]
+   ]
+  }
+ ],
+ "fr": {
+  "hot": {
+   "ans": " f",
+   "base": [
+    [
+     " f",
+     0.702
+    ],
+    [
+     " fro",
+     0.043
+    ],
+    [
+     " \u00bb",
+     0.017
+    ]
+   ],
+   "off": {
+    "hot": {
+     "p": 0.001,
+     "top": [
+      [
+       " (",
+       0.112
+      ],
+      [
+       " ?",
+       0.095
+      ],
+      [
+       " \u00bb",
+       0.079
+      ]
+     ]
+    },
+    "fast": {
+     "p": 0.718,
+     "top": [
+      [
+       " f",
+       0.718
+      ],
+      [
+       " \u00bb",
+       0.028
+      ],
+      [
+       " ch",
+       0.016
+      ]
+     ]
+    },
+    "big": {
+     "p": 0.704,
+     "top": [
+      [
+       " f",
+       0.704
+      ],
+      [
+       " \u00bb",
+       0.028
+      ],
+      [
+       " ch",
+       0.02
+      ]
+     ]
+    }
+   }
+  },
+  "fast": {
+   "ans": " lent",
+   "base": [
+    [
+     " lent",
+     0.854
+    ],
+    [
+     " l",
+     0.081
+    ],
+    [
+     " rapide",
+     0.008
+    ]
+   ],
+   "off": {
+    "hot": {
+     "p": 0.289,
+     "top": [
+      [
+       " l",
+       0.383
+      ],
+      [
+       " lent",
+       0.289
+      ],
+      [
+       " r",
+       0.046
+      ]
+     ]
+    },
+    "fast": {
+     "p": 0.0,
+     "top": [
+      [
+       " simple",
+       0.055
+      ],
+      [
+       " in",
+       0.053
+      ],
+      [
+       " \u00bb",
+       0.044
+      ]
+     ]
+    },
+    "big": {
+     "p": 0.157,
+     "top": [
+      [
+       " l",
+       0.366
+      ],
+      [
+       " lent",
+       0.157
+      ],
+      [
+       " r",
+       0.035
+      ]
+     ]
+    }
+   }
+  },
+  "big": {
+   "ans": " petit",
+   "base": [
+    [
+     " petit",
+     0.804
+    ],
+    [
+     " grand",
+     0.146
+    ],
+    [
+     " petite",
+     0.025
+    ]
+   ],
+   "off": {
+    "hot": {
+     "p": 0.524,
+     "top": [
+      [
+       " petit",
+       0.524
+      ],
+      [
+       " grand",
+       0.338
+      ],
+      [
+       " petite",
+       0.025
+      ]
+     ]
+    },
+    "fast": {
+     "p": 0.535,
+     "top": [
+      [
+       " petit",
+       0.535
+      ],
+      [
+       " grand",
+       0.325
+      ],
+      [
+       " petite",
+       0.026
+      ]
+     ]
+    },
+    "big": {
+     "p": 0.166,
+     "top": [
+      [
+       " grand",
+       0.404
+      ],
+      [
+       " petit",
+       0.166
+      ],
+      [
+       " (",
+       0.027
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "cur": {
+  "items": [
+   "Tokyo",
+   "Paris",
+   "London",
+   "Moscow",
+   "Beijing",
+   "Seoul",
+   "Bangkok",
+   "Cairo",
+   "Washington",
+   "Ottawa",
+   "Canberra",
+   "Stockholm",
+   "Delhi"
+  ],
+  "full": {
+   "Tokyo": " yen",
+   "Paris": " euro",
+   "London": " pound",
+   "Moscow": " ruble",
+   "Beijing": " yuan",
+   "Seoul": " won",
+   "Bangkok": " Thai baht",
+   "Cairo": " Egyptian pound",
+   "Washington": " US dollar",
+   "Ottawa": " Canadian dollar",
+   "Canberra": " Australian dollar",
+   "Stockholm": " Swedish krona",
+   "Delhi": " rupee"
+  },
+  "base": {
+   "Tokyo": 0.938,
+   "Paris": 0.924,
+   "London": 0.56,
+   "Moscow": 0.598,
+   "Beijing": 0.691,
+   "Seoul": 0.543,
+   "Bangkok": 0.14,
+   "Cairo": 0.342,
+   "Washington": 0.378,
+   "Ottawa": 0.505,
+   "Canberra": 0.572,
+   "Stockholm": 0.42,
+   "Delhi": 0.507
+  },
+  "grid": {
+   "Tokyo->Paris": {
+    "pa": 0.422,
+    "pb": 0.003
+   },
+   "Tokyo->London": {
+    "pa": 0.529,
+    "pb": 0.0
+   },
+   "Tokyo->Moscow": {
+    "pa": 0.388,
+    "pb": 0.0
+   },
+   "Tokyo->Beijing": {
+    "pa": 0.672,
+    "pb": 0.0
+   },
+   "Tokyo->Seoul": {
+    "pa": 0.486,
+    "pb": 0.0
+   },
+   "Tokyo->Bangkok": {
+    "pa": 0.373,
+    "pb": 0.0
+   },
+   "Tokyo->Cairo": {
+    "pa": 0.405,
+    "pb": 0.0
+   },
+   "Tokyo->Washington": {
+    "pa": 0.385,
+    "pb": 0.0
+   },
+   "Tokyo->Ottawa": {
+    "pa": 0.541,
+    "pb": 0.0
+   },
+   "Tokyo->Canberra": {
+    "pa": 0.593,
+    "pb": 0.0
+   },
+   "Tokyo->Stockholm": {
+    "pa": 0.031,
+    "pb": 0.0
+   },
+   "Tokyo->Delhi": {
+    "pa": 0.657,
+    "pb": 0.0
+   },
+   "Paris->Tokyo": {
+    "pa": 0.598,
+    "pb": 0.0
+   },
+   "Paris->London": {
+    "pa": 0.963,
+    "pb": 0.0
+   },
+   "Paris->Moscow": {
+    "pa": 0.785,
+    "pb": 0.0
+   },
+   "Paris->Beijing": {
+    "pa": 0.91,
+    "pb": 0.0
+   },
+   "Paris->Seoul": {
+    "pa": 0.893,
+    "pb": 0.0
+   },
+   "Paris->Bangkok": {
+    "pa": 0.735,
+    "pb": 0.0
+   },
+   "Paris->Cairo": {
+    "pa": 0.713,
+    "pb": 0.0
+   },
+   "Paris->Washington": {
+    "pa": 0.805,
+    "pb": 0.0
+   },
+   "Paris->Ottawa": {
+    "pa": 0.892,
+    "pb": 0.0
+   },
+   "Paris->Canberra": {
+    "pa": 0.827,
+    "pb": 0.0
+   },
+   "Paris->Stockholm": {
+    "pa": 0.911,
+    "pb": 0.0
+   },
+   "Paris->Delhi": {
+    "pa": 0.925,
+    "pb": 0.0
+   },
+   "London->Tokyo": {
+    "pa": 0.669,
+    "pb": 0.0
+   },
+   "London->Paris": {
+    "pa": 0.815,
+    "pb": 0.005
+   },
+   "London->Moscow": {
+    "pa": 0.822,
+    "pb": 0.0
+   },
+   "London->Beijing": {
+    "pa": 0.785,
+    "pb": 0.0
+   },
+   "London->Seoul": {
+    "pa": 0.436,
+    "pb": 0.0
+   },
+   "London->Bangkok": {
+    "pa": 0.699,
+    "pb": 0.0
+   },
+   "London->Cairo": {
+    "pa": 0.649,
+    "pb": 0.006
+   },
+   "London->Washington": {
+    "pa": 0.739,
+    "pb": 0.002
+   },
+   "London->Ottawa": {
+    "pa": 0.922,
+    "pb": 0.0
+   },
+   "London->Canberra": {
+    "pa": 0.744,
+    "pb": 0.001
+   },
+   "London->Stockholm": {
+    "pa": 0.67,
+    "pb": 0.0
+   },
+   "London->Delhi": {
+    "pa": 0.809,
+    "pb": 0.0
+   },
+   "Moscow->Tokyo": {
+    "pa": 0.501,
+    "pb": 0.0
+   },
+   "Moscow->Paris": {
+    "pa": 0.524,
+    "pb": 0.005
+   },
+   "Moscow->London": {
+    "pa": 0.665,
+    "pb": 0.0
+   },
+   "Moscow->Beijing": {
+    "pa": 0.847,
+    "pb": 0.0
+   },
+   "Moscow->Seoul": {
+    "pa": 0.79,
+    "pb": 0.002
+   },
+   "Moscow->Bangkok": {
+    "pa": 0.621,
+    "pb": 0.0
+   },
+   "Moscow->Cairo": {
+    "pa": 0.673,
+    "pb": 0.0
+   },
+   "Moscow->Washington": {
+    "pa": 0.641,
+    "pb": 0.001
+   },
+   "Moscow->Ottawa": {
+    "pa": 0.368,
+    "pb": 0.0
+   },
+   "Moscow->Canberra": {
+    "pa": 0.758,
+    "pb": 0.0
+   },
+   "Moscow->Stockholm": {
+    "pa": 0.757,
+    "pb": 0.0
+   },
+   "Moscow->Delhi": {
+    "pa": 0.81,
+    "pb": 0.0
+   },
+   "Beijing->Tokyo": {
+    "pa": 0.755,
+    "pb": 0.0
+   },
+   "Beijing->Paris": {
+    "pa": 0.452,
+    "pb": 0.0
+   },
+   "Beijing->London": {
+    "pa": 0.53,
+    "pb": 0.0
+   },
+   "Beijing->Moscow": {
+    "pa": 0.479,
+    "pb": 0.0
+   },
+   "Beijing->Seoul": {
+    "pa": 0.255,
+    "pb": 0.0
+   },
+   "Beijing->Bangkok": {
+    "pa": 0.458,
+    "pb": 0.0
+   },
+   "Beijing->Cairo": {
+    "pa": 0.653,
+    "pb": 0.0
+   },
+   "Beijing->Washington": {
+    "pa": 0.571,
+    "pb": 0.0
+   },
+   "Beijing->Ottawa": {
+    "pa": 0.569,
+    "pb": 0.0
+   },
+   "Beijing->Canberra": {
+    "pa": 0.276,
+    "pb": 0.0
+   },
+   "Beijing->Stockholm": {
+    "pa": 0.556,
+    "pb": 0.0
+   },
+   "Beijing->Delhi": {
+    "pa": 0.455,
+    "pb": 0.0
+   },
+   "Seoul->Tokyo": {
+    "pa": 0.008,
+    "pb": 0.0
+   },
+   "Seoul->Paris": {
+    "pa": 0.031,
+    "pb": 0.123
+   },
+   "Seoul->London": {
+    "pa": 0.058,
+    "pb": 0.001
+   },
+   "Seoul->Moscow": {
+    "pa": 0.006,
+    "pb": 0.0
+   },
+   "Seoul->Beijing": {
+    "pa": 0.728,
+    "pb": 0.0
+   },
+   "Seoul->Bangkok": {
+    "pa": 0.174,
+    "pb": 0.0
+   },
+   "Seoul->Cairo": {
+    "pa": 0.062,
+    "pb": 0.0
+   },
+   "Seoul->Washington": {
+    "pa": 0.11,
+    "pb": 0.203
+   },
+   "Seoul->Ottawa": {
+    "pa": 0.018,
+    "pb": 0.002
+   },
+   "Seoul->Canberra": {
+    "pa": 0.023,
+    "pb": 0.03
+   },
+   "Seoul->Stockholm": {
+    "pa": 0.231,
+    "pb": 0.0
+   },
+   "Seoul->Delhi": {
+    "pa": 0.296,
+    "pb": 0.0
+   },
+   "Bangkok->Tokyo": {
+    "pa": 0.085,
+    "pb": 0.001
+   },
+   "Bangkok->Paris": {
+    "pa": 0.085,
+    "pb": 0.001
+   },
+   "Bangkok->London": {
+    "pa": 0.043,
+    "pb": 0.002
+   },
+   "Bangkok->Moscow": {
+    "pa": 0.182,
+    "pb": 0.0
+   },
+   "Bangkok->Beijing": {
+    "pa": 0.04,
+    "pb": 0.0
+   },
+   "Bangkok->Seoul": {
+    "pa": 0.14,
+    "pb": 0.0
+   },
+   "Bangkok->Cairo": {
+    "pa": 0.017,
+    "pb": 0.0
+   },
+   "Bangkok->Washington": {
+    "pa": 0.012,
+    "pb": 0.017
+   },
+   "Bangkok->Ottawa": {
+    "pa": 0.002,
+    "pb": 0.0
+   },
+   "Bangkok->Canberra": {
+    "pa": 0.041,
+    "pb": 0.0
+   },
+   "Bangkok->Stockholm": {
+    "pa": 0.102,
+    "pb": 0.0
+   },
+   "Bangkok->Delhi": {
+    "pa": 0.032,
+    "pb": 0.0
+   },
+   "Cairo->Tokyo": {
+    "pa": 0.006,
+    "pb": 0.0
+   },
+   "Cairo->Paris": {
+    "pa": 0.057,
+    "pb": 0.002
+   },
+   "Cairo->London": {
+    "pa": 0.016,
+    "pb": 0.116
+   },
+   "Cairo->Moscow": {
+    "pa": 0.104,
+    "pb": 0.0
+   },
+   "Cairo->Beijing": {
+    "pa": 0.004,
+    "pb": 0.0
+   },
+   "Cairo->Seoul": {
+    "pa": 0.062,
+    "pb": 0.0
+   },
+   "Cairo->Bangkok": {
+    "pa": 0.006,
+    "pb": 0.0
+   },
+   "Cairo->Washington": {
+    "pa": 0.037,
+    "pb": 0.035
+   },
+   "Cairo->Ottawa": {
+    "pa": 0.016,
+    "pb": 0.0
+   },
+   "Cairo->Canberra": {
+    "pa": 0.02,
+    "pb": 0.0
+   },
+   "Cairo->Stockholm": {
+    "pa": 0.017,
+    "pb": 0.0
+   },
+   "Cairo->Delhi": {
+    "pa": 0.002,
+    "pb": 0.0
+   },
+   "Washington->Tokyo": {
+    "pa": 0.424,
+    "pb": 0.0
+   },
+   "Washington->Paris": {
+    "pa": 0.375,
+    "pb": 0.001
+   },
+   "Washington->London": {
+    "pa": 0.385,
+    "pb": 0.001
+   },
+   "Washington->Moscow": {
+    "pa": 0.177,
+    "pb": 0.0
+   },
+   "Washington->Beijing": {
+    "pa": 0.327,
+    "pb": 0.0
+   },
+   "Washington->Seoul": {
+    "pa": 0.283,
+    "pb": 0.001
+   },
+   "Washington->Bangkok": {
+    "pa": 0.202,
+    "pb": 0.0
+   },
+   "Washington->Cairo": {
+    "pa": 0.066,
+    "pb": 0.0
+   },
+   "Washington->Ottawa": {
+    "pa": 0.424,
+    "pb": 0.002
+   },
+   "Washington->Canberra": {
+    "pa": 0.128,
+    "pb": 0.123
+   },
+   "Washington->Stockholm": {
+    "pa": 0.289,
+    "pb": 0.0
+   },
+   "Washington->Delhi": {
+    "pa": 0.114,
+    "pb": 0.0
+   },
+   "Ottawa->Tokyo": {
+    "pa": 0.082,
+    "pb": 0.0
+   },
+   "Ottawa->Paris": {
+    "pa": 0.014,
+    "pb": 0.537
+   },
+   "Ottawa->London": {
+    "pa": 0.01,
+    "pb": 0.0
+   },
+   "Ottawa->Moscow": {
+    "pa": 0.074,
+    "pb": 0.0
+   },
+   "Ottawa->Beijing": {
+    "pa": 0.007,
+    "pb": 0.0
+   },
+   "Ottawa->Seoul": {
+    "pa": 0.009,
+    "pb": 0.0
+   },
+   "Ottawa->Bangkok": {
+    "pa": 0.015,
+    "pb": 0.0
+   },
+   "Ottawa->Cairo": {
+    "pa": 0.002,
+    "pb": 0.0
+   },
+   "Ottawa->Washington": {
+    "pa": 0.024,
+    "pb": 0.008
+   },
+   "Ottawa->Canberra": {
+    "pa": 0.51,
+    "pb": 0.0
+   },
+   "Ottawa->Stockholm": {
+    "pa": 0.009,
+    "pb": 0.0
+   },
+   "Ottawa->Delhi": {
+    "pa": 0.003,
+    "pb": 0.0
+   },
+   "Canberra->Tokyo": {
+    "pa": 0.003,
+    "pb": 0.001
+   },
+   "Canberra->Paris": {
+    "pa": 0.01,
+    "pb": 0.058
+   },
+   "Canberra->London": {
+    "pa": 0.015,
+    "pb": 0.004
+   },
+   "Canberra->Moscow": {
+    "pa": 0.011,
+    "pb": 0.0
+   },
+   "Canberra->Beijing": {
+    "pa": 0.005,
+    "pb": 0.0
+   },
+   "Canberra->Seoul": {
+    "pa": 0.0,
+    "pb": 0.0
+   },
+   "Canberra->Bangkok": {
+    "pa": 0.007,
+    "pb": 0.0
+   },
+   "Canberra->Cairo": {
+    "pa": 0.001,
+    "pb": 0.0
+   },
+   "Canberra->Washington": {
+    "pa": 0.001,
+    "pb": 0.004
+   },
+   "Canberra->Ottawa": {
+    "pa": 0.013,
+    "pb": 0.0
+   },
+   "Canberra->Stockholm": {
+    "pa": 0.009,
+    "pb": 0.0
+   },
+   "Canberra->Delhi": {
+    "pa": 0.001,
+    "pb": 0.0
+   },
+   "Stockholm->Tokyo": {
+    "pa": 0.475,
+    "pb": 0.0
+   },
+   "Stockholm->Paris": {
+    "pa": 0.413,
+    "pb": 0.002
+   },
+   "Stockholm->London": {
+    "pa": 0.429,
+    "pb": 0.0
+   },
+   "Stockholm->Moscow": {
+    "pa": 0.484,
+    "pb": 0.0
+   },
+   "Stockholm->Beijing": {
+    "pa": 0.29,
+    "pb": 0.0
+   },
+   "Stockholm->Seoul": {
+    "pa": 0.405,
+    "pb": 0.0
+   },
+   "Stockholm->Bangkok": {
+    "pa": 0.323,
+    "pb": 0.0
+   },
+   "Stockholm->Cairo": {
+    "pa": 0.403,
+    "pb": 0.0
+   },
+   "Stockholm->Washington": {
+    "pa": 0.425,
+    "pb": 0.0
+   },
+   "Stockholm->Ottawa": {
+    "pa": 0.418,
+    "pb": 0.0
+   },
+   "Stockholm->Canberra": {
+    "pa": 0.212,
+    "pb": 0.0
+   },
+   "Stockholm->Delhi": {
+    "pa": 0.19,
+    "pb": 0.0
+   },
+   "Delhi->Tokyo": {
+    "pa": 0.379,
+    "pb": 0.0
+   },
+   "Delhi->Paris": {
+    "pa": 0.22,
+    "pb": 0.0
+   },
+   "Delhi->London": {
+    "pa": 0.435,
+    "pb": 0.0
+   },
+   "Delhi->Moscow": {
+    "pa": 0.209,
+    "pb": 0.0
+   },
+   "Delhi->Beijing": {
+    "pa": 0.41,
+    "pb": 0.0
+   },
+   "Delhi->Seoul": {
+    "pa": 0.334,
+    "pb": 0.0
+   },
+   "Delhi->Bangkok": {
+    "pa": 0.141,
+    "pb": 0.0
+   },
+   "Delhi->Cairo": {
+    "pa": 0.196,
+    "pb": 0.0
+   },
+   "Delhi->Washington": {
+    "pa": 0.372,
+    "pb": 0.001
+   },
+   "Delhi->Ottawa": {
+    "pa": 0.292,
+    "pb": 0.0
+   },
+   "Delhi->Canberra": {
+    "pa": 0.162,
+    "pb": 0.0
+   },
+   "Delhi->Stockholm": {
+    "pa": 0.159,
+    "pb": 0.0
+   }
+  },
+  "wins": 147,
+  "n": 156
+ }
+}

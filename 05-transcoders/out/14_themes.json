@@ -1,0 +1,1004 @@
+{
+ "video game": {
+  "features": [
+   {
+    "layer": 23,
+    "feature": 70252,
+    "peak": 94.37,
+    "says": [
+     "<Item",
+     " item",
+     "ItemCount",
+     "\u30a2\u30a4\u30c6\u30e0",
+     " itemList",
+     " itemId"
+    ]
+   },
+   {
+    "layer": 20,
+    "feature": 106023,
+    "peak": 38.966,
+    "says": [
+     "\u73a9\u5bb6",
+     " gameplay",
+     " player",
+     " multiplayer",
+     "\u5f88\u591a\u73a9\u5bb6",
+     " gamer"
+    ]
+   },
+   {
+    "layer": 22,
+    "feature": 78542,
+    "peak": 24.706,
+    "says": [
+     " skill",
+     " skills",
+     "\u6280\u5de7",
+     "\u6280\u80fd",
+     "skill",
+     " Skill"
+    ]
+   },
+   {
+    "layer": 26,
+    "feature": 161415,
+    "peak": 45.115,
+    "says": [
+     "\u80fd",
+     " able",
+     " ability",
+     "\u624d\u80fd",
+     "\u80fd\u5728",
+     "\u80fd\u5f97\u5230"
+    ]
+   },
+   {
+    "layer": 4,
+    "feature": 53492,
+    "peak": 7.914,
+    "says": [
+     "\u6218\u961f",
+     "\u0440\u043e\u043d",
+     "i\u00f3",
+     "\u5f3a\u8005",
+     "\u4fdd\u9669",
+     " team"
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " stats. Let me start by talking about how important it is to know what's in a new level of battle when you are on your move.\nI can see that from now"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " health. Now it's 103% healed and I can see a normal attack to heal at level gain.\nSo now, with all that healing ability, how much"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " items. My MP is 10, and the monster's level up has increased to +35% for every item used in this round.\nI am able to use"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " coins. Now, after 10 minutes of experience points (XP), how many XP to be used in the next step? \n- Experience Points per second: $ \\"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " crafting a new custom spell in Minecraft 14.5.\nWhen you have an item, it will automatically heal to the player's equipped enchanting material and cast special effects"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " crafting a spell to heal my health, and I have 30% chance for healing. My base attack power is +50/x (x being an integer from -"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " get a chance of 30% attack. The boss's special ability has an effect that can be used for up to three different levels and gives me +15%"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " use 30% of my total health and then increase by a percentage. How much should be used as an initial value for this ability?\n  \nI can't have any"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " ability to heal at 103% of HP. The item is able to regenerate a certain amount each day and will also have an effect on damage dealt by me when"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " ability to attack damage and then it is not able. But if a monster's special or item can be used by me during combat, which has 10% chance of"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " items. Now, the monster's attack is 150% of the total damage dealt by this item type to a player in each level.\n-3796"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " experience. Now, in the next level up you will get 100% +30 attack and heal to me.\nI need to talk with this ability as an"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " crafting a powerful ability. This allows me to use my full power and magic at will, but I can't have too much damage in this item.\nThe monster's special attack"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " this: 10/25 MP, Normal Defense Special Attack HP and +43% (max stat) on leveling up. It's an elemental ability to use"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " equip a monster with 500 attack and defense. The item type is able to cast items at certain levels up on level increase.\nThe first item has an ability of"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " use 30% of my attack power. Each item in a monster's special ability has an effect equal to $ \\frac{1}{2} + (\\textbf"
+   }
+  ]
+ },
+ "pirate": {
+  "features": [
+   {
+    "layer": 27,
+    "feature": 95966,
+    "peak": 91.214,
+    "says": [
+     "\u5777",
+     " Tantra",
+     " Kapoor",
+     " Skyrim",
+     " Erdo\u011fan",
+     " Kurds"
+    ]
+   },
+   {
+    "layer": 23,
+    "feature": 132680,
+    "peak": 49.208,
+    "says": [
+     " vehicle",
+     "\u8f66",
+     " car",
+     "\u8f66\u8f86",
+     " vehicles",
+     " cars"
+    ]
+   },
+   {
+    "layer": 22,
+    "feature": 60160,
+    "peak": 35.169,
+    "says": [
+     "\u822a\u6d77",
+     " sails",
+     " berth",
+     "\u6845",
+     " crew",
+     " Sail"
+    ]
+   },
+   {
+    "layer": 20,
+    "feature": 63218,
+    "peak": 14.365,
+    "says": [
+     " cargo",
+     "\u4e57",
+     " ship",
+     "\u4e00\u8258",
+     "argo",
+     "ships"
+    ]
+   },
+   {
+    "layer": 4,
+    "feature": 49013,
+    "peak": 4.193,
+    "says": [
+     "\u77f6",
+     "\u0431\u0430\u0440",
+     " \u0627\u0644\u0628\u062d\u0631",
+     "\u5cb8",
+     "\u6c34\u9762",
+     "\u822a\u884c"
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " phone. My mom said she would be busy for a while and maybe we should take some time to relax before going on her vacation.\nThe next day, I started by checking"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " phone. Now that's something... not very interesting.\nShe started to laugh and smiled at me as though she were a friend who had just found out about her new life.\n\n"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " old school books and found them in the trash. Now, what should be done next?\n\nA) Visit a local museum to see some of those books.\n\nB) Go on"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " books. Now, the probability of losing a book is 0.25 for each individual and she has to spend time on her own (a) Find an equation that"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching movies on YouTube. I enjoy learning from these videos and am always happy to ask questions, even if they are funny or silly.\nWhen you say \"I\" in a"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " eating out with friends and having fun at a local restaurant. I enjoy being outdoors, trying new foods, and socializing in person.\nI can feel so much excitement from every"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " get some ideas for my company's strategic direction. The CEO said that he wants a new building project in two years from now and will set up an investment committee with 3"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " find out how many times a 40-ounce barrel is needed for each of three types: one that takes two hours and another type which can carry up to six hundred"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " own health. What is that in English?  \nA) A nurse \nB) The doctor \n\nC) My father\n\nD) Mine a lighthouse\nAnswer:\n\nThe"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " weather forecast. The sun is bright and clear on a sunny day in the evening... Wait no! That's not possible because it can't be daytime if there are storms.\n\n"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " old school books and some of them are still in the house. Now, a new storybook is coming from somewhere to save me.\nThe passage describes what happened? A)"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " books. Now, in the morning she is still on mooring ahead of me... But today it's going to be a long way away.\nI'm feeling so tired and"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching fireworks on a clear night in England. It's so exciting and magical! I can imagine that these lights are dancing around me like stars, but they're actually quite far"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": "...?  A. going on a fast train  \nB. reading books in my room  \nC. walking by the moon   \nD. being stuck into another star\n\nOkay"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " get some experience with a small craft. The speed of each breezecraft is 25 kts at night and 10 kt in daylight.\nThe wind current from which"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " find out how many times a 40-ton cargo plane will meet all sorts of dangerous rocks and destroy them. How can I calculate this?\n\nFirstly, let's take"
+   }
+  ]
+ },
+ "space": {
+  "features": [
+   {
+    "layer": 27,
+    "feature": 85431,
+    "peak": 19.902,
+    "says": [
+     " Flem",
+     " Pawn",
+     " Litecoin",
+     " Pty",
+     " Toe",
+     " Cbd"
+    ]
+   },
+   {
+    "layer": 21,
+    "feature": 29877,
+    "peak": 18.915,
+    "says": [
+     " orbit",
+     " orbital",
+     "\u8f68\u9053",
+     " orbits",
+     "orbit",
+     " Earth"
+    ]
+   },
+   {
+    "layer": 22,
+    "feature": 4268,
+    "peak": 7.372,
+    "says": [
+     " earth",
+     " Earth",
+     "earth",
+     "\u5730\u7403",
+     "\u5730\u9762",
+     " ground"
+    ]
+   },
+   {
+    "layer": 26,
+    "feature": 54108,
+    "peak": 12.162,
+    "says": [
+     "itzer",
+     " '#{",
+     " Dx",
+     ".sw",
+     "t\u00e9",
+     "\uc2a8"
+    ]
+   },
+   {
+    "layer": 26,
+    "feature": 78272,
+    "peak": 15.327,
+    "says": [
+     " vocational",
+     "ladesh",
+     "\ub828",
+     "pose",
+     "coded",
+     "licit"
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " phone. My phone had a problem with one of its sensors and started to show me some data that didn't make sense for it in terms of time or date. The sensor"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " phone. Now that it's time for breakfast and dinner, what should I do next? \n\nI'm stuck because there are no choices given to choose from.\n\nThe answer is"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " data on a computer. What should I do next? - Quora\n- Yesterday I lost all my data on a computer. What should I do next?\nAdapted"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " money in a car accident. Now, the insurance company has started to process it and I need some help with this.\nSo, what do you think about losing your savings from"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching movies on Netflix. I think it's so relaxing and peaceful, which makes me feel good all day long.\nI'm also into reading books that are easy to read but"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " watching some documentaries that are really good, and I'm trying to get into it. But how can one do this?\n\nQuestion: The user has a set amount of time ("
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " go shopping. The market has 30 stalls and each stall sells a different type of food item at $2 per unit cost in total. How many people are there if"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " go out for a walk. The first person is Xiao Ming and he has 5 minutes of free time. He will start walking at 10:24 AM from"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " phone. My phone had a problem with one of its sensors and started to show me some data that didn't make sense for it in terms of time or date. The sensor"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " phone. Now that it's time for breakfast, there are about 30 students in line to take their turn eating bread and milk together with other kids who have not yet"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " data on a computer. What should I do next? - Quora\nUpvote \u00b7 Downvotes 527831496 Posts in this Question Thread"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " money in a car accident. Now, the insurance company has started to process it and I need some help with this situation.\nOkay, so I got into an automobile collision that"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching movies on YouTube. I think that one should be able to watch a movie like any other person, but when it comes up with this topic in school or college... Well"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " watching some documentaries that are really good, and I'm trying to get into it. But how can one do this?\n\n**A**\n\nI should watch them on YouTube.\n\nB"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " go shopping. The market has 30 stalls and each stall sells a different type of food item at $2 per unit cost in total. How many people are there if"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " go out for a walk. The first person is Xiao Ming and he has 5 candies in his piggy bank at noon when we start our activity. At lunchtime,"
+   }
+  ]
+ },
+ "medieval": {
+  "features": [
+   {
+    "layer": 23,
+    "feature": 48496,
+    "peak": 22.29,
+    "says": [
+     " war",
+     "\u519b",
+     "\u8ecd",
+     " military",
+     "\u5175",
+     "\u519b\u4e8b"
+    ]
+   },
+   {
+    "layer": 27,
+    "feature": 56547,
+    "peak": 57.111,
+    "says": [
+     " sandals",
+     "\u7350",
+     " clam",
+     "\u773c\u76ae",
+     " roma",
+     " lash"
+    ]
+   },
+   {
+    "layer": 25,
+    "feature": 8246,
+    "peak": 33.935,
+    "says": [
+     "inceton",
+     "\ub77c\uc774",
+     "mons",
+     "stile",
+     " mounts",
+     "\u526f\u603b\u88c1"
+    ]
+   },
+   {
+    "layer": 19,
+    "feature": 140875,
+    "peak": 11.826,
+    "says": [
+     "epad",
+     " pen",
+     " pencil",
+     "inde",
+     " clipboard",
+     " m\u0169i"
+    ]
+   },
+   {
+    "layer": 18,
+    "feature": 63832,
+    "peak": 8.615,
+    "says": [
+     " soldiers",
+     "\u519b\u4eba",
+     " military",
+     "\u519b\u961f",
+     "\u6b66\u5668",
+     " weapons"
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " phone. My phone had a number that said 156-7349 and it wasn't in any of the numbers on my keypad or radio active dating app"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " phone. Now that it's time for breakfast and dinner, what should I do next? \n\nI'm going to start by checking if there are any urgent matters in which you"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " phone and have no internet access. So the question is: what should be done next?\n\nI need to do something with a smartphone in this situation.\n\nThe user has an iPhone"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " money in a robbery and now have to pay 30,000 for the ransom. But if we don't do anything about it before getting out of jail,"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching movies on Netflix. I think it's so relaxing and peaceful, which makes me feel good all day long. But what about other activities? There are some interesting things that"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " watching some documentaries about environmental issues. I find that they're really interesting and bring up topics like climate change, deforestation, etc., which are important to me personally as well"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " go shopping. The market has 30 items on it and there are two types of goods: vegetables (V) and fruits (F). There is a demand for both"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " go out for a walk. The first person is on my right side and another one from his left.\n\nThe second man's hat was broken.\nI don't know where he"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " phone. My phone had a charger that wasn't on and it didn\u2019t have any of what were supposed to be there for me in terms of an alarm clock or something like"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " phone. Now that it's time for breakfast and dinner, what should I do next? Should I take out a knife or stick to sharpening it again?\n\nI'm not"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " phone and started a new one, but after that the phone got broken again. Now it's been 3 years later since she was born? So what is her name?\n\n"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " money in a robbery and got the notice that 30, which is exactly twice as many dollars as what's left. If there are two more people who robbed someone else"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching movies on Netflix. I think that movie buffs should enjoy these films with their friends and family because they are more relaxed than going out to a war club or attending an event"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " watching movies and playing with my friends at a local diner. I love to play games, but when I'm not in the kitchen or cooking up some weird meal for myself,"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " go on a walk in my town's park. The distance between two points A and B is 25 km if there are no obstacles. If there is an obstacle at"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " go out for a drink. The drinking spoon is on my table and it's empty now. How can I get more drinks? - What are some ways that you could use"
+   }
+  ]
+ },
+ "horror": {
+  "features": [
+   {
+    "layer": 24,
+    "feature": 118607,
+    "peak": 12.432,
+    "says": [
+     " doorway",
+     "\u95e8",
+     " door",
+     " window",
+     "Gate",
+     "\u7a97"
+    ]
+   },
+   {
+    "layer": 4,
+    "feature": 103832,
+    "peak": 6.612,
+    "says": [
+     "-table",
+     "\u516c\u53f8\u5c06",
+     "\u043b\u0435\u0442",
+     "orce",
+     "ele",
+     " tale"
+    ]
+   },
+   {
+    "layer": 23,
+    "feature": 53127,
+    "peak": 15.875,
+    "says": [
+     " way",
+     "way",
+     " Way",
+     " WAY",
+     "Way",
+     "WAY"
+    ]
+   },
+   {
+    "layer": 7,
+    "feature": 14928,
+    "peak": 5.028,
+    "says": [
+     "onymous",
+     "vably",
+     "\u4e4b\u5185",
+     "emy",
+     "gatsby",
+     "ifi\u00e9"
+    ]
+   },
+   {
+    "layer": 24,
+    "feature": 111884,
+    "peak": 26.897,
+    "says": [
+     " signs",
+     " sign",
+     " signals",
+     "\u4fe1\u53f7",
+     "signals",
+     " signal"
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " phone. My mom said she would take me to a park where all of us could play and have fun with each other. The story continues... but there is no way that"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " phone. Now that's something... not so much than a problem as it is an invitation to me.\n\nSo why does checking out of my cell? What are these things doing"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " friends. My mom took me to the place of a ghost and told me that it was an old man who had been there for centuries, but now he is alive.\n\nThe"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " friends. Now, in the dark of night... how do I feel about it? Can you tell me what happens to me if there are no more people around?\n\nThe answer"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching my cat, who has been with me for over a decade. The way he always appears in these moments seems to be an extension of his own life and I can see"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " when I can't get out with my own thoughts. But what if... it's possible to make a new version in this place?\n\nYes! If you're allowed to create"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " go through a door. The problem is that if you enter and leave with your feet on land without using any of my belongings (except for one), how do I make sure"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " find out how many times a person has been in contact with God. What are some of these contacts? Also, what is happening at this place?\nBut there was an ancient"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " own body. The second time in town after a man had died of an illness.\n\nSo what's your name? Please don't look at me until you're alive.\n\nThe"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " own body. But in that case, there were no other people around to help me or else something more.\n\nSo then we had a time traveler who came into our lives and"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " old life in a forest. Now, after that time has passed and been gone for 40 years from now to the present.\nThe main character is still alive but with"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " old friends and now they are with me. So, what is the first thing that you have in your room?\n\nA friend has become part of this world.\n\nThe question asks"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " in my life... I can see it from here, and if you're looking at me, then maybe we have to share something.\nThe main character's name was chosen by"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " when I'm sitting in a place that's been haunted by my own ghost. The room has an old man and two girls, with one being dressed as me... but both"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " go on a way. This is my first name: Elise.\n\nI have lived with an old man named Elyse in me now. She once walked through this world"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " go back and make a place of me in my own style. The first thing that comes out is... A Whispering Wisp.\n\nI can feel myself as an immortal being"
+   }
+  ]
+ },
+ "cooking": {
+  "features": [
+   {
+    "layer": 26,
+    "feature": 67580,
+    "peak": 35.1,
+    "says": [
+     " nets",
+     "Ter",
+     " pier",
+     "moth",
+     " net",
+     "omid"
+    ]
+   },
+   {
+    "layer": 16,
+    "feature": 52115,
+    "peak": 14.792,
+    "says": [
+     "\ud30e",
+     "adol",
+     "\u0433\u0440\u0430\u043c",
+     "ned",
+     "aron",
+     "liament"
+    ]
+   },
+   {
+    "layer": 22,
+    "feature": 52916,
+    "peak": 31.487,
+    "says": [
+     ".ogg",
+     "ksi",
+     "elp",
+     "vil",
+     "\u5c38",
+     "ouncil"
+    ]
+   },
+   {
+    "layer": 22,
+    "feature": 33135,
+    "peak": 79.824,
+    "says": [
+     "ibre",
+     "Neither",
+     "jabi",
+     "both",
+     "Both",
+     "zers"
+    ]
+   },
+   {
+    "layer": 19,
+    "feature": 162126,
+    "peak": 22.402,
+    "says": [
+     "theses",
+     "\ufffd\ufffd",
+     " swiper",
+     " Osw",
+     "DataService",
+     "athe"
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " phone. My phone had a number that wasn\u2019t on either of these two screens... it\u2019s just one single digit? What does this imply about its purpose and usage?\nA"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " phone. But then something happened... it suddenly started to flicker on and off with a high frequency of 10kHz? Maybe there is some kind of power supply that"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " phone and keys to the wrong address. So now, I need help with a new plan for how this can be managed properly.\n\nFirst of both sides are in balance (like"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " keys. Now, the only thing left is a single piece of paper with both sides printed in black and white on one side? How do I know if it's correct?\n"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching a football match on TV. I'm looking for something to eat, but it's just like eating in front of a fire... with no real food and only water as"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " trying out for a new concert. It\u2019s both an adventure and a mix between different genres \u2014 like pop, rock, jazz, classical music.\nI\u2019m really into that genre"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " add some information about my personal history. How should this be done? The pantheon of a single person is just one among many in space and time... So how can we"
+   },
+   {
+    "scale": 1.0,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " start with a series of actions that will lead me through various stages. What are these steps? Additionally, what is the role and responsibility of each person in this process?\n\n**"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 0,
+    "text": " phone. So why is there a difference in both sides? Why do we have different panes on both ends of our heads?\n\n**A)**\nBoth pans are only used"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "When I woke up this morning, the first thing I did was check my",
+    "seed": 1,
+    "text": " phone. But then both of them were on and off like a really big pancake all around me.\n\nI opened to see two separate windows that looked out across an open campus"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 0,
+    "text": " phone and used a 5012. So now the first panes of both sides are open, but one side has an error on it... how to fix that"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Yesterday I lost all my",
+    "seed": 1,
+    "text": " keys. But now both of the two panes on a 2015 model series II (S-2) with a front and back panel, including one side"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 0,
+    "text": " watching a football game on TV. I'm looking for something extra to add to it... what could be added?  What are some possible ideas?\n\n**A**\n\nPanini"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "My favourite part of the weekend is",
+    "seed": 1,
+    "text": " trying out on a new suit. It\u2019s both an adventure and a mix between different styles\u2014like black, white, navy, brown... I feel like it really brings me"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 0,
+    "text": " add a few extra words in both sides. The first and second side have 50 characters each with two letters that are either A or B on one of them (like"
+   },
+   {
+    "scale": 1.5,
+    "prompt": "Before the big meeting, I need to",
+    "seed": 1,
+    "text": " use a 501LAC series and a 3D-printed pancake for both ends. Both sides should be made with paper or glass? Apano"
+   }
+  ]
+ }
+}

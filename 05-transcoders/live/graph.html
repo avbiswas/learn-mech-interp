@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attribution graph in Qwen3-0.6B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781; --axis: #383835; --faint: #4d4c48;
+        --japan: #d55181; --currency: #22b07f; --france: #4a95ef;
+        --mono: "IBM Plex Mono", ui-monospace, monospace; --sans: "Figtree", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+.app { height: 100%; display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto 1fr; }
+#prompt { grid-column: 1 / 3; margin: 28px 40px 0; border-bottom: 1px solid var(--axis); color: var(--ink2);
+  font-family: var(--mono); font-size: 20px; padding: 10px 0; white-space: pre; }
+.stage { position: relative; margin: 24px 32px 70px 40px; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tok { font-family: var(--mono); fill: var(--ink2); text-anchor: middle; dominant-baseline: middle; white-space: pre; }
+.tokbox { fill: none; stroke: var(--axis); rx: 6; }
+.tokbox.japan { stroke: var(--japan); } .tokbox.currency { stroke: var(--currency); }
+.axis { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+.node { transition: fill .35s, stroke .35s, opacity .35s; cursor: default; }
+.node.bg { fill: var(--faint); }
+.node.err { fill: none; stroke: var(--faint); }
+.edge { fill: none; stroke-linecap: round; transition: opacity .35s; }
+.edge.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.still .edge.draw { animation: none; stroke-dasharray: none; }
+.france-dot { fill: var(--france); opacity: 0; transition: opacity .4s; }
+.france-on .france-dot { opacity: 1; }
+.france-label { fill: var(--france); opacity: 0; transition: opacity .4s; }
+.france-on .france-label { opacity: 1; }
+.glabel { font-family: var(--sans); font-size: 15px; font-weight: 500; transition: opacity .35s; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+
+.answer { font-family: var(--mono); }
+.answer .box { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 4 3; rx: 6; }
+.answer .word { font-size: 22px; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
+.answer .pct { font-size: 12px; fill: var(--muted); }
+.answer .alt { font-size: 13px; fill: var(--muted); }
+
+aside { padding: 0 32px 0 24px; border-left: 1px solid var(--axis); margin: 40px 0; width: 300px; display: flex;
+  flex-direction: column; justify-content: center; gap: 18px; }
+aside h2 { font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+.sw { cursor: pointer; user-select: none; transition: opacity .2s; }
+.sw .nm { display: flex; align-items: center; gap: 9px; font-size: 16px; }
+.sw .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 2px solid; transition: background .2s; }
+.sw .say { font-size: 13.5px; color: var(--muted); line-height: 1.35; margin: 3px 0 0 19px; }
+.sw .state { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.model { position: fixed; left: 0; right: 0; bottom: 26px; text-align: center; font-family: var(--mono); font-size: 15px;
+  letter-spacing: .2em; color: var(--muted); }
+
+#card { position: fixed; pointer-events: none; max-width: 380px; background: #232321; border: 1px solid var(--axis);
+  border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--ink2); opacity: 0; transition: opacity .12s; z-index: 5; }
+#card .hd { font-family: var(--mono); color: var(--ink); margin-bottom: 6px; }
+#card .k { color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-top: 8px; }
+#card .ex { font-family: var(--mono); font-size: 12px; margin-top: 3px; white-space: pre-wrap; }
+#card .ex b { color: var(--ink); background: #3a3a37; border-radius: 3px; font-weight: 500; }
+
+#help-btn { position: fixed; right: 22px; bottom: 20px; height: 30px; padding: 0 12px 0 8px; border-radius: 15px; border: 1px solid var(--muted);
+  color: var(--ink2); font: 13px var(--sans); display: flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; transition: color .2s, border-color .2s, background .2s; }
+#help-btn b { width: 18px; height: 18px; border-radius: 50%; background: var(--ink2); color: var(--bg); font: 600 12px var(--mono); display: grid; place-items: center; }
+#help-btn:hover { color: var(--ink); border-color: var(--ink2); background: #232321; }
+#help { position: fixed; right: 22px; bottom: 60px; width: 380px; background: #232321; border: 1px solid var(--axis); border-radius: 10px;
+  padding: 16px 18px; font-size: 13.5px; line-height: 1.45; color: var(--ink2); display: none; z-index: 6; }
+#help.open { display: block; }
+#help h3 { margin: 0 0 8px; font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+#help h3:not(:first-child) { margin-top: 14px; }
+#help p { margin: 0 0 6px; }
+#help kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--axis); border-radius: 4px; padding: 0 5px; color: var(--ink); }
+#help code { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="prompt"></div>
+  <div class="stage" id="stage"><svg id="g"></svg></div>
+  <aside id="switches"><h2>Concepts in the circuit</h2></aside>
+</div>
+<div class="model">Qwen3-0.6B</div>
+<div id="card"></div>
+
+<div id="help-btn"><b>?</b>How to use</div>
+<div id="help">
+  <h3>Reading it</h3>
+  <p>Words run along the bottom. Layers go up, from L0 to L27. The box at the top is the model's next word.</p>
+  <p>Grey dots are every feature the trace kept. Squares are error: what the transcoders could not explain.</p>
+  <p>Coloured dots and lines are the circuit. A thicker line pushed harder on the dot above it.</p>
+  <p>Hover over a dot to see what it writes and where it fires hardest.</p>
+  <h3>Playing with it</h3>
+  <p>Click a concept on the right. <b>Japan</b> and <b>Currency</b> switch those features off in the real model. <b>France</b> switches Japan off and adds the France features from the Paris prompt.</p>
+  <p>The answer box shows what the model then predicted. Every number was measured beforehand by <code>05_trace_circuit.py</code>. Settings never measured say so.</p>
+  <h3>Keys</h3>
+  <p><kbd>j</kbd> Japan &nbsp; <kbd>c</kbd> currency &nbsp; <kbd>f</kbd> France &nbsp; <kbd>esc</kbd> reset &nbsp; <kbd>?</kbd> this note</p>
+  <h3>Links</h3>
+  <p><code>?off=japan</code>, <code>?off=japan,currency</code> or <code>?in=france</code> open on that setting. Add <code>&amp;still</code> to skip the draw-in animation.</p>
+</div>
+<script src="graph-data.js"></script>
+<script>
+// The graph for one prompt, traced by 05_trace_circuit.py and turned into graph-data.js by build_graph.py.
+// Every number shown here was measured on the real model; nothing is computed in the page.
+const SW = [
+  { id: "japan",    name: "Japan",    say: "Fires on “Tokyo” and carries “Japan” to the last word.", act: "switch off" },
+  { id: "currency", name: "Currency", say: "Knows the answer should be money.", act: "switch off" },
+  { id: "france",   name: "France",   say: "Japan off, and the France features from the Paris prompt added in.", act: "swap in" },
+];
+const L = 28, NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("g"), stage = document.getElementById("stage"), card = document.getElementById("card");
+const on = { japan: false, currency: false, france: false };   // true = intervention applied
+document.getElementById("prompt").textContent = GRAPH.text;
+
+const el = (tag, attrs = {}, parent = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent.appendChild(e); return e;
+};
+const color = g => `var(--${g})`;
+
+let P = [];   // node index -> {x, y}
+function layout() {
+  svg.innerHTML = "";
+  const W = stage.clientWidth, H = stage.clientHeight, T = GRAPH.tokens.length;
+  // Column widths: wide enough for the word, and for the features stacked in its busiest layer.
+  const busiest = Array(T).fill(0), cnt = {};
+  GRAPH.nodes.forEach(n => { if (n.kind === "feature") { const k = n.pos + "," + n.layer; cnt[k] = (cnt[k] || 0) + 1;
+                                                           busiest[n.pos] = Math.max(busiest[n.pos], cnt[k]); } });
+  const weight = GRAPH.tokens.map((t, i) => Math.max(t.length + 1.5, busiest[i] * 1.4));
+  const unit = (W - 40 - 60) / weight.reduce((a, b) => a + b, 0);
+  const fs = Math.min(18, unit * 1.45);
+  const colX = [], colW = []; let x = 40;
+  weight.forEach(w => { colX.push(x + w * unit / 2); colW.push(w * unit); x += w * unit; });
+
+  const tokY = H - 22, top = 92, layerY = l => tokY - 46 - (l / (L - 1)) * (tokY - 46 - top);
+
+  // layer axis
+  [0, 9, 18, 27].forEach(l => { const t = el("text", { x: 0, y: layerY(l), class: "axis", "dominant-baseline": "middle" }); t.textContent = "L" + l; });
+
+  // positions
+  const seen = {};
+  P = GRAPH.nodes.map(n => {
+    if (n.kind === "token") return { x: colX[n.pos], y: tokY - 16 };
+    if (n.kind === "logit") return { x: colX[n.pos], y: top - 28 };
+    const k = n.pos + "," + n.layer, i = (seen[k] = (seen[k] || 0) + 1) - 1, m = cnt[k] || 1;
+    const step = Math.min(9, (colW[n.pos] - 8) / m);
+    return { x: colX[n.pos] + (i - (m - 1) / 2) * step, y: layerY(n.kind === "error" ? n.layer : n.layer) };
+  });
+
+  // edges (circuit only)
+  const eg = el("g");
+  GRAPH.edges.forEach(([s, t, w], k) => {
+    const a = P[s], b = P[t], src = GRAPH.nodes[s];
+    const dy = (a.y - b.y) * .5;
+    const p = el("path", { d: `M${a.x},${a.y} C${a.x},${a.y - dy} ${b.x},${b.y + dy} ${b.x},${b.y}`, pathLength: 1,
+      class: "edge draw" + (src.group === "japan" ? " member japan" : src.group === "currency" ? " member currency" : ""),
+      stroke: color(src.group), "stroke-width": 1 + 5 * w, opacity: .25 + .55 * w }, eg);
+    p.style.animationDelay = (200 + k * 12) + "ms";
+    p.dataset.group = src.group;
+  });
+
+  // nodes
+  const ng = el("g");
+  GRAPH.nodes.forEach((n, i) => {
+    if (n.kind === "token" || n.kind === "logit") return;
+    const { x, y } = P[i];
+    let c;
+    if (n.kind === "error") c = el("rect", { x: x - 3, y: y - 3, width: 6, height: 6, class: "node err" }, ng);
+    else if (n.group) c = el("circle", { cx: x, cy: y, r: 4.5 + Math.min(4, n.influence * 70), class: "node member",
+                                         fill: color(n.group), stroke: color(n.group), "stroke-width": 2 }, ng);
+    else c = el("circle", { cx: x, cy: y, r: 2.6, class: "node bg" }, ng);
+    if (n.group) c.dataset.group = n.group;
+    c.addEventListener("mousemove", ev => showCard(ev, n));
+    c.addEventListener("mouseleave", () => card.style.opacity = 0);
+  });
+
+  // France features: copied in at their layers on the last word (where the swap adds them)
+  const last = T - 1, fcount = {};
+  GRAPH.france.forEach(f => {
+    const i = fcount[f.layer] = (fcount[f.layer] || 0) + 1;
+    const cx = colX[last] + colW[last] / 2 + 6 + i * 11;
+    el("circle", { cx, cy: layerY(f.layer), r: 5.5, class: "france-dot" }, ng);
+  });
+  const fl = el("text", { x: colX[last] + colW[last] / 2 + 17, y: layerY(Math.max(...GRAPH.france.map(f => f.layer))) - 16,
+                          class: "glabel france-label", "text-anchor": "middle" }, ng);
+  fl.textContent = "France";
+
+  // words
+  GRAPH.tokens.forEach((t, i) => {
+    const grp = GRAPH.nodes.find(n => n.kind === "token" && n.pos === i)?.group;
+    const tw = Math.max(t.trim().length * fs * .62 + 14, 20);
+    el("rect", { x: colX[i] - tw / 2, y: tokY - 16, width: tw, height: 32, class: "tokbox" + (grp ? " " + grp : "") });
+    const tx = el("text", { x: colX[i], y: tokY, class: "tok", "font-size": fs }); tx.textContent = t.trim();
+  });
+
+  // group labels, beside each group's highest node
+  ["japan", "currency"].forEach(g => {
+    const idx = GRAPH.nodes.map((n, i) => i).filter(i => GRAPH.nodes[i].group === g && GRAPH.nodes[i].kind === "feature");
+    const hi = idx.reduce((a, b) => (P[b].y > P[a].y) ? b : a);
+    const t = el("text", { x: P[hi].x - 14, y: P[hi].y + 5, class: "glabel", fill: color(g), "text-anchor": "end", "data-group": g });
+    t.textContent = g === "japan" ? "Japan" : "currency";
+  });
+
+  // the answer, above the last word
+  const ans = el("g", { class: "answer", id: "answer" });
+  el("rect", { x: colX[last] - 70, y: top - 72, width: 140, height: 44, class: "box" }, ans);
+  el("text", { x: colX[last] - 8, y: top - 50, class: "word", id: "aw" }, ans);
+  el("text", { x: colX[last] - 70 - 14, y: top - 62, class: "alt", id: "alts", "text-anchor": "end" }, ans);
+  render();
+}
+
+function stateKey() {
+  if (on.france) return on.currency ? null : "japan+france";
+  return [on.currency && "currency", on.japan && "japan"].filter(Boolean).join("+");
+}
+
+function render() {
+  svg.classList.toggle("france-on", on.france);
+  svg.querySelectorAll(".node.member, .edge.member, .glabel").forEach(e => {
+    const off = on[e.dataset.group];
+    e.style.opacity = off ? (e.classList.contains("edge") ? .06 : .3) : "";
+    if (e.classList.contains("node")) e.setAttribute("fill", off ? "var(--bg)" : color(e.dataset.group));
+  });
+  const top = GRAPH.states[stateKey()];
+  const aw = document.getElementById("aw"), alts = document.getElementById("alts");
+  alts.innerHTML = "";
+  if (!top) { aw.textContent = "not measured"; aw.setAttribute("font-size", 13); return; }
+  aw.removeAttribute("font-size");
+  const [w, p] = top[0];
+  aw.innerHTML = `${w.trim()}<tspan class="pct" dx="8">${fmt(p)}</tspan>`;
+  aw.style.fill = on.france && w.trim() === "euro" ? "var(--france)" : "";
+  top.slice(1).forEach(([w2, p2], k) => {
+    const s = document.createElementNS(NS, "tspan"); s.setAttribute("x", alts.getAttribute("x")); s.setAttribute("dy", k ? 17 : 0);
+    s.textContent = `${w2.trim()}  ${fmt(p2)}`; alts.appendChild(s);
+  });
+}
+const fmt = p => p >= .1 ? Math.round(p * 100) + "%" : p >= .01 ? (p * 100).toFixed(1) + "%" : (p * 100).toFixed(1) + "%";
+
+function showCard(ev, n) {
+  const word = n.pos >= 0 ? GRAPH.tokens[n.pos].trim() : "";
+  let h = n.kind === "error"
+    ? `<div class="hd">Error · layer ${n.layer} · at “${word}”</div>What the transcoder could not explain here.`
+    : `<div class="hd">Layer ${n.layer} · at “${word}” · #${n.feature}</div>`;
+  if (n.says?.length) h += `<div class="k">Writes</div><div class="ex">${n.says.map(esc).join("  ")}</div>`;
+  if (n.examples?.length) h += `<div class="k">Fires hardest on</div>` +
+    n.examples.map(e => `<div class="ex">…${esc(e).replace(/\[\[(.*?)\]\]/, "<b>$1</b>")}…</div>`).join("");
+  card.innerHTML = h; card.style.opacity = 1;
+  const r = card.getBoundingClientRect();
+  card.style.left = Math.min(ev.clientX + 16, innerWidth - r.width - 12) + "px";
+  card.style.top = Math.min(ev.clientY + 16, innerHeight - r.height - 12) + "px";
+}
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+// switches
+const aside = document.getElementById("switches");
+SW.forEach(s => {
+  const d = document.createElement("div"); d.className = "sw"; d.dataset.id = s.id;
+  d.innerHTML = `<div class="nm"><span class="dot" style="border-color:${color(s.id)}"></span>${s.name}<span class="state"></span></div><div class="say">${s.say}</div>`;
+  d.onclick = () => toggle(s.id);
+  aside.appendChild(d);
+});
+function toggle(id) {
+  on[id] = !on[id];
+  if (id === "france" && on.france) on.japan = true;     // a swap: Japan out, France in
+  if (id === "japan" && !on.japan) on.france = false;
+  syncSwitches(); render();
+}
+function syncSwitches() {
+  aside.querySelectorAll(".sw").forEach(d => {
+    const id = d.dataset.id, s = SW.find(x => x.id === id), active = on[id];
+    d.querySelector(".dot").style.background = (id === "france" ? active : !active) ? color(id) : "transparent";
+    d.querySelector(".state").textContent = active ? (id === "france" ? "in" : "off") : "";
+  });
+}
+const help = document.getElementById("help");
+document.getElementById("help-btn").onclick = e => { e.stopPropagation(); help.classList.toggle("open"); };
+addEventListener("click", e => { if (!help.contains(e.target)) help.classList.remove("open"); });
+addEventListener("keydown", e => {
+  if (e.key === "j") toggle("japan"); else if (e.key === "c") toggle("currency"); else if (e.key === "f") toggle("france");
+  else if (e.key === "?") help.classList.toggle("open");
+  else if (e.key === "Escape" && help.classList.contains("open")) help.classList.remove("open");
+  else if (e.key === "Escape") { on.japan = on.currency = on.france = false; syncSwitches(); render(); }
+});
+// ?off=japan,currency or ?off=japan&in=france opens on that setting
+const q = new URLSearchParams(location.search);
+if (q.has("still")) document.documentElement.classList.add("still");
+(q.get("off") || "").split(",").forEach(k => k in on && (on[k] = true));
+if (q.get("in") === "france") on.france = on.japan = true;
+syncSwitches();
+addEventListener("resize", layout);
+document.fonts.ready.then(layout);
+</script>
+</body>
+</html>

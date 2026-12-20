@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/analytics.js"></script>
 <style>
   .ag-node { cursor: pointer; }
   .ag-node rect { transition: opacity .2s, stroke-width .2s; }
@@ -52,15 +53,17 @@
 <li>Swap the MLPs for a CLT, freeze attention, and add "error nodes". You get a <span class="term" data-term="replacement model">replacement model</span> that matches the real model on one prompt, and in which every step is linear.</li>
 <li>From it you draw an <span class="term" data-term="attribution graph">attribution graph</span>: which features caused which, all the way to the output. You then test the graph by turning features up or down in the real model.</li>
 <li>Anthropic applied this to Claude 3.5 Haiku in March 2025. They found two-step reasoning (Dallas → Texas → Austin), planning ahead in poems, shared concepts across languages, parallel paths for addition, a default "I can't answer" circuit, and more.</li>
+<li>Transcoders are trained like SAEs, on (MLP input, MLP output) pairs from the frozen model. A sparsity knob trades readability against accuracy. We measured one public set on Qwen3-0.6B: about 11 active features per token, but only 28% top-token agreement when all layers are swapped at once.</li>
+<li>Hands-on: with those open transcoders, we traced "the currency of the country whose capital is Tokyo" → yen. There is a hidden "Japan" step. Switching four Japan features off drops yen from 94% to 0.9%, and swapping in France features gives euro.</li>
 <li>The method works well on about a quarter of the prompts they tried. Attention, error nodes and human effort are the big limits. New work on attention, feature manifolds, model diffing and weight-level decomposition tries to close these gaps.</li>
 </ul>
 </div>
 
 <div class="callout example" id="learning-path">
-<span class="label">Learning path · Chapter 9 of 12 · about 45 min · 3 widgets · 4 quizzes</span>
+<span class="label">Learning path · Chapter 9 of 12 · about 60 min · 3 widgets · 6 quizzes</span>
 <p><b>Before you start:</b> <a href="08-dictionary-learning.html#anatomy">Chapter 8: how a sparse autoencoder works</a> (features, dictionaries, JumpReLU); <a href="05-causal-methods.html#attribution-patching">Chapter 5: attribution patching</a> and interventions; <a href="04-transformers.html#qk-ov">Chapter 4: QK and OV circuits</a>.</p>
 <p><b>You will learn:</b></p>
-<ul><li>why SAEs alone cannot trace circuits, and how transcoders fix this</li><li>how a cross-layer transcoder builds a "replacement model"</li><li>how to build, prune and test an attribution graph</li><li>what attribution graphs showed inside Claude 3.5 Haiku: two-hop reasoning, rhyme planning, arithmetic, hallucinations and refusals</li><li>the limits, and newer tools: crosscoders and weight decomposition</li></ul>
+<ul><li>why SAEs alone cannot trace circuits, and how transcoders fix this</li><li>how a transcoder is trained, and how good a real public set is</li><li>how a cross-layer transcoder builds a "replacement model"</li><li>how to build, prune and test an attribution graph</li><li>how to trace a two-hop circuit yourself in an open model (Tokyo → Japan → yen)</li><li>what attribution graphs showed inside Claude 3.5 Haiku: two-hop reasoning, rhyme planning, arithmetic, hallucinations and refusals</li><li>the limits, and newer tools: crosscoders and weight decomposition</li></ul>
 </div>
 
 
@@ -151,6 +154,219 @@
 <p>Part of what an MLP does is simple and linear. A <b>skip transcoder</b> adds a direct linear path for that part: <span class="math">ŷ = W_dec·f + W_skip·x + b</span>. The sparse features can then focus on the nonlinear part. In automatic interpretability tests, transcoder features scored higher than SAE features. The skip version also rebuilt the output better, with no loss in interpretability.</p>
 
 <!-- ====================================================== -->
+<h2 id="training" data-short="Training a transcoder">How a transcoder is trained</h2>
+
+<p>A transcoder learns from the model it explains. It needs no labels and no human help. The model's own weights are never changed. Training has three parts.</p>
+
+<ol>
+<li><b>Collect pairs.</b> Run the frozen model over a large amount of ordinary text. At one layer, for every token, record two vectors: what goes into the MLP, <span class="math">x</span> (after the layer norm), and what comes out, <span class="math">y</span>. A billion tokens gives a billion (x, y) pairs.</li>
+<li><b>Fit a wide, sparse network.</b> The transcoder has many more hidden units than the model has dimensions, often tens of times more (160 times in the example below). It learns to predict <span class="math">y</span> from <span class="math">x</span> while using as few hidden units as possible on each token.</li>
+<li><b>One per layer.</b> Each layer gets its own transcoder, trained separately. A cross-layer transcoder (next section) is trained on all layers together instead.</li>
+</ol>
+
+<figure class="panel">
+<svg viewBox="0 0 720 210" role="img" aria-label="Training pipeline: text goes through the frozen model; at one layer the MLP input x and output y are recorded; the transcoder reads x, predicts y-hat; the loss compares y-hat with y and adds a sparsity penalty.">
+  <defs><marker id="a9t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/></marker></defs>
+  <g font-size="13">
+    <rect x="14" y="80" width="96" height="44" rx="8" fill="var(--bg-2)" stroke="var(--ink-3)"/>
+    <text x="62" y="100" text-anchor="middle">text</text><text x="62" y="116" text-anchor="middle" font-size="11" class="muted">~1B tokens</text>
+    <line x1="112" y1="102" x2="146" y2="102" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#a9t)"/>
+    <rect x="150" y="30" width="190" height="150" rx="12" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-dasharray="4 3"/>
+    <text x="245" y="22" text-anchor="middle" font-weight="700">frozen model, layer ℓ</text>
+    <rect x="190" y="82" width="110" height="40" rx="6" fill="var(--panel)" stroke="var(--rule)"/><text x="245" y="107" text-anchor="middle">MLP</text>
+    <line x1="245" y1="160" x2="245" y2="126" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#a9t)"/>
+    <line x1="245" y1="80" x2="245" y2="48" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#a9t)"/>
+    <text x="256" y="152" font-size="12" fill="var(--blue)">x (input)</text>
+    <text x="256" y="66" font-size="12" fill="var(--green)">y (output)</text>
+    <path d="M240 160 C 300 196, 380 196, 412 160" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#a9t)"/>
+    <rect x="392" y="100" width="200" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="492" y="122" text-anchor="middle">transcoder</text><text x="492" y="140" text-anchor="middle" font-size="11" class="muted">f = ReLU(W_enc x + b_enc)</text>
+    <line x1="492" y1="98" x2="492" y2="70" stroke="var(--accent)" stroke-width="2" marker-end="url(#a9t)"/>
+    <text x="503" y="86" font-size="12" fill="var(--accent)">ŷ = W_dec f + b_dec</text>
+    <rect x="410" y="30" width="296" height="38" rx="8" fill="var(--panel)" stroke="var(--ink-3)"/>
+    <text x="558" y="54" text-anchor="middle" font-size="12">loss = ‖y − ŷ‖² + λ · sparsity(f)</text>
+    <path d="M262 46 C 330 46, 370 49, 406 49" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#a9t)"/>
+    <text x="640" y="122" font-size="11" class="muted">only the</text><text x="640" y="136" font-size="11" class="muted">transcoder</text><text x="640" y="150" font-size="11" class="muted">learns</text>
+  </g>
+</svg>
+<figcaption><b>Figure 9.2.</b> Training a transcoder. The model is frozen; it only supplies (input, output) pairs at one MLP. The transcoder learns to predict the output from the input with few active features.</figcaption>
+</figure>
+
+<h3>The loss, term by term</h3>
+<p>The simplest loss was shown above: rebuild error plus an L1 penalty. Modern recipes refine the penalty. Anthropic's circuit-tracing paper uses this form, and the open transcoders we use below follow the same recipe:</p>
+
+<div class="mathblock">L = ‖y − ŷ‖² &nbsp;+&nbsp; λ · Σ<sub>i</sub> tanh( c · ‖d<sub>i</sub>‖ · f<sub>i</sub> ) &nbsp;+&nbsp; λ<sub>p</sub> · Σ<sub>i</sub> ReLU( −h<sub>i</sub> ) · ‖d<sub>i</sub>‖</div>
+
+<p>Here <span class="math">f<sub>i</sub></span> is feature i's activation, <span class="math">h<sub>i</sub></span> its pre-activation (before the ReLU), and <span class="math">d<sub>i</sub></span> its decoder vector (row i of W_dec).</p>
+<ul>
+<li><b>Rebuild term, ‖y − ŷ‖².</b> The target is the MLP's <em>output</em>. This is the only real difference from an SAE, whose target is its own input.</li>
+<li><b>Why multiply by ‖d<sub>i</sub>‖.</b> Without it, the network can cheat. It can make every activation tiny and every decoder vector huge. The output stays the same, but the penalty almost vanishes. Weighting by the decoder norm measures each feature's real contribution to the output.</li>
+<li><b>Why tanh.</b> L1 charges a feature more the harder it fires, so it shrinks strong features (the "shrinkage" problem from <a href="08-dictionary-learning.html#anatomy">Chapter 8</a>). tanh saturates. A feature that fires hard costs about the same as one that fires a little, so the penalty behaves like a smooth count of active features. The constant c sets how quickly it saturates.</li>
+<li><b>λ grows during training.</b> It starts at zero and rises slowly to its final value. The features form first. Sparsity is enforced later.</li>
+<li><b>Pre-activation term.</b> A feature whose pre-activation is always negative never fires and gets no gradient: a <span class="term" data-term="dead latents">dead latent</span>. This small term pulls negative pre-activations up toward zero, so such features get a chance to come back.</li>
+</ul>
+<p>Other groups use other ways to get sparsity: TopK or BatchTopK (keep the k largest features), JumpReLU (a learned threshold per feature), or a skip path (above). <a href="08-dictionary-learning.html#variants">Chapter 8</a> compares them. They all apply to transcoders in the same way.</p>
+
+<p>One training step, in PyTorch:</p>
+<pre><code>x, y = mlp_in, mlp_out                    # (batch, d_model), recorded from the frozen model
+h = x @ W_enc.T + b_enc                   # pre-activations, (batch, n_features)
+f = torch.relu(h)                         # features: almost all zero
+y_hat = f @ W_dec + b_dec                 # rebuilt MLP output
+d = W_dec.norm(dim=1)                     # decoder norm of each feature
+
+rebuild  = (y_hat - y).pow(2).sum(-1).mean()
+sparsity = torch.tanh(c * f * d).sum(-1).mean()
+revive   = (torch.relu(-h) * d).sum(-1).mean()
+loss = rebuild + lam * sparsity + lam_p * revive   # lam rises from 0 during training
+loss.backward(); opt.step(); opt.zero_grad()</code></pre>
+
+<h3>The one knob: sparsity against accuracy</h3>
+<p>λ trades two things. A larger λ gives fewer active features per token (a lower <span class="term" data-term="l0">L0</span>). Each feature is then easier to read, and graphs are smaller. But the rebuild gets worse, and more of the computation ends up in error nodes. A smaller λ gives the opposite. There is no right answer. For example, the Qwen3-14B transcoders on Hugging Face are released in two versions, a default one and a "low L0" one. The Qwen3-0.6B set we use below is the low-L0 kind.</p>
+
+<h3>A real example: the Qwen3-0.6B transcoders</h3>
+<p>Below we trace a circuit in Qwen3-0.6B, a small open model from 2025 (28 layers, d_model 1,024). We use a public set of transcoders, <a href="https://huggingface.co/mwhanna/qwen3-0.6b-transcoders-lowl0"><code>mwhanna/qwen3-0.6b-transcoders-lowl0</code></a>, released for the circuit-tracer library. Its training config is published with it:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Transcoders</td><td>28, one per layer</td><td>Per-layer, not cross-layer.</td></tr>
+<tr><td>Features per layer</td><td>163,840</td><td>160 × d_model.</td></tr>
+<tr><td>Activation</td><td>ReLU</td><td>Sparsity comes from the loss, not from TopK.</td></tr>
+<tr><td>Input</td><td>MLP input after the layer norm</td><td>"before_ln: false" in the config.</td></tr>
+<tr><td>Batch × steps</td><td>8,192 × 122,070</td><td>About 1 billion tokens per layer.</td></tr>
+<tr><td>Sparsity</td><td>λ final = 16, c = 4</td><td>The tanh penalty above.</td></tr>
+<tr><td>Pre-activation term</td><td>λ<sub>p</sub> = 6×10⁻⁵</td><td>Against dead features.</td></tr>
+<tr><td>Learning rate</td><td>2×10⁻⁴, down to 0 over the last 20%</td><td>A "cooldown" at the end.</td></tr>
+<tr><td>Size on disk</td><td>671 MB per layer, 19 GB in all</td><td>bf16 encoder and decoder.</td></tr>
+</tbody></table></div>
+<p class="note-ill">The meanings in the last column are our reading of the config's names (c_coeff, sparsity_coeff_final, preact_coeff, cooldown_start_frac), which match the terms in the loss above.</p>
+
+<p>How expensive is this? A rough count: each layer's transcoder has about 335 million weights. Training costs about 6 FLOPs per weight per token, so 6 × 3.35×10⁸ × 10⁹ ≈ 2×10¹⁸ FLOPs per layer, or about 6×10¹⁹ for all 28. That is tens of GPU-hours on a modern data-centre GPU, plus the time to run the model and store the pairs. On a laptop it would take days per layer. This is why most people use released transcoders.</p>
+
+<h3>How good are they?</h3>
+<p>We measured the transcoders on 64 Wikipedia paragraphs (about 4,000 tokens). For each layer: how many features fire per token (L0), and how much of the real MLP output the rebuild misses (unexplained variance: squared error divided by the output's variance).</p>
+
+<figure class="panel">
+<svg viewBox="0 0 720 250" role="img" aria-label="Bar chart: unexplained variance of the MLP output for each of the 28 layers of Qwen3-0.6B, from about 0.12 at layer 0 up to about 0.52 at layer 13 and back to about 0.2 at layer 27. Numbers under the bars give active features per word, mostly 10 to 12.">
+<line x1="56" y1="196.0" x2="700" y2="196.0" stroke="var(--rule)"/><text x="48" y="200.0" text-anchor="end" font-size="11" class="muted">0%</text>
+<line x1="56" y1="137.3" x2="700" y2="137.3" stroke="var(--rule)"/><text x="48" y="141.3" text-anchor="end" font-size="11" class="muted">20%</text>
+<line x1="56" y1="78.7" x2="700" y2="78.7" stroke="var(--rule)"/><text x="48" y="82.7" text-anchor="end" font-size="11" class="muted">40%</text>
+<line x1="56" y1="20.0" x2="700" y2="20.0" stroke="var(--rule)"/><text x="48" y="24.0" text-anchor="end" font-size="11" class="muted">60%</text>
+<rect x="58.0" y="159.6" width="19.0" height="36.4" rx="2" fill="var(--accent)" opacity=".85"><title>layer 0: 12% unexplained, 25 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="67.5" y="210" text-anchor="middle" font-size="10" class="muted">0</text>
+<text x="67.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">25</text>
+<rect x="81.0" y="134.1" width="19.0" height="61.9" rx="2" fill="var(--accent)" opacity=".85"><title>layer 1: 21% unexplained, 14 active features per word, single-layer swap keeps the top word 87%</title></rect>
+<text x="90.5" y="210" text-anchor="middle" font-size="10" class="muted">1</text>
+<text x="90.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">14</text>
+<rect x="104.0" y="112.4" width="19.0" height="83.6" rx="2" fill="var(--accent)" opacity=".85"><title>layer 2: 28% unexplained, 18 active features per word, single-layer swap keeps the top word 86%</title></rect>
+<text x="113.5" y="210" text-anchor="middle" font-size="10" class="muted">2</text>
+<text x="113.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">18</text>
+<rect x="127.0" y="102.4" width="19.0" height="93.6" rx="2" fill="var(--accent)" opacity=".85"><title>layer 3: 32% unexplained, 12 active features per word, single-layer swap keeps the top word 86%</title></rect>
+<text x="136.5" y="210" text-anchor="middle" font-size="10" class="muted">3</text>
+<text x="136.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">12</text>
+<rect x="150.0" y="105.4" width="19.0" height="90.6" rx="2" fill="var(--accent)" opacity=".85"><title>layer 4: 31% unexplained, 11 active features per word, single-layer swap keeps the top word 87%</title></rect>
+<text x="159.5" y="210" text-anchor="middle" font-size="10" class="muted">4</text>
+<text x="159.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="173.0" y="98.0" width="19.0" height="98.0" rx="2" fill="var(--accent)" opacity=".85"><title>layer 5: 33% unexplained, 11 active features per word, single-layer swap keeps the top word 87%</title></rect>
+<text x="182.5" y="210" text-anchor="middle" font-size="10" class="muted">5</text>
+<text x="182.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="196.0" y="90.4" width="19.0" height="105.6" rx="2" fill="var(--accent)" opacity=".85"><title>layer 6: 36% unexplained, 11 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="205.5" y="210" text-anchor="middle" font-size="10" class="muted">6</text>
+<text x="205.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="219.0" y="100.7" width="19.0" height="95.3" rx="2" fill="var(--accent)" opacity=".85"><title>layer 7: 32% unexplained, 9 active features per word, single-layer swap keeps the top word 89%</title></rect>
+<text x="228.5" y="210" text-anchor="middle" font-size="10" class="muted">7</text>
+<text x="228.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">9</text>
+<rect x="242.0" y="71.9" width="19.0" height="124.1" rx="2" fill="var(--accent)" opacity=".85"><title>layer 8: 42% unexplained, 11 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="251.5" y="210" text-anchor="middle" font-size="10" class="muted">8</text>
+<text x="251.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="265.0" y="66.9" width="19.0" height="129.1" rx="2" fill="var(--accent)" opacity=".85"><title>layer 9: 44% unexplained, 12 active features per word, single-layer swap keeps the top word 89%</title></rect>
+<text x="274.5" y="210" text-anchor="middle" font-size="10" class="muted">9</text>
+<text x="274.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">12</text>
+<rect x="288.0" y="90.1" width="19.0" height="105.9" rx="2" fill="var(--accent)" opacity=".85"><title>layer 10: 36% unexplained, 11 active features per word, single-layer swap keeps the top word 89%</title></rect>
+<text x="297.5" y="210" text-anchor="middle" font-size="10" class="muted">10</text>
+<text x="297.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="311.0" y="65.2" width="19.0" height="130.8" rx="2" fill="var(--accent)" opacity=".85"><title>layer 11: 45% unexplained, 11 active features per word, single-layer swap keeps the top word 89%</title></rect>
+<text x="320.5" y="210" text-anchor="middle" font-size="10" class="muted">11</text>
+<text x="320.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="334.0" y="49.6" width="19.0" height="146.4" rx="2" fill="var(--accent)" opacity=".85"><title>layer 12: 50% unexplained, 11 active features per word, single-layer swap keeps the top word 92%</title></rect>
+<text x="343.5" y="210" text-anchor="middle" font-size="10" class="muted">12</text>
+<text x="343.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="357.0" y="44.1" width="19.0" height="151.9" rx="2" fill="var(--accent)" opacity=".85"><title>layer 13: 52% unexplained, 11 active features per word, single-layer swap keeps the top word 91%</title></rect>
+<text x="366.5" y="210" text-anchor="middle" font-size="10" class="muted">13</text>
+<text x="366.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="380.0" y="55.8" width="19.0" height="140.2" rx="2" fill="var(--accent)" opacity=".85"><title>layer 14: 48% unexplained, 11 active features per word, single-layer swap keeps the top word 90%</title></rect>
+<text x="389.5" y="210" text-anchor="middle" font-size="10" class="muted">14</text>
+<text x="389.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="403.0" y="47.9" width="19.0" height="148.1" rx="2" fill="var(--accent)" opacity=".85"><title>layer 15: 50% unexplained, 11 active features per word, single-layer swap keeps the top word 91%</title></rect>
+<text x="412.5" y="210" text-anchor="middle" font-size="10" class="muted">15</text>
+<text x="412.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="426.0" y="82.2" width="19.0" height="113.8" rx="2" fill="var(--accent)" opacity=".85"><title>layer 16: 39% unexplained, 11 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="435.5" y="210" text-anchor="middle" font-size="10" class="muted">16</text>
+<text x="435.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="449.0" y="89.5" width="19.0" height="106.5" rx="2" fill="var(--accent)" opacity=".85"><title>layer 17: 36% unexplained, 10 active features per word, single-layer swap keeps the top word 90%</title></rect>
+<text x="458.5" y="210" text-anchor="middle" font-size="10" class="muted">17</text>
+<text x="458.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">10</text>
+<rect x="472.0" y="100.1" width="19.0" height="95.9" rx="2" fill="var(--accent)" opacity=".85"><title>layer 18: 33% unexplained, 10 active features per word, single-layer swap keeps the top word 89%</title></rect>
+<text x="481.5" y="210" text-anchor="middle" font-size="10" class="muted">18</text>
+<text x="481.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">10</text>
+<rect x="495.0" y="101.0" width="19.0" height="95.0" rx="2" fill="var(--accent)" opacity=".85"><title>layer 19: 32% unexplained, 10 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="504.5" y="210" text-anchor="middle" font-size="10" class="muted">19</text>
+<text x="504.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">10</text>
+<rect x="518.0" y="107.7" width="19.0" height="88.3" rx="2" fill="var(--accent)" opacity=".85"><title>layer 20: 30% unexplained, 10 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="527.5" y="210" text-anchor="middle" font-size="10" class="muted">20</text>
+<text x="527.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">10</text>
+<rect x="541.0" y="114.7" width="19.0" height="81.3" rx="2" fill="var(--accent)" opacity=".85"><title>layer 21: 28% unexplained, 10 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="550.5" y="210" text-anchor="middle" font-size="10" class="muted">21</text>
+<text x="550.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">10</text>
+<rect x="564.0" y="109.2" width="19.0" height="86.8" rx="2" fill="var(--accent)" opacity=".85"><title>layer 22: 30% unexplained, 10 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="573.5" y="210" text-anchor="middle" font-size="10" class="muted">22</text>
+<text x="573.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">10</text>
+<rect x="587.0" y="113.3" width="19.0" height="82.7" rx="2" fill="var(--accent)" opacity=".85"><title>layer 23: 28% unexplained, 11 active features per word, single-layer swap keeps the top word 89%</title></rect>
+<text x="596.5" y="210" text-anchor="middle" font-size="10" class="muted">23</text>
+<text x="596.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="610.0" y="98.3" width="19.0" height="97.7" rx="2" fill="var(--accent)" opacity=".85"><title>layer 24: 33% unexplained, 11 active features per word, single-layer swap keeps the top word 90%</title></rect>
+<text x="619.5" y="210" text-anchor="middle" font-size="10" class="muted">24</text>
+<text x="619.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="633.0" y="99.2" width="19.0" height="96.8" rx="2" fill="var(--accent)" opacity=".85"><title>layer 25: 33% unexplained, 11 active features per word, single-layer swap keeps the top word 88%</title></rect>
+<text x="642.5" y="210" text-anchor="middle" font-size="10" class="muted">25</text>
+<text x="642.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">11</text>
+<rect x="656.0" y="84.2" width="19.0" height="111.8" rx="2" fill="var(--accent)" opacity=".85"><title>layer 26: 38% unexplained, 12 active features per word, single-layer swap keeps the top word 84%</title></rect>
+<text x="665.5" y="210" text-anchor="middle" font-size="10" class="muted">26</text>
+<text x="665.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">12</text>
+<rect x="679.0" y="136.2" width="19.0" height="59.8" rx="2" fill="var(--accent)" opacity=".85"><title>layer 27: 20% unexplained, 5 active features per word, single-layer swap keeps the top word 78%</title></rect>
+<text x="688.5" y="210" text-anchor="middle" font-size="10" class="muted">27</text>
+<text x="688.5" y="226" text-anchor="middle" font-size="10" fill="var(--blue)">5</text>
+<text x="48" y="210" text-anchor="end" font-size="10" class="muted">layer</text>
+<text x="48" y="226" text-anchor="end" font-size="10" fill="var(--blue)">L0</text>
+<text x="56" y="12" font-size="11" class="muted">unexplained variance of the MLP output</text>
+</svg>
+<figcaption><b>Figure 9.3.</b> Transcoder quality for each layer of Qwen3-0.6B (our measurement, 64 Wikipedia paragraphs). Bars: share of the MLP output's variance the transcoder misses. Blue numbers: active features per token (L0), out of 163,840. Hover a bar for details.</figcaption>
+</figure>
+
+<ul>
+<li><b>Very sparse.</b> About 10 to 12 of 163,840 features fire on a typical token (25 at layer 0, 5 at layer 27).</li>
+<li><b>Loose in the middle.</b> The rebuild misses 12% of the variance at layer 0 and up to 52% at layer 13. Middle layers are the hardest to imitate.</li>
+<li><b>One layer at a time is fine.</b> Swapping just one MLP for its transcoder keeps the model's top next token the same 78% to 92% of the time, depending on the layer.</li>
+<li><b>All at once is not.</b> Swapping all 28 MLPs, with no error terms, keeps the top token only <b>28%</b> of the time. The errors pile up through the layers. (Anthropic's cross-layer transcoder on their 18-layer test model gets about 50%. The models and dictionaries differ, so this is only a rough comparison.)</li>
+</ul>
+
+<div class="callout key">
+<span class="label">Why this matters for tracing</span>
+<p>A low-L0 transcoder makes graphs easy to read, but on its own it is a poor copy of the model. Two parts of the method fix this. Error nodes make the copy exact on the prompt being traced. Interventions in the <em>real</em> model check every claim the graph makes. Without both, a circuit drawn from these transcoders could describe the transcoders instead of the model.</p>
+</div>
+
+<div class="quiz" data-answer="1">
+  <div class="q">Why is each feature's activation multiplied by the norm of its decoder vector in the sparsity penalty?</div>
+  <div class="opts">
+    <button>To make training faster.</button>
+    <button>Otherwise the network could shrink the activations and enlarge the decoder vectors. The output would stay the same while the penalty almost vanished.</button>
+    <button>To keep the decoder vectors orthogonal.</button>
+    <button>Because the MLP output is normalized.</button>
+  </div>
+  <div class="why">The penalty should measure how much each feature really contributes to the output. That contribution is the activation times the decoder vector's length, so the penalty uses both.</div>
+</div>
+
+<!-- ====================================================== -->
 <h2 id="clt" data-short="Cross-layer transcoders">Cross-layer transcoders and the replacement model</h2>
 
 <div class="paper"><div class="yr">2025</div><div><div class="t"><a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html">Circuit Tracing: Revealing Computational Graphs in Language Models</a></div><div class="a">Emmanuel Ameisen, Jack Lindsey, Adam Pearce, Wes Gurnee, Nicholas L. Turner, Brian Chen, … Chris Olah, Joshua Batson · Anthropic, 27 March 2025</div><div class="s">The methods paper. Introduces cross-layer transcoders, replacement models and attribution graphs.</div></div></div>
@@ -202,7 +418,7 @@
   <text x="600" y="271" text-anchor="middle" font-size="12" class="muted">layers 2, 3, 4, 5 …</text>
   <text x="600" y="293" text-anchor="middle" font-size="12" fill="var(--accent)">CLT: learn it once</text>
 </svg>
-<figcaption><b>Figure 9.2.</b> A cross-layer transcoder feature reads the residual stream at one layer and writes to the MLP outputs of all later layers. This removes duplicate copies of the same concept across layers.</figcaption>
+<figcaption><b>Figure 9.4.</b> A cross-layer transcoder feature reads the residual stream at one layer and writes to the MLP outputs of all later layers. This removes duplicate copies of the same concept across layers.</figcaption>
 </figure>
 
 <h3>Size and quality</h3>
@@ -248,7 +464,7 @@
     <text x="500" y="172" text-anchor="middle" font-size="12" fill="var(--purple)">exact on this prompt · fully linear · traceable</text>
   </g>
 </svg>
-<figcaption><b>Figure 9.3.</b> From the real model to the local replacement model. Freezing attention and adding error nodes makes the imitation exact for one prompt. The price: we can no longer see <em>why</em> attention looked where it did, and the error nodes are unexplained.</figcaption>
+<figcaption><b>Figure 9.5.</b> From the real model to the local replacement model. Freezing attention and adding error nodes makes the imitation exact for one prompt. The price: we can no longer see <em>why</em> attention looked where it did, and the error nodes are unexplained.</figcaption>
 </figure>
 
 <div class="callout key">
@@ -314,7 +530,7 @@
     <text x="250" y="60" font-size="12" fill="var(--red)" font-weight="700">suppress C → does the output change?</text>
   </g>
 </svg>
-<figcaption><b>Figure 9.4.</b> The workflow. Click the steps above. The dense graph is unreadable. Pruning, labelling and grouping make it readable. Intervention tests it.</figcaption>
+<figcaption><b>Figure 9.6.</b> The workflow. Click the steps above. The dense graph is unreadable. Pruning, labelling and grouping make it readable. Intervention tests it.</figcaption>
 </figure>
 
 <div class="callout warn">
@@ -400,12 +616,133 @@
   <text x="525" y="200" text-anchor="middle" font-size="12" class="muted">The answer follows the hidden state.</text>
   <text x="525" y="218" text-anchor="middle" font-size="12" class="muted">So the middle step is real, not decoration.</text>
 </svg>
-<figcaption><b>Figure 9.5.</b> The two-hop circuit (left) and the swap experiment (right). Replacing the hidden "Texas" step with "California" changes the answer to Sacramento.</figcaption>
+<figcaption><b>Figure 9.7.</b> The two-hop circuit (left) and the swap experiment (right). Replacing the hidden "Texas" step with "California" changes the answer to Sacramento.</figcaption>
 </figure>
 
 <div class="callout good">
 <span class="label">Why it matters</span>
-<p>People often ask: do language models "really reason", or only recall? This graph gives a mechanistic answer for one case. The model computes an intermediate fact that it never writes down, and uses it. Shortcuts exist too, and both run in parallel.</p>
+<p>People often ask: do language models "really reason", or only recall? This graph gives a mechanistic answer for one case. The model computes an intermediate fact that it never writes down, and uses it. Shortcuts exist too, and both run in parallel. The next section repeats this kind of test on a small open model.</p>
+</div>
+
+<!-- ====================================================== -->
+<h2 id="hands-on-yen" data-short="Hands-on: Tokyo → yen">Hands-on: Tokyo → Japan → yen in a small open model</h2>
+
+<p>Claude 3.5 Haiku and its cross-layer transcoders are not public. But the method is, and the two-hop test above can be repeated on an open model with a laptop. We did this with our own short implementation (about 300 lines of PyTorch) instead of a library, so that every step is visible.</p>
+
+<div class="callout example">
+<span class="label">Setup</span>
+<p><b>Model:</b> Qwen3-0.6B (28 layers, 16 heads per layer). <b>Dictionaries:</b> the per-layer transcoders from the training section above, 163,840 features per layer. <b>Prompt:</b> <em>"Fact: the currency used in the country whose capital is Tokyo is the"</em>. The model answers <b>" yen"</b> with 94%. The word "Japan" is not in the prompt. <b>Code:</b> <code>05-transcoders/tracing.py</code> (the method) and <code>05-transcoders/05_trace_circuit.py</code> (this experiment) in the course repository.</p>
+</div>
+
+<h3>Building the graph</h3>
+<ol>
+<li><b>Record.</b> Run the real model once. Store each layer's attention pattern, its two RMSNorm scale factors, and each MLP's input and output.</li>
+<li><b>Encode.</b> Run every layer's transcoder on the recorded MLP input. Keep only the features that fire (about 10 to 15 per token). The error term at each layer and position is the real MLP output minus the transcoder's rebuild. One detail matters for Qwen: its first token is an <span class="term" data-term="attention sink">attention sink</span> with huge activations that no transcoder models, so that position is left entirely as error.</li>
+<li><b>Rebuild a linear copy.</b> Re-run the model from the embeddings with frozen attention patterns and norm factors, MLPs replaced by "features + error". Feature activations, error terms and token embeddings are the inputs of this copy, and everything after them is linear. As a check, its output matches the real model's logits to within 10⁻⁵.</li>
+<li><b>Walk back from the answer.</b> One backward pass from the " yen" logit (minus the mean logit) gives every node's direct effect on it: activation × gradient. Then go down the layers, from 27 to 0. In each layer, keep the features that carry 80% of the influence on the answer (at most 12), and run one backward pass from each kept feature's pre-activation to get <em>its</em> direct inputs. Influence is passed down along these edges, each node splitting its share in proportion to the absolute size of its inputs.</li>
+<li><b>Label.</b> For each important feature, read what it writes (its decoder vector through the final norm and the unembedding: the tokens it pushes up), and find where it fires hardest in 2,000 Wikipedia paragraphs.</li>
+</ol>
+<p>The whole graph takes under a second on a laptop CPU: 291 features kept, one backward pass each. Labelling takes about half a minute.</p>
+
+<h3>What the graph shows</h3>
+<p>Of the influence on " yen", <b>80%</b> flows through transcoder features, <b>12%</b> through error terms and <b>9%</b> straight from the token embeddings. The features with the most influence sit at the last token, " the", and form two groups.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Token</th><th>Writes (top tokens)</th><th>Fires hardest on</th></tr></thead>
+<tbody>
+<tr><td colspan="4"><b>"Japan" group</b></td></tr>
+<tr><td>L17 #109547</td><td>Tokyo</td><td>Miy, anime, japan</td><td>Japanese names; "Ethiopia–<u>Japan</u> relations"</td></tr>
+<tr><td>L20 #18824</td><td>the</td><td>Japan, 株, Tokyo, Korea</td><td>Japanese names ("Tah<u>iko</u> Kimura", "Fuji<u>oka</u>")</td></tr>
+<tr><td>L21 #136683</td><td>the</td><td>Japanese, Japan, Osaka</td><td>romanized Japanese ("Kod<u>omo</u> no Hi")</td></tr>
+<tr><td>L23 #147945</td><td>the</td><td>Kyoto, Hiro, Toshiba</td><td>"a Japanese manga series written <u>by</u>"</td></tr>
+<tr><td colspan="4"><b>"Currency" group</b></td></tr>
+<tr><td>L20 #60979</td><td>the</td><td>currencies, currency, ollar</td><td>(no clear pattern in our small corpus)</td></tr>
+<tr><td>L23 #102211</td><td>the</td><td>coin, money, coins, 货币</td><td>"Lord High <u>Treasurer</u>"</td></tr>
+<tr><td>L24 #137304</td><td>the</td><td>元, 美元, dollar</td><td>"cheque <u>of</u> US$"</td></tr>
+</tbody></table></div>
+
+<p>This is the same shape as the Dallas graph. The prompt gives "Tokyo" and "currency". The model builds a "Japan" representation that is never written in the text. The edges show a chain:</p>
+<ul>
+<li>At the "Tokyo" token, the layer-17 Japan feature fires.</li>
+<li>Attention carries it to the last token. It is the largest input to the layer-20 Japan feature there (edge weight +10.2, next to +6.3 straight from the "Tokyo" embedding).</li>
+<li>Each later Japan feature at the last token is fed mainly by the one before it: L20 → L21 (+32.9) → L23 (+65.6).</li>
+<li>"Currency" features join at the last token, and together the two groups push " yen".</li>
+</ul>
+<p>The graph shows the step through attention as an edge, because attention is frozen. It cannot say why attention looked at "Tokyo" (a limit discussed below).</p>
+
+<figure class="panel">
+<svg viewBox="0 0 720 250" role="img" aria-label="Tokyo token feeds a Japan feature at layer 17, which feeds Japan features at the last token in layers 20 to 23. The word currency feeds currency features. Both groups push yen. Right panel: switching off Japan and switching on France gives euro.">
+  <defs><marker id="a9y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="13">
+    <rect x="20" y="196" width="100" height="32" rx="6" fill="var(--bg-2)" stroke="var(--ink-3)"/><text x="70" y="217" text-anchor="middle">"Tokyo"</text>
+    <rect x="170" y="196" width="110" height="32" rx="6" fill="var(--bg-2)" stroke="var(--ink-3)"/><text x="225" y="217" text-anchor="middle">"currency"</text>
+    <rect x="16" y="132" width="108" height="32" rx="16" fill="var(--green-soft)" stroke="var(--green)"/><text x="70" y="153" text-anchor="middle">Japan (L17)</text>
+    <rect x="16" y="78" width="130" height="32" rx="16" fill="var(--green-soft)" stroke="var(--green)"/><text x="81" y="99" text-anchor="middle">Japan (L20–23)</text>
+    <rect x="170" y="78" width="130" height="32" rx="16" fill="var(--blue-soft)" stroke="var(--blue)"/><text x="235" y="99" text-anchor="middle">currency (L20–24)</text>
+    <rect x="105" y="20" width="110" height="32" rx="16" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="160" y="41" text-anchor="middle">" yen"</text>
+  </g>
+  <g fill="none" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#a9y)">
+    <line x1="70" y1="194" x2="70" y2="168"/><line x1="72" y1="130" x2="76" y2="114"/>
+    <line x1="225" y1="194" x2="232" y2="114"/>
+    <path d="M90 76 L 140 56"/><path d="M230 76 L 182 56"/>
+  </g>
+  <text x="82" y="126" font-size="11" class="muted">via attention</text>
+  <line x1="340" y1="14" x2="340" y2="240" stroke="var(--rule)"/>
+  <text x="530" y="28" text-anchor="middle" font-size="13" font-weight="700">Intervention in the real model</text>
+  <g font-size="13">
+    <rect x="370" y="120" width="120" height="32" rx="16" fill="var(--green-soft)" stroke="var(--green)" opacity=".35"/><text x="430" y="141" text-anchor="middle" opacity=".5">Japan</text>
+    <line x1="375" y1="136" x2="485" y2="136" stroke="var(--red)" stroke-width="2"/>
+    <rect x="540" y="120" width="150" height="32" rx="16" fill="var(--green-soft)" stroke="var(--green)"/><text x="615" y="141" text-anchor="middle">France (from Paris)</text>
+    <rect x="540" y="56" width="150" height="32" rx="16" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="615" y="77" text-anchor="middle">" euro"</text>
+    <line x1="615" y1="118" x2="615" y2="92" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#a9y)"/>
+  </g>
+  <text x="530" y="196" text-anchor="middle" font-size="12" class="muted">Japan off: yen 94% → under 1%.</text>
+  <text x="530" y="214" text-anchor="middle" font-size="12" class="muted">Japan off, France on: euro becomes the top answer.</text>
+</svg>
+<figcaption><b>Figure 9.8.</b> The Tokyo → Japan → yen circuit in Qwen3-0.6B (simplified; our trace). Left: the hidden "Japan" step and the "currency" features both feed " yen". Right: switching the Japan features off and the France features on changes the answer to euro.</figcaption>
+</figure>
+
+<h3>Testing it in the real model</h3>
+<p>The graph comes from the frozen, linear copy. To test it, we edit features in the <em>real</em> model, with attention free to change. Switching a feature off means subtracting its activation × its decoder vector from that layer's MLP output, at every token where it fires. Switching a feature on adds it the same way.</p>
+<p>To avoid picking features by hand, we used a fixed rule. "Japan" features are the features in the graph whose top 4 written tokens include Japan, Japanese, or a Japanese city (Tokyo, Osaka, Kyoto). This gives the four features in the table, firing at "Tokyo", "is" and "the". "France" features: the same rule (France, French, Paris, Lyon, Marseille) on the same prompt with "Paris" in place of "Tokyo". That prompt has the same length, so the features can be added at the same positions.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Prompt</th><th>Normal</th><th>Japan off</th><th>Japan off, France on</th></tr></thead>
+<tbody>
+<tr><td>…the currency used in the country whose capital is Tokyo is the</td><td>yen 94%</td><td>yuan 18%, US 14%, dollar 11%</td><td><b>euro 35%</b>, French 31%</td></tr>
+<tr><td>…the language spoken in the country whose capital is Tokyo is</td><td>Japanese 77%</td><td>the 25%, a 11%, English 9%</td><td>the 21%, <b>French 20%</b></td></tr>
+<tr><td>…the country whose capital is Tokyo is called</td><td>Japan 66%</td><td>the 67%, Japan 5%</td><td>the 63%, <b>France 9%</b></td></tr>
+</tbody></table></div>
+
+<p><b>Control.</b> Switching off the same number of <em>random</em> active features, from the same layers, leaves " yen" at 92% to 96% (5 tries).</p>
+
+<p>Three things stand out.</p>
+<ul>
+<li><b>The hidden step is used.</b> Four features out of 163,840 per layer carry it. Without them, " yen" falls from 94% to 0.9%. The model still knows a currency is coming, but not which one, so it guesses yuan and dollar. This differs a little from Haiku: there, suppressing "Texas" left no other capital in Austin's place. Here the model still names a currency, just not the right one.</li>
+<li><b>The step is a concept, not a word.</b> The same four features, found on the currency prompt, also carry Japan for the language question and the country-name question.</li>
+<li><b>The swap works, but weakly.</b> France features make euro the top answer, but at 35%, not Haiku's 97% for Sacramento. Likely reasons: per-layer transcoders spread one concept over many features in many layers (the duplication problem from the start of this chapter), and our crude rule picks only four of them.</li>
+</ul>
+
+<div class="callout limit">
+<span class="label">Limits of this experiment</span>
+<ul>
+<li>One prompt family. We tried a second prompt, "Michael Jordan plays the sport of" → basketball. It traces too, but the graph is dominated by generic "sport" features at the last token and gives a less clear story.</li>
+<li>The currency half of the circuit has backups: switching off the 6 currency features picked by the same kind of rule (currency, money, coin, dollar) only lowers " yen" from 94% to 85%. With both groups off, it falls to 0.2%.</li>
+<li>12% of the influence goes through error terms, and the first token is pure error. Some of the computation is not visible.</li>
+<li>The Japan/France rule uses word lists that we chose. A different list could pick different features.</li>
+<li>The graph is built with frozen attention. The interventions are not, which is why they are the real evidence.</li>
+</ul>
+</div>
+
+<div class="quiz" data-answer="2">
+  <div class="q">With the "Japan" features switched off, Qwen3-0.6B answers "yuan", "US" or "dollar" instead of "yen". What does this suggest?</div>
+  <div class="opts">
+    <button>The model has forgotten what a currency is.</button>
+    <button>The Japan features were not part of the circuit.</button>
+    <button>The "currency" part of the circuit still works. Only the information about which country is missing, so the model falls back on common currencies.</button>
+    <button>The intervention broke the model.</button>
+  </div>
+  <div class="why">The answer stays a currency, so the currency path is intact. What is lost is the hidden "Japan" step. Switching the same number of random features off changes nothing, so the effect is specific to these features.</div>
 </div>
 
 <!-- ====================================================== -->
@@ -506,7 +843,7 @@
   <text x="185" y="220" text-anchor="middle" font-size="11" class="muted">language-specific input</text>
   <text x="535" y="220" text-anchor="middle" font-size="11" class="muted">language-specific output</text>
 </svg>
-<figcaption><b>Figure 9.6.</b> Language-specific features handle reading and writing. The concept work in the middle is shared.</figcaption>
+<figcaption><b>Figure 9.9.</b> Language-specific features handle reading and writing. The concept work in the middle is shared.</figcaption>
 </figure>
 
 <p>The fraction of shared features <b>grows with model size</b>. Claude 3.5 Haiku shares more than a smaller model. The effect is strongest for languages with different alphabets. This suggests a reason why models can learn something in one language and use it in another: the knowledge lives in shared concept features.</p>
@@ -573,7 +910,7 @@
     <path d="M182 36 C 230 40, 240 80, 268 90"/><path d="M182 96 L 268 96"/><path d="M182 156 C 230 150, 240 112, 268 104"/><path d="M442 96 L 518 96"/>
   </g>
 </svg>
-<figcaption><b>Figure 9.7.</b> The model forms an internal hypothesis (a diagnosis) and uses it to choose its answer. The hypothesis is visible only inside.</figcaption>
+<figcaption><b>Figure 9.10.</b> The model forms an internal hypothesis (a diagnosis) and uses it to choose its answer. The hypothesis is visible only inside.</figcaption>
 </figure>
 
 <p>This matters for medical and other high-stakes uses. If a model reasons through internal hypotheses, then reading those hypotheses could help a human check the reasoning. It could also reveal when the model reaches a correct answer for the wrong reason.</p>
@@ -616,7 +953,7 @@
   <line x1="306" y1="204" x2="462" y2="204" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 3"/>
   <text x="385" y="252" text-anchor="middle" font-size="11" class="muted">dashed blue = inhibition · "can't answer" is ON by default</text>
 </svg>
-<figcaption><b>Figure 9.8.</b> Declining is the default. Recognition switches the default off. A hallucination is recognition without real knowledge.</figcaption>
+<figcaption><b>Figure 9.11.</b> Declining is the default. Recognition switches the default off. A hallucination is recognition without real knowledge.</figcaption>
 </figure>
 
 <p>The researchers tested this by intervention. When they activated "known answer" features (or suppressed "can't answer") on the unknown name Michael Batkin, the model guessed a sport, often "chess". When they inhibited "known answer" features on the Michael Jordan prompt, the model sometimes declined. The mechanism suggests why models often hallucinate about things that are <em>half</em> familiar.</p>
@@ -664,7 +1001,7 @@
   <text x="398" y="18" font-size="11" class="muted">new sentence → refusal can start</text>
   <text x="365" y="200" text-anchor="middle" font-size="11" class="muted">schematic, based on the paper's description</text>
 </svg>
-<figcaption><b>Figure 9.9.</b> The jailbreak in time. Refusal pressure is present, but sentence-coherence features hold it back until a sentence boundary.</figcaption>
+<figcaption><b>Figure 9.12.</b> The jailbreak in time. Refusal pressure is present, but sentence-coherence features hold it back until a sentence boundary.</figcaption>
 </figure>
 
 <div class="callout limit">
@@ -711,7 +1048,7 @@
   <path d="M665 55 C 700 70, 700 100, 664 110" fill="none" stroke="var(--red)" stroke-width="2" marker-end="url(#a99r)"/>
   <text x="600" y="200" text-anchor="middle" font-size="11" fill="var(--red)">works backward from the answer it wants</text>
 </svg>
-<figcaption><b>Figure 9.10.</b> Three kinds of chain-of-thought. Only the first is faithful to the internal computation.</figcaption>
+<figcaption><b>Figure 9.13.</b> Three kinds of chain-of-thought. Only the first is faithful to the internal computation.</figcaption>
 </figure>
 
 <p>The lesson is important for safety. Many people hope to monitor a model by reading its chain of thought. These cases show that the written chain can be faithful, invented, or shaped by the answer the model wants. Interpretability can, at least sometimes, tell these cases apart.</p>
@@ -833,7 +1170,7 @@
   <g font-size="11" class="muted" text-anchor="middle"><text x="70" y="208">0</text><text x="370" y="208">0.5</text><text x="670" y="208">1</text></g>
   <text x="370" y="230" text-anchor="middle" font-size="12" class="muted">relative decoder norm: how much a feature lives in the chat model vs the base model</text>
 </svg>
-<figcaption><b>Figure 9.11.</b> Model diffing with a crosscoder (schematic). Each feature gets a score for how much it belongs to each model. The tails are where training changed the model.</figcaption>
+<figcaption><b>Figure 9.14.</b> Model diffing with a crosscoder (schematic). Each feature gets a score for how much it belongs to each model. The tails are where training changed the model.</figcaption>
 </figure>
 
 <div class="callout limit">
@@ -886,7 +1223,7 @@
   <text x="615" y="116" text-anchor="middle" font-size="12" class="muted">mask the rest → same output</text>
   <text x="330" y="180" text-anchor="middle" font-size="12" class="muted">each slice is a candidate "mechanism" in the weights</text>
 </svg>
-<figcaption><b>Figure 9.12.</b> Parameter decomposition. The weights are split into simple pieces. For each input, only a few pieces are needed.</figcaption>
+<figcaption><b>Figure 9.15.</b> Parameter decomposition. The weights are split into simple pieces. For each input, only a few pieces are needed.</figcaption>
 </figure>
 
 <h3>Weight-sparse transformers: build models that are easy to read</h3>
@@ -947,8 +1284,10 @@
 <span class="label">Key takeaways</span>
 <ul>
 <li>SAEs list features. To trace circuits, we need dictionaries that imitate computation: <b>transcoders</b> and <b>cross-layer transcoders</b>.</li>
+<li>Transcoders are trained on (MLP input, MLP output) pairs with a rebuild loss and a sparsity penalty. Sparse sets are easy to read but rebuild the model loosely, so error nodes and real-model interventions are essential.</li>
 <li>The <b>local replacement model</b> freezes attention and adds error nodes. It is exact and linear on one prompt, so an <b>attribution graph</b> can be computed.</li>
 <li>Graphs are pruned, labelled, grouped into supernodes, and tested by intervention in the real model.</li>
+<li>The same method runs on a laptop with open tools: in Qwen3-0.6B, a hidden "Japan" step links "Tokyo" to "yen", and swapping it for France gives "euro".</li>
 <li>In Claude 3.5 Haiku they revealed hidden reasoning steps, planning, shared concepts, parallel arithmetic, default circuits, jailbreak dynamics, unfaithful chain-of-thought, and hidden goals.</li>
 <li>Limits: about a quarter of prompts, frozen attention, error nodes, human effort. Follow-ups address attention (QK attributions) and geometry (manifolds).</li>
 <li>Alternatives decompose the weights (APD, SPD) or train sparse models from the start. Crosscoders compare models to find what training changed.</li>
@@ -973,6 +1312,8 @@
 <li>Bushnaq, Braun, Sharkey (2025). <a href="https://arxiv.org/abs/2506.20790">Stochastic Parameter Decomposition</a>.</li>
 <li>Gao, Rajaram, Coxon, Govande, Baker, Mossing (2025). <a href="https://arxiv.org/abs/2511.13653">Weight-sparse transformers have interpretable circuits</a>.</li>
 <li>Anthropic (2025). <a href="https://www.anthropic.com/research/open-source-circuit-tracing">Open-sourcing circuit tracing tools</a>. circuit-tracer + Neuronpedia.</li>
+<li>Qwen Team (2025). <a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>.</li>
+<li><a href="https://huggingface.co/mwhanna/qwen3-0.6b-transcoders-lowl0">mwhanna/qwen3-0.6b-transcoders-lowl0</a> (2025). Per-layer transcoders for Qwen3-0.6B, released for circuit-tracer. Hugging Face.</li>
 <li>Anthropic, Decode Research, Google DeepMind, EleutherAI, Goodfire (2025). <a href="https://www.neuronpedia.org/graph/info">The Circuits Research Landscape: Results and Perspectives</a>. Neuronpedia, August 2025.</li>
 <li>McDougall, Conmy, Kramár, Lieberum, Rajamanoharan, Nanda (2025). <a href="https://www.greaterwrong.com/posts/YQro5LyYjDzZrBCdb/announcing-gemma-scope-2">Announcing Gemma Scope 2</a>. December 2025.</li>
 <li>Drori (2026). <a href="https://www.lesswrong.com/posts/sHpZZnRDLg7ccX9aF/weight-sparse-circuits-may-be-interpretable-yet-unfaithful">Weight-sparse circuits may be interpretable yet unfaithful</a>. LessWrong, February 2026.</li>

@@ -1,0 +1,687 @@
+{
+ "yen": {
+  "suppressors": [
+   {
+    "layer": 27,
+    "feature": 70045,
+    "word": " the",
+    "weight": -2.715,
+    "says": [
+     "\u6deb",
+     " Bulls",
+     " Hose",
+     "\u8d4a",
+     "\u6d5a",
+     " Ole"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 23,
+    "feature": 130995,
+    "word": " the",
+    "weight": -1.647,
+    "says": [
+     "\u00e1ln",
+     "LastError",
+     "\u0446\u0435\u0432",
+     " getNext",
+     "elines",
+     "\u013e"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 26,
+    "feature": 79049,
+    "word": " the",
+    "weight": -1.029,
+    "says": [
+     " h\u00e8",
+     "\u7980",
+     "-\r\n",
+     " ')\r\n",
+     " \")\r\n",
+     "unsafe"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 26,
+    "feature": 120202,
+    "word": " the",
+    "weight": -0.704,
+    "says": [
+     "eliness",
+     "ivated",
+     "icum",
+     "sdale",
+     "\u8238",
+     "yard"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 38819,
+    "word": " the",
+    "weight": -0.49,
+    "says": [
+     "ices",
+     "room",
+     "iado",
+     "fstream",
+     "erness",
+     "loads"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 39965,
+    "word": " the",
+    "weight": -0.443,
+    "says": [
+     " us",
+     "STER",
+     "gew",
+     " unused",
+     "\u6211\u4eec",
+     "/client"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 26,
+    "feature": 103229,
+    "word": " the",
+    "weight": -0.352,
+    "says": [
+     "inz",
+     " b\u0131rak",
+     "invest",
+     "atement",
+     "investment",
+     "ability"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 109535,
+    "word": " the",
+    "weight": -0.349,
+    "says": [
+     "iciel",
+     "mutable",
+     "\u0e49\u0e2d\u0e19",
+     "du\u011funu",
+     "ningen",
+     "\u0e40\u0e22"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 26,
+    "feature": 131782,
+    "word": " the",
+    "weight": -0.278,
+    "says": [
+     "ighted",
+     "\u696f",
+     "utures",
+     "heel",
+     "antar",
+     " Warrior"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 20,
+    "feature": 128479,
+    "word": " the",
+    "weight": -0.245,
+    "says": [
+     "SPELL",
+     "\u5fb7\u5c14",
+     "\u8770",
+     "\u4ed6\u5988",
+     "ifax",
+     "ignKey"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 130658,
+    "word": " the",
+    "weight": -0.2,
+    "says": [
+     "\u8702",
+     "ypsy",
+     "avity",
+     "\ud5a5",
+     "\u522e",
+     "\u5941"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 74405,
+    "word": " the",
+    "weight": -0.19,
+    "says": [
+     "otland",
+     "_effects",
+     "COPE",
+     "\u916c",
+     "\u65b0\u95fb\u7f51",
+     "elaide"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 26,
+    "feature": 25645,
+    "word": " the",
+    "weight": -0.183,
+    "says": [
+     "rops",
+     "urance",
+     "uggling",
+     "U",
+     "\u0442\u0430\u043b",
+     "\u5408\u7406\u6027"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 127889,
+    "word": " the",
+    "weight": -0.117,
+    "says": [
+     " PL",
+     "TPL",
+     "acus",
+     " AG",
+     "svm",
+     "PL"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 71298,
+    "word": " the",
+    "weight": -0.115,
+    "says": [
+     "iei",
+     "oit",
+     "\u516c\u7f51\u5b89\u5907",
+     ".addObject",
+     "ifact",
+     "paginate"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 9,
+    "feature": 110158,
+    "word": " Tokyo",
+    "weight": -0.107,
+    "says": [
+     "\u8d62\u5bb6",
+     "\u0432\u0435\u0442",
+     "(Blueprint",
+     "\u8c01\u77e5\u9053",
+     "\u75c8",
+     "\u0438\u043a\u043e\u0432"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 19,
+    "feature": 10552,
+    "word": " Tokyo",
+    "weight": -0.065,
+    "says": [
+     "shire",
+     "mus",
+     "ors",
+     "mag",
+     "BaseContext",
+     " unsur"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 0,
+    "feature": 74932,
+    "word": ":",
+    "weight": -0.062,
+    "says": [
+     "%%\n",
+     " better",
+     "equalTo",
+     "\u8a73",
+     "gu",
+     " details"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 4,
+    "feature": 98159,
+    "word": ":",
+    "weight": -0.062,
+    "says": [
+     "idian",
+     "\u786c\u5ea6",
+     " BrowserModule",
+     "ListNode",
+     "\u663c",
+     "\u7684\u4e8b\u5b9e"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 12,
+    "feature": 51387,
+    "word": " the",
+    "weight": -0.051,
+    "says": [
+     "morph",
+     "ailed",
+     "\u03b1\u03b9",
+     "olid",
+     "issa",
+     "\u6676"
+    ],
+    "japan": false
+   }
+  ],
+  "pos_total": 31.971,
+  "neg_total": 10.884
+ },
+ "euro": {
+  "suppressors": [
+   {
+    "layer": 25,
+    "feature": 39965,
+    "word": " the",
+    "weight": -1.572,
+    "says": [
+     " us",
+     "STER",
+     "gew",
+     " unused",
+     "\u6211\u4eec",
+     "/client"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 27,
+    "feature": 146633,
+    "word": " the",
+    "weight": -1.175,
+    "says": [
+     " sublic",
+     " Cameroon",
+     "\u221f",
+     " Pikachu",
+     " Saudis",
+     "xcf"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 101830,
+    "word": " the",
+    "weight": -0.878,
+    "says": [
+     "nge",
+     " over",
+     "olute",
+     " t\u01b0\u01a1i",
+     " overs",
+     "overs"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 38819,
+    "word": " the",
+    "weight": -0.826,
+    "says": [
+     "ices",
+     "room",
+     "iado",
+     "fstream",
+     "erness",
+     "loads"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 23,
+    "feature": 147945,
+    "word": " the",
+    "weight": -0.812,
+    "says": [
+     " Kyoto",
+     " Hiro",
+     " Toshiba",
+     "uchi",
+     " Osaka",
+     " Tokyo"
+    ],
+    "japan": true
+   },
+   {
+    "layer": 25,
+    "feature": 109535,
+    "word": " the",
+    "weight": -0.769,
+    "says": [
+     "iciel",
+     "mutable",
+     "\u0e49\u0e2d\u0e19",
+     "du\u011funu",
+     "ningen",
+     "\u0e40\u0e22"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 26,
+    "feature": 120202,
+    "word": " the",
+    "weight": -0.622,
+    "says": [
+     "eliness",
+     "ivated",
+     "icum",
+     "sdale",
+     "\u8238",
+     "yard"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 26,
+    "feature": 103229,
+    "word": " the",
+    "weight": -0.548,
+    "says": [
+     "inz",
+     " b\u0131rak",
+     "invest",
+     "atement",
+     "investment",
+     "ability"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 26,
+    "feature": 79049,
+    "word": " the",
+    "weight": -0.515,
+    "says": [
+     " h\u00e8",
+     "\u7980",
+     "-\r\n",
+     " ')\r\n",
+     " \")\r\n",
+     "unsafe"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 27,
+    "feature": 70045,
+    "word": " the",
+    "weight": -0.281,
+    "says": [
+     "\u6deb",
+     " Bulls",
+     " Hose",
+     "\u8d4a",
+     "\u6d5a",
+     " Ole"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 17,
+    "feature": 109547,
+    "word": " Tokyo",
+    "weight": -0.203,
+    "says": [
+     " Miy",
+     "anime",
+     " japan",
+     "esan",
+     "oshi",
+     "esy"
+    ],
+    "japan": true
+   },
+   {
+    "layer": 25,
+    "feature": 124654,
+    "word": " the",
+    "weight": -0.179,
+    "says": [
+     "\u093f",
+     ");\n\n\n\n\n",
+     "dbuf",
+     "());\n\n\n",
+     "usting",
+     "iasm"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 22,
+    "feature": 30841,
+    "word": " the",
+    "weight": -0.16,
+    "says": [
+     " eight",
+     "eight",
+     " seven",
+     " six",
+     " eighteen",
+     " nine"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 19,
+    "feature": 95460,
+    "word": " Tokyo",
+    "weight": -0.157,
+    "says": [
+     "Won",
+     " dong",
+     " Won",
+     "SMART",
+     " wonder",
+     " yours"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 25,
+    "feature": 130658,
+    "word": " the",
+    "weight": -0.115,
+    "says": [
+     "\u8702",
+     "ypsy",
+     "avity",
+     "\ud5a5",
+     "\u522e",
+     "\u5941"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 16,
+    "feature": 139039,
+    "word": " Tokyo",
+    "weight": -0.108,
+    "says": [
+     "ahead",
+     "gmt",
+     "aque",
+     "tog",
+     "ez",
+     "\u0443\u0449"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 20,
+    "feature": 65542,
+    "word": " Tokyo",
+    "weight": -0.09,
+    "says": [
+     " bear",
+     "aurus",
+     "\u3055\u307e",
+     " Remain",
+     "College",
+     " Resist"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 16,
+    "feature": 121007,
+    "word": " Tokyo",
+    "weight": -0.09,
+    "says": [
+     "-\\",
+     "umi",
+     "azu",
+     "yon",
+     "parm",
+     "\u3082\u306e"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 16,
+    "feature": 141776,
+    "word": " Tokyo",
+    "weight": -0.089,
+    "says": [
+     "gether",
+     "izen",
+     "zier",
+     "equalsIgnoreCase",
+     " beware",
+     "xFFFFFFFF"
+    ],
+    "japan": false
+   },
+   {
+    "layer": 18,
+    "feature": 31675,
+    "word": " the",
+    "weight": -0.08,
+    "says": [
+     " MMI",
+     "\u8bf4\u7684\u662f",
+     "QRS",
+     "ibi",
+     "quil",
+     ".setdefault"
+    ],
+    "japan": false
+   }
+  ],
+  "pos_total": 22.439,
+  "neg_total": 10.661
+ },
+ "swap": {
+  "swap": 0.345,
+  "swap_top": [
+   [
+    " euro",
+    0.345
+   ],
+   [
+    " French",
+    0.313
+   ],
+   [
+    " yuan",
+    0.039
+   ],
+   [
+    " dollar",
+    0.037
+   ]
+  ],
+  "swap_plus": 0.645,
+  "swap_plus_top": [
+   [
+    " euro",
+    0.645
+   ],
+   [
+    " yuan",
+    0.068
+   ],
+   [
+    " cent",
+    0.063
+   ],
+   [
+    " French",
+    0.046
+   ]
+  ],
+  "control": [
+   0.334,
+   0.361,
+   0.361
+  ],
+  "n": 10
+ },
+ "yen_off": {
+  "base": 0.938,
+  "off": 0.927,
+  "top": [
+   [
+    " yen",
+    0.927
+   ],
+   [
+    " Japanese",
+    0.071
+   ],
+   [
+    " Japan",
+    0.001
+   ],
+   [
+    "Japanese",
+    0.0
+   ]
+  ],
+  "control": [
+   0.935,
+   0.945,
+   0.938
+  ]
+ }
+}

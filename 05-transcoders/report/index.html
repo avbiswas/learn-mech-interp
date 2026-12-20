@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracing with transcoders: every result, with pictures</title>
+<style>
+:root {
+  color-scheme: dark;
+  --surface: #1a1a19; --surface-2: #222220; --surface-3: #2a2a28;
+  --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  --mid: #383835;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 32px 14px 32px 22px; border-right: 1px solid var(--grid); font-size: 13.5px; }
+nav a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0; }
+nav a:hover, nav a.on { color: var(--ink); }
+nav a.sub { padding-left: 12px; font-size: 13px; }
+nav .brand { color: var(--ink); font-weight: 600; margin-bottom: 14px; font-size: 14px; }
+main { padding: 40px 52px 120px; max-width: 980px; }
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+h2 { font-size: 26px; margin: 72px 0 6px; padding-top: 10px; border-top: 1px solid var(--grid); }
+h3 { font-size: 19px; margin: 42px 0 8px; }
+h4 { font-size: 15px; margin: 22px 0 6px; color: var(--ink-2); }
+p, li { color: var(--ink-2); }
+strong { color: var(--ink); }
+code, .tok { font-family: var(--mono); font-size: 0.86em; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; color: var(--ink); white-space: pre; }
+.lede { font-size: 18px; color: var(--ink-2); max-width: 760px; }
+.kicker { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.src { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.ask { border-left: 3px solid var(--s4); padding: 8px 16px; background: var(--surface-2); border-radius: 0 8px 8px 0; margin: 14px 0; }
+.ask b { color: var(--s4); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+.take { border-left: 3px solid var(--s3); padding: 10px 16px; background: var(--surface-2); border-radius: 0 8px 8px 0; margin: 18px 0; }
+.take b.k { color: var(--s3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+details.cav { margin: 14px 0; background: var(--surface-2); border-radius: 8px; padding: 8px 16px; }
+details.cav summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+details.cav ul { margin: 8px 0; }
+figure { margin: 26px 0; background: var(--surface-2); border: 1px solid var(--grid); border-radius: 10px; padding: 18px 18px 14px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+figcaption b { color: var(--ink-2); }
+.fig-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+.fig-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+svg text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+svg .lbl { fill: var(--ink-2); font-size: 11.5px; }
+svg .lbl-strong { fill: var(--ink); font-size: 12px; font-weight: 600; }
+svg .mono { font-family: var(--mono); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav { display: none; } main { padding: 24px 18px; } .row2, .row3 { grid-template-columns: 1fr; } }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 12px 0; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+td { color: var(--ink-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 26px 0; }
+.hero a { text-decoration: none; background: var(--surface-2); border: 1px solid var(--grid); border-radius: 10px; padding: 14px 16px; display: block; }
+.hero a:hover { border-color: var(--axis); background: var(--surface-3); }
+.hero .n { font-size: 26px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.hero .d { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.hero .t { font-size: 11px; color: var(--s4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin: 6px 0 4px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.btns { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.btns button { background: var(--surface-3); color: var(--ink-2); border: 1px solid var(--axis); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.btns button.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: #0f0f0e; border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: var(--ink-2); max-width: 360px; opacity: 0; transition: opacity .08s; line-height: 1.45; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+#tip b { color: var(--ink); }
+#tip .tok { font-size: 11.5px; }
+.card { background: var(--surface-3); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; }
+.card .h { color: var(--ink); font-weight: 600; margin-bottom: 6px; font-size: 13.5px; }
+.card .h .tok { font-weight: 400; }
+.dist { display: grid; grid-template-columns: 96px 1fr 44px; gap: 3px 8px; align-items: center; font-size: 12.5px; }
+.dist .w { font-family: var(--mono); color: var(--ink); white-space: pre; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.dist .bar { height: 10px; background: var(--grid); border-radius: 3px; position: relative; overflow: hidden; }
+.dist .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--c, var(--s1)); }
+.dist .p { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gen { font-family: var(--mono); font-size: 13px; background: var(--surface-3); border-radius: 8px; padding: 10px 12px; margin: 6px 0; color: var(--ink-2); white-space: pre-wrap; }
+.gen b { color: var(--muted); font-weight: 400; font-family: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 2px; }
+.gen .prompt { color: var(--muted); }
+.gen .cont { color: var(--ink); }
+.yes { color: var(--s3); } .no { color: var(--muted); }
+.pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--surface-3); color: var(--ink-2); margin-right: 4px; }
+.pending { border: 1px dashed var(--axis); border-radius: 10px; padding: 16px; color: var(--muted); }
+.scroll-x { overflow-x: auto; }
+/* flow diagrams (how each experiment works) */
+.how { border-color: #34342f; background: #1e1e1c; }
+.how .fig-title::before { content: "HOW IT WORKS · "; color: var(--s4); font-size: 11.5px; letter-spacing: .08em; font-weight: 600; }
+.lane + .lane { margin-top: 16px; }
+.lane-h { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--lc); font-weight: 600; margin-bottom: 6px; }
+.lane-h span { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.lane-row { display: flex; align-items: stretch; }
+.st { flex: 1 1 0; min-width: 0; background: var(--surface-3); border-radius: 8px; padding: 8px 10px 9px; border-top: 3px solid var(--lc); }
+.st .t { color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.3; }
+.st .d { color: var(--muted); font-size: 12px; line-height: 1.42; margin-top: 3px; }
+.st .m { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 11px; color: var(--ink); margin-top: 6px; background: #161615; border-radius: 4px; padding: 3px 6px; line-height: 1.45; }
+.st .sh { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 10.5px; color: var(--lc); border: 1px solid var(--lc); border-radius: 10px; padding: 0 7px; opacity: .9; }
+.ar { flex: 0 0 20px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; }
+.lane-note { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
+.lane-note::before { content: "↻ "; color: var(--lc); }
+.join { display: flex; flex-direction: column; align-items: center; margin-top: 6px; }
+.join .down { color: var(--muted); font-size: 16px; line-height: 1.4; }
+.join .st { --lc: var(--s3); max-width: 560px; width: 100%; flex: none; text-align: center; }
+@media (max-width: 900px) { .lane-row { flex-direction: column; } .ar { transform: rotate(90deg); flex-basis: 18px; } }
+/* eigen schematic */
+.eig-pan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 900px) { .eig-pan { grid-template-columns: 1fr 1fr; } }
+.mini-h { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div class="layout">
+<nav id="toc">
+  <div class="brand">Transcoders · results</div>
+  <a href="#top">Overview</a>
+  <a href="#trace">1 · Tokyo → Japan → yen</a>
+  <a href="#trace-graph" class="sub">The attribution graph</a>
+  <a href="#trace-test" class="sub">Testing it in the real model</a>
+  <a href="#tq" class="sub">How good are the transcoders?</a>
+  <a href="#explore">2 · Hunting for more circuits</a>
+  <a href="#followups">3 · Follow-ups</a>
+  <a href="#fu-swap" class="sub">Concept swaps</a>
+  <a href="#fu-lang" class="sub">One concept, 3 languages</a>
+  <a href="#fu-game" class="sub">"You're in a video game"</a>
+  <a href="#strengthen">4 · Stronger tests</a>
+  <a href="#open">Open questions</a>
+</nav>
+
+<main>
+<section id="top">
+  <div class="kicker">05-transcoders · results</div>
+  <h1>Tracing with transcoders: every result, with pictures</h1>
+  <p class="lede">Every number on this page is read from <code>05-transcoders/out/*.json</code>. Everything uses Qwen3-0.6B (28 layers) with open transcoders. Hover any chart for the exact values.</p>
+
+  <div class="hero" id="hero"></div>
+
+  <h4>The story in one paragraph</h4>
+  <p>An MLP neuron rarely means one thing, so we swap each MLP for a <strong>transcoder</strong> (a sparse, readable stand-in) and trace an idea that is never written in the prompt: <em>Tokyo → Japan → yen</em>. Switching off four "Japan" features removes "yen"; swapping in "France" features turns it into "euro" (section 1). Sections 2–3 hunt for more of these hidden-concept circuits.</p>
+</section>
+
+<!-- =============================== 1 trace =============================== -->
+<section id="trace">
+  <h2>1 · Tracing an idea: Tokyo → Japan → yen</h2>
+  <div class="src">05_trace_circuit.py · tracing.py · out/05_trace_circuit.json · Qwen3-0.6B + mwhanna/qwen3-0.6b-transcoders-lowl0</div>
+  <div class="ask"><b>Question</b>"Fact: the currency used in the country whose capital is Tokyo is the" → <em>yen</em> (94%). The prompt never says "Japan". Is there a Japan step in the middle?</div>
+
+  <p>In GPT-2 small we could read heads one at a time (<code>04-circuits</code>). In a bigger model the MLPs do most of the work, and an MLP neuron rarely means one thing. So we swap each MLP for a <strong>transcoder</strong>: a wide, sparse stand-in trained to give the same output, whose units ("features") mostly mean one thing each. Then we trace backwards from the answer.</p>
+  <figure class="how">
+    <div class="fig-title">From a prompt to an attribution graph, then back to the real model</div>
+    <div class="fig-sub">tracing.py does lanes 1–2; 05_trace_circuit.py does 3–4.</div>
+    <div id="flow-trace"></div>
+  </figure>
+  <figure>
+    <div class="fig-title">Why freezing makes it linear</div>
+    <div class="fig-sub">One layer of the replacement model. Gray = fixed numbers recorded from the real run. Everything else is a plain sum of earlier features.</div>
+    <div id="trace-layer"></div>
+    <figcaption>Attention patterns and norm scales are what make a transformer non-linear in its inputs. Fix them at the values they had on this prompt and the only remaining non-linearity is each feature's own switch-on (ReLU). We step around it by treating each active feature's activation as an input, a "leaf"; its pre-activation is then a linear function of earlier leaves. Then the gradient of the answer with respect to a feature × that feature's activation is its exact <em>direct effect</em>, and the effects add up.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Where does the influence on " yen" come from?</div>
+    <div id="trace-shares"></div>
+    <figcaption><span style="color:var(--s1)">■</span> features · <span style="color:var(--s5)">■</span> error terms · <span style="color:var(--s4)">■</span> input words. 80% runs through readable features; 12% through the error terms (what the transcoders miss); 9% straight from the input words.</figcaption>
+  </figure>
+
+  <figure id="trace-graph">
+    <div class="fig-title">The attribution graph</div>
+    <div class="fig-sub">x: word position. y: layer (input words at the bottom, the answer at the top). Circle size = influence on the answer. Hover a node to see what it writes and its edges. Showing the 70 most influential features and the 260 strongest edges.</div>
+    <div class="btns" id="trace-btns"><button data-k="yen" class="on">Tokyo → yen</button><button data-k="basketball">Michael Jordan → basketball</button></div>
+    <div class="legend"><span style="--c:var(--s2)">Japan features</span><span style="--c:var(--s3)">currency features</span><span style="--c:#6b6a64">other features</span><span style="--c:var(--s5)">error terms</span><span style="--c:var(--s1)">input words / answer</span></div>
+    <div class="scroll-x"><div id="trace-svg"></div></div>
+    <figcaption id="trace-cap"></figcaption>
+  </figure>
+
+  <h4>The named features at the last word</h4>
+  <table id="trace-feats"></table>
+
+  <h3 id="trace-test">Testing it in the real model</h3>
+  <p>The graph is built with frozen attention, so it's a hypothesis. Now we edit features in the <strong>real</strong> model (attention free to move). "Japan features" = circuit features whose top-4 output words include Japan, Japanese or a Japanese city (4 features). "France features": same rule on the Paris version of the prompt.</p>
+
+  <figure>
+    <div class="fig-title">Switch Japan off. Then switch France on.</div>
+    <div class="fig-sub">Top-4 next words in each condition.</div>
+    <div id="trace-checks"></div>
+    <figcaption><b>Yen → euro.</b> The same four Japan features carry "Japan" for other questions about Tokyo too (language → French, country → France).</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">P(" yen") under each edit</div>
+    <div id="trace-pyen"></div>
+    <figcaption>Japan off: 94% → 0.9%. Switching off the same number of <em>random</em> active features in the same layers leaves yen at 92–96% (5 tries). The currency half has backups: off alone only 94% → 85%; both off: 0.2%.</figcaption>
+  </figure>
+
+  <div class="take"><b class="k">Takeaway</b>The model does go through Japan. Four features out of ~160,000 per layer carry it; switching them off removes the answer, and swapping in France changes yen to euro.</div>
+
+  <h3 id="tq">How good are the transcoders?</h3>
+  <div class="src">06_transcoder_quality.py · out/06_transcoder_quality.json · 64 Wikipedia paragraphs, 3,873 words</div>
+  <figure class="how">
+    <div class="fig-title">Three checks per layer, then all at once</div>
+    <div id="flow-tq"></div>
+  </figure>
+  <figure>
+    <div class="fig-title">Per-layer quality of the transcoders</div>
+    <div class="row3" id="tq-charts"></div>
+    <figcaption id="tq-cap"></figcaption>
+  </figure>
+  <details class="cav" open><summary>Caveats for section 1</summary><ul>
+    <li>These are the sparse ("low L0") transcoders: middle layers are rebuilt loosely, and the attention-sink first token is left entirely as error.</li>
+    <li>Attribution runs through frozen attention: it shows the paths on <em>this</em> prompt, not how attention would move. The interventions use the real model, so they don't have this limit.</li>
+    <li>The Michael Jordan → basketball trace is dominated by generic "sports" features at " of"; less clear as a story.</li>
+  </ul></details>
+</section>
+
+<!-- =============================== 2 explore =============================== -->
+<section id="explore">
+  <h2>2 · Hunting for more circuits</h2>
+  <div class="src">07_explore.py · out/07_explore.json</div>
+  <p>Tokyo → yen worked because the answer depends on something the prompt never says. Generalised: <strong>contrast pairs</strong>. Two prompts end with the same words but set up a different world, and the model answers differently:</p>
+  <div class="gen"><span class="prompt">The dragon breathed fire at my knight, so I raised my</span> <span class="cont">→ sword</span>
+<span class="prompt">The sun was shining in my eyes, so I raised my</span> <span class="cont">→ head</span></div>
+  <p>For each pair: (1) <strong>screen</strong> — does Qwen3-0.6B actually answer differently? (2) trace A with target <code>logit(A's answer) − logit(B's answer)</code>; (3) <strong>context features</strong> = features in that graph that never fire on B; (4) test in the real model: switch them <strong>off</strong> in A, add them <strong>into</strong> B, and a random <strong>control</strong>.</p>
+  <figure class="how">
+    <div class="fig-title">One contrast pair, start to finish</div>
+    <div id="flow-explore"></div>
+  </figure>
+  <figure>
+    <div class="fig-title">Where the "add into B" edits go: the shared ending</div>
+    <div class="fig-sub">The prompts can differ in length, so they are lined up from the right. Only features firing on the shared ending words are copied across, each to the same word in B. (Words here, tokens in the code.)</div>
+    <div id="ex-align"></div>
+    <figcaption>A feature firing at word <em>p</em> of A goes to word <code>p − len(A) + len(B)</code> of B. Features firing earlier in A (on "job", "wanted") have nowhere to go: B has no such words. That is one reason adding in is harder than switching off.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Which context features matter? 15 traced pairs</div>
+    <div class="fig-sub">P(A's answer) on prompt A: <span style="color:var(--s1)">●</span> normal, <span style="color:var(--muted)">●</span> random control (3 tries), <span style="color:var(--s2)">●</span> context features off. Sorted by how much switching them off hurts. Hover a row for the prompts.</div>
+    <div id="ex-dots"></div>
+    <figcaption>Strong hits (answer ≈ gone, control untouched): <b>opposite of hot → cold</b>, <b>city → language</b>, <b>snow → snowman</b>, <b>dog → bark</b>, <b>era → train</b>, <b>Michael Jordan → basketball</b>, <b>cat → mouse</b>. Weak: the video-game "skill" pair (off actually <em>raises</em> skill) and the code-comment pair.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Add A's context features into B: does B switch answers?</div>
+    <div class="fig-sub">P(A's answer) on prompt B after adding A's context features on the shared ending words.</div>
+    <div id="ex-swap"></div>
+    <figcaption><b>Mostly no.</b> Switching features <em>off</em> is easy; adding them in rarely moves B to A's answer (best: era-travel, train 21%). B's own context still fights back — which is what section 3's full swaps address.</figcaption>
+  </figure>
+
+  <h4>The context features, pair by pair</h4>
+  <div id="ex-detail"></div>
+
+  <h4>Screening: all 44 candidates</h4>
+  <p>Qwen3-0.6B is small, and many ideas fail at the screen (it doesn't say "potion", can't do the multi-hop sushi → yen, rhymes, or 36 + 59).</p>
+  <div class="scroll-x"><table id="ex-screen"></table></div>
+</section>
+
+<!-- =============================== 3 followups =============================== -->
+<section id="followups">
+  <h2>3 · Follow-ups on the best graphs</h2>
+  <div class="src">08_followups.py · out/08_followups.json</div>
+
+  <h3 id="fu-swap">(a) Full concept swaps</h3>
+  <p>Like Japan → France: on prompt B, switch <em>off</em> B's own context features and switch <em>on</em> A's at the same positions. Vary how many features (n) we swap.</p>
+  <figure class="how">
+    <div class="fig-title">A full swap</div>
+    <div id="flow-swap"></div>
+  </figure>
+  <figure>
+    <div class="fig-title">P(A's answer) on prompt B after swapping n features</div>
+    <div class="legend" id="fu-swap-legend"></div>
+    <div id="fu-swap-chart"></div>
+    <figcaption id="fu-swap-cap"></figcaption>
+  </figure>
+  <div id="fu-swap-cards" class="row2"></div>
+
+  <h3 id="fu-lang">(b) One concept, three languages</h3>
+  <p>Trace "opposite of hot → cold" in English, Chinese (热的反义词 → 冷) and French (chaud → froid). How many important features do the three graphs share?</p>
+  <figure class="how">
+    <div class="fig-title">Shared features across languages</div>
+    <div id="flow-lang"></div>
+  </figure>
+  <figure>
+    <div class="fig-title">The 19 features shared by the three graphs</div>
+    <div class="fig-sub">Influence on the answer in each language. Hover a row for what the feature writes.</div>
+    <div class="legend"><span style="--c:var(--s1)">English</span><span style="--c:var(--s2)">Chinese</span><span style="--c:var(--s3)">French</span></div>
+    <div id="fu-lang-chart"></div>
+  </figure>
+  <figure>
+    <div class="fig-title">Switch the shared features off: all three languages break</div>
+    <div id="fu-lang-tests"></div>
+    <figcaption>Turning off the shared features takes "cold" to ~0 in all three languages; the same number of random features does nothing. French leans on them much less (influence ≈ 0.01 each) yet still breaks. The top shared features are about <em>temperature</em> (L23 #36510 writes 温度 / temperature), not about English or Chinese words.</figcaption>
+  </figure>
+
+  <h3 id="fu-game">(c) "Make Qwen think it's in a video game"</h3>
+  <p>Take the video-game context features from "My character leveled up and learned a new" (5 features) and add them, scaled, into prompts that have nothing to do with games.</p>
+  <figure class="how">
+    <div class="fig-title">Steering with transcoder features</div>
+    <div id="flow-game"></div>
+  </figure>
+  <figure>
+    <div class="fig-title">Top next words as the game features get stronger</div>
+    <div class="fig-sub">Scale 0 = normal model; 2 = twice the features' natural peak activation.</div>
+    <div id="fu-game-tbl"></div>
+    <figcaption>At scale 2, "lost all my" → <b>quest, ability, boss, item, stat</b>; "picked up the" → <b>scroll</b>; "restore my" → <b>ability, HP</b>. Section 4 adds the random-feature control this needs.</figcaption>
+  </figure>
+  <h4>What it writes (scale 0 vs. 1)</h4>
+  <div id="fu-game-gen"></div>
+</section>
+
+<!-- =============================== 4 strengthen =============================== -->
+<section id="strengthen">
+  <h2>4 · Stronger tests of the findings</h2>
+  <div class="src">09_strengthen.py · out/09_strengthen.json</div>
+  <p>Controls and repeats for sections 2 and 3: the video-game steering with a random control, "one concept, many languages" for more opposites (big/small, fast/slow, up/down), and more same-length swaps.</p>
+  <figure class="how">
+    <div class="fig-title">What 09 adds to each test</div>
+    <div id="flow-st"></div>
+  </figure>
+  <div id="st-body"></div>
+</section>
+
+<section id="open">
+  <h2>Open questions</h2>
+  <ul>
+    <li><strong>Error terms:</strong> 12–26% of the influence in every Qwen graph goes through what the transcoders miss. How much of the story lives there?</li>
+    <li><strong>Adding vs. removing:</strong> switching features off works almost everywhere; adding them into another prompt mostly doesn't, unless the other prompt's own features are also removed (Japan → France, Messi → Jordan). Why is the "on" direction so much harder?</li>
+    <li><strong>Backups:</strong> the currency features have backups, like head 4.11 in GPT-2's induction circuit. The Hydra effect keeps showing up.</li>
+  </ul>
+  <p class="src">Rebuild this page after new runs: <code>uv run python 05-transcoders/report/build.py</code></p>
+</section>
+</main>
+</div>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA;
+const NS = "http://www.w3.org/2000/svg";
+const C = { s1: "#3987e5", s2: "#d95926", s3: "#199e70", s4: "#c98500", s5: "#d55181", grid: "#2c2c2a", axis: "#383835", muted: "#898781", ink: "#f0efec", ink2: "#c3c2b7", surface: "#1a1a19", other: "#6b6a64" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tok = t => `<span class="tok">${esc(String(t).replace(/\n/g, "↵").trim() || "␣")}</span>`;
+const pct = v => v == null ? "–" : (v * 100 < 1 && v > 0 ? (v * 100).toFixed(1) : Math.round(v * 100)) + "%";
+const f2 = v => v == null ? "–" : (+v).toFixed(2);
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) { if (k === "text") e.textContent = attrs[k]; else if (attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function svgRoot(host, w, h) { const s = el("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", style: `max-width:${w}px;display:block` }); host.appendChild(s); return s; }
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+function mix(a, b, t) { t = Math.max(0, Math.min(1, t)); const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return "#" + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, "0")).join(""); }
+const seq = t => mix("#20242b", "#9cc8ff", Math.sqrt(Math.max(0, t)));          // sequential: near-surface -> bright blue
+const div = v => v >= 0 ? mix(C.axis, C.s2, Math.min(1, v)) : mix(C.axis, C.s1, Math.min(1, -v));
+
+// tooltip
+const tip = $("#tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.getAttribute("data-tip");
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; tip.style.opacity = 1;
+});
+
+function axes(s, x, y, o) {
+  const { x0, x1, y0, y1, xt, yt, xl, yl, xf = v => v, yf = v => v } = o;
+  yt.forEach(v => { el("line", { x1: x0, x2: x1, y1: y(v), y2: y(v), stroke: C.grid }, s); el("text", { x: x0 - 6, y: y(v) + 4, "text-anchor": "end", text: yf(v) }, s); });
+  xt.forEach(v => { el("text", { x: x(v), y: y0 + 16, "text-anchor": "middle", text: xf(v) }, s); });
+  el("line", { x1: x0, x2: x1, y1: y0, y2: y0, stroke: C.axis }, s);
+  if (xl) el("text", { x: (x0 + x1) / 2, y: y0 + 34, "text-anchor": "middle", class: "lbl", text: xl }, s);
+  if (yl) el("text", { x: 14, y: (y0 + y1) / 2, "text-anchor": "middle", class: "lbl", transform: `rotate(-90 14 ${(y0 + y1) / 2})`, text: yl }, s);
+}
+
+function scatter(host, pts, o) {
+  host.innerHTML = "";
+  const W = o.w || 720, H = o.h || 380, m = { l: 58, r: 60, t: 16, b: 48 };
+  const s = svgRoot(host, W, H);
+  const x = lin(o.xd[0], o.xd[1], m.l, W - m.r), y = lin(o.yd[0], o.yd[1], H - m.b, m.t);
+  axes(s, x, y, { x0: m.l, x1: W - m.r, y0: H - m.b, y1: m.t, xt: o.xt, yt: o.yt, xl: o.xl, yl: o.yl });
+  if (o.zero) { el("line", { x1: x(0), x2: x(0), y1: m.t, y2: H - m.b, stroke: C.axis, "stroke-dasharray": "3 3" }, s); }
+  pts.forEach(p => {
+    el("circle", { cx: x(p.x), cy: y(p.y), r: p.r || 4.5, fill: p.c || C.s1, stroke: C.surface, "stroke-width": 1.5, "fill-opacity": p.c === C.other ? 0.6 : 0.9 }, s);
+    el("circle", { cx: x(p.x), cy: y(p.y), r: 9, fill: "transparent", "data-tip": p.tip }, s);
+    if (p.label) el("text", { x: x(p.x) + (p.dx ?? 8), y: y(p.y) + (p.dy ?? -6), class: "lbl", text: p.label }, s);
+  });
+  return s;
+}
+
+function distHTML(list, color, max) {
+  max = max || Math.max(...list.map(d => d[1]), 0.01);
+  return `<div class="dist">` + list.map(([w, p]) => `<div class="w">${esc(String(w).replace(/\n/g, "↵"))}</div><div class="bar"><i style="width:${Math.min(100, p / max * 100)}%;--c:${color || C.s1}"></i></div><div class="p">${pct(p)}</div>`).join("") + `</div>`;
+}
+
+// hbar groups: rows [{label, tip, vals:[{v, c, name}]}]
+function niceTicks(max) { const raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw); const out = []; for (let v = 0; v <= max + 1e-9; v += st) out.push(+v.toFixed(6)); return out; }
+function hbars(host, rows, o = {}) {
+  const W = o.w || 760, lw = o.lw || 230, bh = o.bh || 12, gap = 3, rowGap = o.rowGap || 14;
+  const H = rows.reduce((a, r) => a + r.vals.length * (bh + gap) + rowGap, 30);
+  const s = svgRoot(host, W, H);
+  const x = lin(0, o.max || 1, lw, W - 50);
+  niceTicks(o.max || 1).forEach(v => { el("line", { x1: x(v), x2: x(v), y1: 0, y2: H - 22, stroke: C.grid }, s); el("text", { x: x(v), y: H - 8, "text-anchor": "middle", text: o.fmt ? o.fmt(v) : v }, s); });
+  let yy = 4;
+  rows.forEach(r => {
+    const hgt = r.vals.length * (bh + gap);
+    const lines = String(r.label).split("\n");
+    lines.forEach((ln, i) => el("text", { x: lw - 10, y: yy + hgt / 2 + 4 + (i - (lines.length - 1) / 2) * 13, "text-anchor": "end", class: "lbl", text: ln }, s));
+    r.vals.forEach((v, i) => {
+      const w = Math.max(x(v.v) - lw, v.v > 0 ? 2 : 0);
+      el("rect", { x: lw, y: yy + i * (bh + gap), width: w, height: bh, rx: 3, fill: v.c }, s);
+      el("text", { x: lw + w + 6, y: yy + i * (bh + gap) + bh - 2, class: "lbl", text: o.fmt ? o.fmt(v.v) : v.v }, s);
+      el("rect", { x: 0, y: yy + i * (bh + gap) - 1, width: W, height: bh + gap, fill: "transparent", "data-tip": r.tip || `<b>${esc(r.label)}</b><br>${esc(v.name || "")}: ${o.fmt ? o.fmt(v.v) : v.v}` }, s);
+    });
+    yy += hgt + rowGap;
+  });
+}
+
+function lineChart(host, xs, series, o) {
+  const W = o.w || 320, H = o.h || 200, m = { l: 44, r: 12, t: 12, b: 38 };
+  const s = svgRoot(host, W, H);
+  const x = lin(xs[0], xs[xs.length - 1], m.l, W - m.r), y = lin(o.yd[0], o.yd[1], H - m.b, m.t);
+  axes(s, x, y, { x0: m.l, x1: W - m.r, y0: H - m.b, y1: m.t, xt: o.xt || xs, yt: o.yt, xl: o.xl, yf: o.yf, xf: o.xf });
+  series.forEach(sr => {
+    el("path", { d: sr.ys.map((v, i) => (i ? "L" : "M") + x(xs[i]) + " " + y(v)).join(""), fill: "none", stroke: sr.c, "stroke-width": 2 }, s);
+    sr.ys.forEach((v, i) => {
+      el("circle", { cx: x(xs[i]), cy: y(v), r: 3, fill: sr.c }, s);
+      el("circle", { cx: x(xs[i]), cy: y(v), r: 9, fill: "transparent", "data-tip": (sr.tip ? sr.tip(i) : `<b>${esc(sr.name)}</b><br>${o.xname || "x"} ${xs[i]}: ${o.yf ? o.yf(v) : v}`) }, s);
+    });
+  });
+}
+
+// =============================== flow diagrams (how each experiment works) ===============================
+const stepHTML = s => `<div class="st"><div class="t">${s.t}</div>${s.d ? `<div class="d">${s.d}</div>` : ""}${s.m ? `<div class="m">${esc(s.m)}</div>` : ""}${s.sh ? `<span class="sh">${s.sh}</span>` : ""}</div>`;
+function flow(host, spec) {
+  if (!host) return;
+  host.innerHTML = spec.lanes.map(L => `<div class="lane" style="--lc:${L.c}">` + (L.h ? `<div class="lane-h">${L.h}${L.sub ? `<span>${L.sub}</span>` : ""}</div>` : "")
+    + `<div class="lane-row">${L.steps.map(stepHTML).join(`<div class="ar">→</div>`)}</div>` + (L.note ? `<div class="lane-note">${L.note}</div>` : "") + `</div>`).join("")
+    + (spec.join ? `<div class="join"><div class="down">↓</div>${stepHTML(spec.join)}</div>` : "");
+}
+const LW = C.s4, LR = C.s1, LE = C.s2, LT = C.s5;   // weights only · running · editing the running model · tracing
+const FLOWS = {
+  trace: { lanes: [
+    { h: "1 · Build the replacement model", c: LR, steps: [
+      { t: "Run the real model", d: "On the prompt. Save every layer's attention pattern, norm scales, MLP input and MLP output." },
+      { t: "Encode", d: "Each MLP input → 163,840 transcoder features. Keep the ones that fire. First token skipped (attention sink).", m: "a = W_enc x + b_enc  (keep a > 0)", sh: "~15 / word / layer" },
+      { t: "Rebuild + error", d: "The decoder rebuilds the MLP output from the active features. What it misses is kept as an error term, so the output is exactly the same.", m: "err = MLP(x) − (a W_dec + b_dec)" },
+      { t: "Freeze", d: "Attention patterns and norm scales fixed at their recorded values. Now every feature's input is a plain sum of earlier things.", sh: "leaves: words · features · errors" }] },
+    { h: "2 · Walk back from the answer", c: LT, note: "a node's influence = the share of the answer that flows through it, over all paths. Kept features + words + error terms become the graph; their direct effects are the edges.", steps: [
+      { t: "Target", d: "logit(\" yen\") − average logit. (In section 2: logit(A's answer) − logit(B's answer).)" },
+      { t: "Direct effects", d: "One backward pass. For every leaf: activation × gradient. Turn |effects| into shares.", m: "effect = a · ∂target/∂a" },
+      { t: "Keep the top of each layer", d: "From layer 27 down: keep the features holding 80% of that layer's influence (12 at most)." },
+      { t: "Spread", d: "For each kept feature, one more backward pass from its own input gives its direct effects. Hand its influence down in proportion." }] },
+    { h: "3 · Name the features", c: LW, steps: [
+      { t: "What it writes", d: "Its decoder vector, read through the final norm and the unembedding: the words it pushes up.", m: "top words of W_dec[f] · W_U" },
+      { t: "What makes it fire", d: "Run 2,000 Wikipedia paragraphs. Keep the 6 places it fires hardest, with context." },
+      { t: "Concept features", d: "\"Japan\" = circuit features whose top-4 words include Japan, Japanese, Tokyo, Osaka or Kyoto. Same rule for France (on the Paris prompt) and for currency.", sh: "Japan: 4 features" }] },
+    { h: "4 · Test in the real model", sub: "attention is free to move again", c: LE, steps: [
+      { t: "Switch off", d: "Wherever a Japan feature fires: add −activation × its decoder vector to that layer's MLP output, at that word.", m: "out[p] −= a · W_dec[f]" },
+      { t: "Switch on", d: "Add the France features at the activations they had on the Paris prompt (same length, same positions).", m: "out[p] += a_Paris · W_dec[f]" },
+      { t: "Control", d: "Switch off as many random active features, same layers. 5 tries." },
+      { t: "Measure", d: "Top-4 next words and P(yen). Also on two other questions about Tokyo." }] }] },
+
+  tq: { lanes: [{ c: LR, steps: [
+    { t: "64 Wikipedia paragraphs", d: "Up to 64 tokens each; the first token skipped.", sh: "3,873 words" },
+    { t: "Active features (L0)", d: "How many of 163,840 fire per word." },
+    { t: "Unexplained variance", d: "Squared error of the rebuild ÷ variance of the real MLP output. 0 = perfect, 1 = no better than the average.", m: "Σ‖y − ŷ‖² / Σ‖y − ȳ‖²" },
+    { t: "Swap one layer", d: "That MLP's output → its rebuild (no error term). Is the top next word unchanged?" },
+    { t: "Swap all 28", d: "The full replacement model, no error terms anywhere." }] }] },
+
+  explore: { lanes: [
+    { h: "Screen and trace", c: LT, steps: [
+      { t: "A pair", d: "Same ending, different world. A: \"She finally got the job … cried tears of\" → joy. B: \"Her old dog died … cried tears of\" → sorrow." },
+      { t: "Screen", d: "Run both. Keep if A's top word has ≥ 20% and B's top word is different.", sh: "15 pairs pass" },
+      { t: "Trace A, contrasted", d: "Target = logit(A's answer) − logit(B's answer): why joy and not sorrow?" },
+      { t: "Context features", d: "Go down A's graph by influence; keep the first 12 features that fire nowhere on B.", sh: "12 per pair" }] },
+    { h: "Test in the real model", c: LE, steps: [
+      { t: "Off in A", d: "Switch the 12 off wherever they fire in A. Does A's answer drop?", sh: "p_off" },
+      { t: "Into B", d: "Add them into B at their A activations, only on the shared ending (lined up from the right). Does B switch to A's answer?", sh: "p_swap" },
+      { t: "Control", d: "Switch off as many random active features in A, same layers. 3 tries.", sh: "p_control" }] }] },
+
+  swap: { lanes: [{ c: LE, note: "n = 4, 8, 16, 32", steps: [
+    { t: "Same-length pair", d: "A: \"The cat chased the\" → mouse. B: \"The dog chased the\" → cat. Same number of tokens, so the positions line up one to one." },
+    { t: "Context features, both ways", d: "Trace A (its answer vs. B's) and B (its answer vs. A's). For each, the top n features that never fire on the other prompt." },
+    { t: "Edit B", d: "Switch off B's own n context features. Switch on A's n, at their A positions and activations." },
+    { t: "Measure", d: "P(A's answer) on B. Also with only B's own switched off, as a check." }] }] },
+
+  lang: { lanes: [
+    { h: "Find the shared features", c: LT, steps: [
+      { t: "One question, 3 languages", d: "\"Fact: the opposite of hot is\" → cold · 中文：热的反义词是“ → 冷 · « chaud » → f(roid)" },
+      { t: "Trace each", d: "One graph per language; total influence of every feature." },
+      { t: "Top 30 each", d: "The 30 most influential features in each graph." },
+      { t: "Intersect", d: "Features in both the English and the Chinese top 30. Then: which also appear in the French graph?", sh: "19 shared" }] },
+    { h: "Test", c: LE, steps: [
+      { t: "Switch them off", d: "In each language, wherever they fire." },
+      { t: "Control", d: "As many random active features, same layers. 3 tries." },
+      { t: "Measure", d: "P(answer) in each language." }] }] },
+
+  game: { lanes: [{ c: LE, steps: [
+    { t: "Source prompt", d: "\"My character leveled up and learned a new\"" },
+    { t: "5 game features", d: "Picked by hand from its contrast graph (vs. \"My son went to school and learned a new\"): gameplay, item, card game, tabletop RPG, video.", sh: "layers 20–26" },
+    { t: "Steering vector", d: "Per layer: each feature's peak activation on the source prompt × its decoder vector, summed.", m: "v_l = Σ peak_f · W_dec[f]" },
+    { t: "Add it everywhere", d: "scale × v_l added to that layer's MLP output at every position (except the first) and every generated token." },
+    { t: "Read out", d: "Top 5 next words at scale 0, 0.5, 1, 2. Sampled text at 0 and 1." }] }] },
+
+  st: { lanes: [
+    { h: "(a) Game steering, with a control", c: LE, steps: [
+      { t: "Same game vector", d: "As in 5c." },
+      { t: "Random control", d: "Random transcoder features at the same layers, rescaled to the same length. 3 draws." },
+      { t: "12 everyday prompts", d: "At scale 1, 1.5 and 2." },
+      { t: "Game-word mass", d: "Probability on 40 game words (quest, boss, HP, loot …) for the next word." }] },
+    { h: "(b) Is the shared set specific?", c: LT, steps: [
+      { t: "5 opposites × 2 languages", d: "hot, big, fast, up, happy; English and Chinese." },
+      { t: "Shared top-30", d: "Per concept: features in both languages' top 30." },
+      { t: "Cross switch-off", d: "Switch off concept X's shared set; measure every concept's answer." },
+      { t: "5 × 5 matrix", d: "Specific = only X's own answer drops." }] },
+    { h: "(c) More swaps", c: LE, steps: [
+      { t: "11 pairs", d: "People → sport, animal → sound / food, city → language, era, opposites. A pair is skipped if the two prompts differ in length or give the same answer." },
+      { t: "The same full swap", d: "As in 5a, n = 4 … 32." }] }] },
+};
+for (const k in FLOWS) flow($("#flow-" + k), FLOWS[k]);
+
+// =============================== trace: one frozen layer ===============================
+(() => {
+  const host = $("#trace-layer"); if (!host) return;
+  const s = svgRoot(host, 880, 250), defs = el("defs", {}, s);
+  const m = el("marker", { id: "tl-ar", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs); el("path", { d: "M0 0L10 5L0 10z", fill: C.muted }, m);
+  const line = (pts, o = {}) => el("path", { d: pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(""), fill: "none", stroke: o.c || C.muted, "stroke-width": o.w || 1.5, "marker-end": o.noArrow ? null : "url(#tl-ar)" }, s);
+  const box = (x, y, w, h, t, kind, sub) => {
+    const st = { fixed: { fill: "#232321", stroke: C.muted, dash: "4 3" }, lin: { fill: C.surface, stroke: C.axis }, leaf: { fill: "#3a2418", stroke: C.s2 }, err: { fill: "#3a1f2d", stroke: C.s5 } }[kind];
+    el("rect", { x, y, width: w, height: h, rx: 7, fill: st.fill, stroke: st.stroke, "stroke-width": 1.5, "stroke-dasharray": st.dash }, s);
+    el("text", { x: x + w / 2, y: y + h / 2 + (sub ? -2 : 4), "text-anchor": "middle", class: "lbl", text: t }, s);
+    if (sub) el("text", { x: x + w / 2, y: y + h / 2 + 12, "text-anchor": "middle", style: "font-size:10px", text: sub }, s);
+  };
+  const plus = (x, y) => { el("circle", { cx: x, cy: y, r: 9, fill: C.surface, stroke: C.ink2, "stroke-width": 1.5 }, s); el("text", { x, y: y + 4.5, "text-anchor": "middle", class: "lbl-strong", text: "+" }, s); };
+  const Y = 205;
+  // residual stream
+  line([[20, Y], [856, Y]], { c: C.ink2, w: 3 });
+  el("text", { x: 20, y: Y + 26, class: "lbl", text: "residual stream, layer l" }, s);
+  el("text", { x: 856, y: Y + 26, "text-anchor": "end", class: "lbl", text: "to layer l + 1" }, s);
+  // attention branch
+  el("text", { x: 40, y: 50, class: "lbl-strong", text: "attention" }, s);
+  box(40, 64, 92, 46, "× norm scale", "fixed", "recorded"); box(152, 64, 54, 46, "W_V", "lin");
+  box(226, 64, 104, 46, "× pattern A", "fixed", "recorded"); box(350, 64, 54, 46, "W_O", "lin");
+  line([[86, Y], [86, 112]]); line([[132, 87], [150, 87]]); line([[206, 87], [224, 87]]); line([[330, 87], [348, 87]]);
+  line([[377, 110], [377, Y - 11]]); plus(377, Y);
+  // MLP branch (transcoder)
+  el("text", { x: 432, y: 50, class: "lbl-strong", text: "MLP, replaced by its transcoder" }, s);
+  box(432, 64, 92, 46, "× norm scale", "fixed", "recorded"); box(544, 64, 62, 46, "W_enc", "lin");
+  box(626, 64, 96, 46, "features a", "leaf", "leaf"); box(742, 64, 62, 46, "W_dec", "lin");
+  box(784, 128, 72, 34, "error", "err");
+  line([[478, Y], [478, 112]]); line([[524, 87], [542, 87]]); line([[606, 87], [624, 87]]); line([[722, 87], [740, 87]]);
+  line([[773, 110], [773, Y - 11]]); line([[800, 162], [781, Y - 8]]); plus(773, Y);
+  el("text", { x: 674, y: 128, "text-anchor": "middle", style: "font-size:10.5px", text: "its input is linear" }, s);
+  el("text", { x: 674, y: 141, "text-anchor": "middle", style: "font-size:10.5px", text: "in earlier leaves" }, s);
+  // legend
+  const lg = [["fixed number from the real run", "fixed"], ["weight matrix (linear)", "lin"], ["leaf: feature activation", "leaf"], ["leaf: error term", "err"]];
+  lg.forEach(([t, k], i) => { const x = 40 + i * 210; box(x, 6, 18, 14, "", k); el("text", { x: x + 26, y: 17, text: t }, s); });
+})();
+
+// =============================== explore: shared-ending alignment ===============================
+(() => {
+  const host = $("#ex-align"); if (!host) return;
+  const A = "She finally got the job she always wanted and cried tears of".split(" "), B = "Her old dog died yesterday and she cried tears of".split(" ");
+  let n = 0; while (n < Math.min(A.length, B.length) && A[A.length - 1 - n] === B[B.length - 1 - n]) n++;
+  const N = Math.max(A.length, B.length);
+  const chip = (w, kind) => { const st = { shared: `border:1px solid ${C.s3};color:var(--ink)`, a: `border:1px dashed ${C.s2};color:var(--ink-2)`, b: `border:1px solid var(--axis);color:var(--muted)` }[kind];
+    return `<span style="display:inline-block;${st};border-radius:6px;padding:2px 7px;font-size:13px;white-space:nowrap">${esc(w)}</span>`; };
+  const row = (words, side) => Array.from({ length: N }, (_, i) => { const j = i - (N - words.length); if (j < 0) return `<div></div>`;
+    const shared = j >= words.length - n; return `<div style="text-align:center">${chip(words[j], shared ? "shared" : side)}</div>`; }).join("");
+  const mid = Array.from({ length: N }, (_, i) => `<div style="text-align:center;color:${C.s3};font-size:15px">${i >= N - n ? "↓" : ""}</div>`).join("");
+  host.innerHTML = `<div class="scroll-x"><div style="display:grid;grid-template-columns:110px repeat(${N}, auto);gap:6px 4px;align-items:center;min-width:640px">
+    <div class="mini-h" style="margin:0">A → joy</div>${row(A, "a")}
+    <div class="src">copy features</div>${mid}
+    <div class="mini-h" style="margin:0">B → sorrow</div>${row(B, "b")}</div></div>
+    <div class="legend" style="margin-top:10px"><span style="--c:${C.s3}">shared ending: features copied across</span><span style="--c:${C.s2}">only in A: features here are left out</span></div>`;
+})();
+
+// =============================== hero ===============================
+(() => {
+  const iv = D.trace?.interventions;
+  const items = [
+    ["#trace-test", "1 · Tracing", `${pct(iv?.p_yen?.normal)} → ${pct(iv?.p_yen?.["Japan off"])}`, "P(yen) with 4 Japan features switched off"],
+    ["#trace-test", "1 · Swap", "yen → euro", "Japan off + France on: euro 35%, French 31%"],
+  ];
+  $("#hero").innerHTML = items.map(([h, t, n, d]) => `<a href="${h}"><div class="t">${t}</div><div class="n">${n}</div><div class="d">${d}</div></a>`).join("");
+})();
+
+// =============================== 1 trace ===============================
+(() => {
+  const T = D.trace; if (!T) return;
+  const iv = T.interventions;
+  const key = (l, f) => l + ":" + f;
+  const JP = new Set(iv.japan.map(([l, f]) => key(l, f))), CUR = new Set(iv.currency.map(([l, f]) => key(l, f)));
+
+  // shares stacked bar
+  const sh = T.yen.shares, W = 760, s = svgRoot($("#trace-shares"), W, 40);
+  let x = 0; [["feature", "features", C.s1], ["error", "error terms", C.s5], ["token", "input words", C.s4]].forEach(([k, name, c]) => {
+    const w = sh[k] * W;
+    el("rect", { x: x + 1, y: 4, width: w - 2, height: 30, rx: 4, fill: c, "data-tip": `<b>${name}</b>: ${pct(sh[k])}` }, s);
+    
+    x += w;
+  });
+
+  function drawGraph(name) {
+    const G0 = T[name], host = $("#trace-svg"); host.innerHTML = "";
+    // the first-token error node (attention sink) has huge raw edges that hide everything else: leave its edges out
+    const G = { ...G0, edges: G0.edges.filter(([a]) => !(G0.nodes[a].kind === "error" && G0.nodes[a].pos === 0)) };
+    const nT = G.tokens.length, top = 36, bot = 60, H = 860, gapX = 15;
+    // column width follows the busiest layer at each position
+    const groups = {};
+    G.nodes.forEach((n, i) => { const k = n.pos + "/" + n.layer; (groups[k] = groups[k] || []).push(i); });
+    const busy = Array(nT).fill(1);
+    Object.entries(groups).forEach(([k, ids]) => { const p = +k.split("/")[0]; busy[p] = Math.max(busy[p], ids.length); });
+    const colW = busy.map(b => Math.max(52, b * gapX + 24));
+    const colX = []; let acc = 70; colW.forEach((w, i) => { colX.push(acc + w / 2); acc += w; });
+    const W = acc + 20;
+    const s = svgRoot(host, W, H);
+    const yL = l => lin(-1, 28, H - bot, top)(l);
+    const pos = G.nodes.map(() => null);
+    Object.values(groups).forEach(ids => ids.forEach((i, j) => { const n = G.nodes[i]; pos[i] = [colX[n.pos] + (j - (ids.length - 1) / 2) * gapX, yL(n.layer)]; }));
+    for (let l = 0; l <= 27; l += 3) { el("line", { x1: 60, x2: W, y1: yL(l), y2: yL(l), stroke: C.grid }, s); el("text", { x: 52, y: yL(l) + 4, "text-anchor": "end", text: "L" + l }, s); }
+    el("text", { x: 52, y: yL(-1) + 4, "text-anchor": "end", text: "words" }, s);
+    el("text", { x: 52, y: yL(28) + 4, "text-anchor": "end", text: "answer" }, s);
+    // edge strength by rank, so the huge first-token error edges don't wash out the rest
+    const order = G.edges.map((e, k) => k).sort((a, b) => Math.abs(G.edges[a][2]) - Math.abs(G.edges[b][2]));
+    const rank = []; order.forEach((k, r) => rank[k] = r / Math.max(1, order.length - 1));
+    const baseOp = k => 0.04 + 0.32 * rank[k] ** 2, baseW = k => 0.6 + 1.8 * rank[k] ** 2;
+    const eg = el("g", {}, s), ng = el("g", {}, s);
+    const edgeEls = G.edges.map(([a, b, w], k) => el("line", { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], stroke: w > 0 ? C.ink2 : C.s1, "stroke-opacity": baseOp(k), "stroke-width": baseW(k) }, eg));
+    G.nodes.forEach((n, i) => {
+      let c = C.other, r = Math.min(3 + Math.sqrt(n.influence) * 22, 9);
+      if (n.kind === "token" || n.kind === "logit") { c = C.s1; r = 6; }
+      else if (n.kind === "error") c = C.s5;
+      else if (JP.has(key(n.layer, n.feature)) && name === "yen") c = C.s2;
+      else if (CUR.has(key(n.layer, n.feature)) && name === "yen") c = C.s3;
+      let t = n.kind === "feature" ? `<b>L${n.layer} #${n.feature}</b> at ${tok(G.tokens[n.pos])}<br>influence ${f2(n.influence)} · activation ${n.act}` :
+              n.kind === "token" ? `<b>input word</b> ${tok(G.tokens[n.pos])}<br>influence ${f2(n.influence)}` :
+              n.kind === "logit" ? `<b>answer</b> ${tok(G.answer)}` : `<b>error term</b> L${n.layer} at ${tok(G.tokens[n.pos])}<br>influence ${f2(n.influence)}`;
+      if (n.says) t += `<br>writes: ${n.says.slice(0, 5).map(tok).join(" ")}`;
+      if (n.examples && n.examples.length) t += `<br>fires on: <i>${esc(n.examples[0][1]).replace("[[", "<b>").replace("]]", "</b>")}</i>`;
+      const circ = el("circle", { cx: pos[i][0], cy: pos[i][1], r, fill: c, stroke: C.surface, "stroke-width": 1.5, "data-tip": t, style: "cursor:pointer" }, ng);
+      circ.addEventListener("mouseenter", () => edgeEls.forEach((e, k) => { const [a, b, w] = G.edges[k]; const on = a === i || b === i; e.setAttribute("stroke-opacity", on ? 0.9 : 0.02); e.setAttribute("stroke", on ? (w > 0 ? C.s4 : C.s1) : C.ink2); }));
+      circ.addEventListener("mouseleave", () => edgeEls.forEach((e, k) => { e.setAttribute("stroke-opacity", baseOp(k)); e.setAttribute("stroke", G.edges[k][2] > 0 ? C.ink2 : C.s1); }));
+    });
+    G.tokens.forEach((t, p) => el("text", { x: colX[p], y: H - bot + 26, "text-anchor": "middle", class: "lbl mono", style: p === nT - 1 ? `fill:${C.ink}` : "", text: t.trim() || "·" }, s));
+    el("text", { x: colX[nT - 1], y: yL(28) - 14, "text-anchor": "middle", class: "lbl-strong", text: "→ " + G.answer.trim() }, s);
+    $("#trace-cap").innerHTML = name === "yen"
+      ? `Orange Japan features fire at <span class="tok">Tokyo</span> and at the last words, though "Japan" is never written. Green currency features sit at the last word. Hover a node: its edges light up (gold = pushes up, blue = pushes down). The pink node bottom-left is the error term at the first token (the attention sink, left entirely as error); its edges are hidden so the rest stays readable.`
+      : `"Michael Jordan plays the sport of" → basketball. Much of the influence sits in generic "sports" features at <span class="tok">of</span>, so it's less clean as a story.`;
+  }
+  drawGraph("yen");
+  document.querySelectorAll("#trace-btns button").forEach(b => b.onclick = () => { document.querySelectorAll("#trace-btns button").forEach(x => x.classList.toggle("on", x === b)); drawGraph(b.dataset.k); });
+
+  // feature table
+  const feats = T.yen.nodes.filter(n => n.kind === "feature" && n.says).sort((a, b) => b.influence - a.influence).slice(0, 14);
+  $("#trace-feats").innerHTML = `<tr><th>Feature</th><th>At</th><th class="num">Influence</th><th>Writes</th><th>Fires hardest on (Wikipedia)</th></tr>` + feats.map(n => {
+    const k = key(n.layer, n.feature), tag = JP.has(k) ? `<span class="pill" style="background:${C.s2};color:#fff">Japan</span>` : CUR.has(k) ? `<span class="pill" style="background:${C.s3};color:#fff">currency</span>` : "";
+    return `<tr><td>L${n.layer} #${n.feature} ${tag}</td><td>${tok(T.yen.tokens[n.pos])}</td><td class="num">${f2(n.influence)}</td><td>${n.says.slice(0, 4).map(tok).join(" ")}</td><td style="font-size:12.5px">${n.examples && n.examples.length ? esc(n.examples[0][1]).replace("[[", "<b>").replace("]]", "</b>") : ""}</td></tr>`;
+  }).join("");
+  $("#trace-feats").insertAdjacentHTML("afterend", `<p style="font-size:14px">Japan features (all positions): ${iv.japan.map(([l, f]) => `L${l} #${f}`).join(", ")}. Currency features: ${iv.currency.map(([l, f]) => `L${l} #${f}`).join(", ")}. France features (from the Paris prompt): ${iv.france.map(([l, f]) => `L${l} #${f}`).join(", ")}.</p>`);
+
+  // checks grid
+  const short = { "Fact: the currency used in the country whose capital is Tokyo is the": "…currency… capital is Tokyo is the", "Fact: the language spoken in the country whose capital is Tokyo is": "…language… capital is Tokyo is", "Fact: the country whose capital is Tokyo is called": "…country whose capital is Tokyo is called" };
+  const conds = [["normal", C.s1], ["Japan off", C.axis], ["Japan off, France on", C.s2]];
+  $("#trace-checks").innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">` + conds.map(([c]) => `<div class="mini-h">${c}</div>`).join("") +
+    Object.entries(iv.checks).map(([p, v]) => conds.map(([c, col], i) => `<div class="card">${i === 0 ? `<div style="font-size:12px;color:var(--muted);margin-bottom:6px">${esc(short[p] || p)}</div>` : `<div style="font-size:12px;margin-bottom:6px">&nbsp;</div>`}${distHTML(v[c], col === C.axis ? "#6b6a64" : col, 1)}</div>`).join("")).join("") + `</div>`;
+
+  // p(yen)
+  const py = iv.p_yen, ctrl = iv.random_controls.map(c => (c.find(([t]) => t === " yen") || [0, 0])[1]);
+  const rows = [["normal", py.normal, C.s1], ["random features off\n(5 controls, mean)", ctrl.reduce((a, b) => a + b, 0) / ctrl.length, C.other], ["currency off", py["currency off"], C.s3], ["Japan off", py["Japan off"], C.s2], ["both off", py["both off"], C.s5]];
+  hbars($("#trace-pyen"), rows.map(([l, v, c]) => ({ label: l, vals: [{ v, c, name: "P(yen)" }], tip: `<b>${esc(l)}</b><br>P(yen) = ${pct(v)}${l.startsWith("random") ? "<br>controls: " + ctrl.map(pct).join(", ") : ""}` })), { fmt: pct, lw: 170, bh: 16, rowGap: 8 });
+
+  // transcoder quality
+  const tq = D.tq;
+  if (tq) {
+    const xs = tq.layers.map(l => l.layer), host = $("#tq-charts");
+    [["l0", "active features per word", [0, 30], [0, 10, 20, 30], v => v.toFixed(0), C.s1],
+     ["unexplained", "share of MLP output variance missed", [0, .6], [0, .2, .4, .6], v => pct(v), C.s5],
+     ["same_top_word", "same top next word (swap 1 layer)", [.7, 1], [.7, .8, .9, 1], v => pct(v), C.s3]].forEach(([k, t, yd, yt, yf, c]) => {
+      const d = document.createElement("div"); d.innerHTML = `<div class="mini-h">${t}</div>`; host.appendChild(d);
+      lineChart(d, xs, [{ name: t, c, ys: tq.layers.map(l => l[k]) }], { yd, yt, yf, xt: [0, 9, 18, 27], xl: "layer", xname: "layer", w: 300, h: 200 });
+    });
+    $("#tq-cap").innerHTML = `About 10–12 features fire per word (25 at layer 0, 5 at layer 27). The middle layers are rebuilt loosely: up to ${pct(Math.max(...tq.layers.map(l => l.unexplained)))} of the MLP output's variance is unexplained. Swapping <em>one</em> layer keeps the top next word 78–92% of the time; swapping <b>all 28</b> (no error terms) only <b>${pct(tq.all_layers_same_top_word)}</b> — which is why tracing keeps the error terms.`;
+  }
+})();
+
+// =============================== 2 explore ===============================
+(() => {
+  const E = D.explore; if (!E) return;
+  const traced = E.filter(r => r.p != null).map(r => ({ ...r, ctrl: r.p_control.reduce((a, b) => a + b, 0) / r.p_control.length })).sort((a, b) => (a.p_off / a.p) - (b.p_off / b.p));
+  const W = 820, rh = 30, lw = 270, top = 24, H = top + traced.length * rh + 40;
+  const s = svgRoot($("#ex-dots"), W, H), x = lin(0, 1, lw, W - 30);
+  [0, .25, .5, .75, 1].forEach(v => { el("line", { x1: x(v), x2: x(v), y1: top - 6, y2: H - 34, stroke: C.grid }, s); el("text", { x: x(v), y: H - 18, "text-anchor": "middle", text: pct(v) }, s); });
+  el("text", { x: (lw + W) / 2, y: H - 2, "text-anchor": "middle", class: "lbl", text: "P(A's answer) on prompt A" }, s);
+  traced.forEach((r, i) => {
+    const y = top + i * rh + rh / 2;
+    el("text", { x: lw - 12, y: y + 4, "text-anchor": "end", class: "lbl", text: `${r.id}: ${r.answer.trim()} vs ${r.versus.trim() || "␣"}` }, s);
+    el("line", { x1: x(Math.min(r.p_off, r.p)), x2: x(Math.max(r.p_off, r.p)), y1: y, y2: y, stroke: C.axis, "stroke-width": 3 }, s);
+    r.p_control.forEach(v => el("circle", { cx: x(v), cy: y, r: 4, fill: C.muted, "fill-opacity": .6 }, s));
+    el("circle", { cx: x(r.p), cy: y, r: 6, fill: C.s1, stroke: C.surface, "stroke-width": 1.5 }, s);
+    el("circle", { cx: x(r.p_off), cy: y, r: 6, fill: C.s2, stroke: C.surface, "stroke-width": 1.5 }, s);
+    el("rect", { x: 0, y: y - rh / 2, width: W, height: rh, fill: "transparent", "data-tip": `<b>A:</b> ${esc(r.a)} → ${tok(r.answer)}<br><b>B:</b> ${esc(r.b || "")} → ${tok(r.versus)}<br>normal ${pct(r.p)} · context off ${pct(r.p_off)} · random control ${r.p_control.map(pct).join(", ")}<br>${r.n_swapped} context features · off → ${r.off.map(([t, p]) => tok(t) + " " + pct(p)).join(", ")}` }, s);
+  });
+
+  hbars($("#ex-swap"), [...traced].sort((a, b) => b.p_swap - a.p_swap).map(r => ({ label: `${r.id}: ${r.answer.trim()}`, vals: [{ v: r.p_swap, c: C.s4, name: "P(A's answer) on B after adding" }], tip: `<b>B:</b> ${esc(r.b)}<br>after adding ${r.n_swapped} features from A → ${r.swap.map(([t, p]) => tok(t) + " " + pct(p)).join(", ")}` })), { fmt: pct, lw: 230, bh: 10, rowGap: 6, max: 0.5 });
+
+  $("#ex-detail").innerHTML = traced.map(r => `<details class="cav"><summary><b style="color:var(--ink)">${esc(r.id)}</b> — ${esc(r.a)} ${tok(r.answer)} <span class="no">vs</span> ${esc(r.b || "")} ${tok(r.versus)}</summary>
+    <div class="row3" style="margin:10px 0"><div class="card"><div class="mini-h">A normal</div>${distHTML(r.top_a, C.s1, 1)}</div><div class="card"><div class="mini-h">A, context off</div>${distHTML(r.off, C.s2, 1)}</div><div class="card"><div class="mini-h">B + A's context</div>${distHTML(r.swap, C.s4, 1)}</div></div>
+    <div style="font-size:13px">Influence: features ${pct(r.shares.feature)}, error ${pct(r.shares.error)}, words ${pct(r.shares.token)}</div>
+    <table><tr><th>Context feature</th><th>Fires at</th><th>Writes</th><th>Fires hardest on</th></tr>${r.context.map(c => `<tr><td>L${c.layer} #${c.feature}</td><td>${c.at.map(([t, a]) => tok(t)).join(" ")}</td><td>${c.says.map(tok).join(" ")}</td><td style="font-size:12.5px">${esc(c.example[1] || "").replace("[[", "<b>").replace("]]", "</b>")}</td></tr>`).join("")}</table></details>`).join("");
+
+  $("#ex-screen").innerHTML = `<tr><th>id</th><th>Prompt A → top</th><th>Prompt B → top</th><th>Kept</th></tr>` + E.map(r => `<tr><td style="white-space:nowrap">${esc(r.id)}</td><td>${esc(r.a)} → ${r.top_a.slice(0, 2).map(([t, p]) => tok(t) + ` <span class="no">${pct(p)}</span>`).join(" ")}</td><td>${r.b ? esc(r.b) + " → " + r.top_b.slice(0, 2).map(([t, p]) => tok(t) + ` <span class="no">${pct(p)}</span>`).join(" ") : '<span class="no">single</span>'}</td><td class="${r.kept ? "yes" : "no"}">${r.kept ? (r.p != null ? "traced + tested" : "traced") : "✗"}</td></tr>`).join("");
+})();
+
+// =============================== 3 followups ===============================
+(() => {
+  const F = D.followups; if (!F) return;
+  const cols = [C.s1, C.s2, C.s3, C.s4, C.s5];
+  const sw = F.swap, ns = sw[0].runs.map(r => r.n);
+  const series = sw.map((s, i) => ({ name: `${s.ans_a.trim()} into “${s.b}”`, c: cols[i], ys: s.runs.map(r => r.p),
+    tip: k => `<b>${esc(s.b)}</b> (normally → ${tok(s.ans_b)})<br>swap in ${s.runs[k].n} features from “${esc(s.a)}”<br>P(${tok(s.ans_a)}) = ${pct(s.runs[k].p)}<br>top: ${s.runs[k].top.slice(0, 3).map(([t, p]) => tok(t) + " " + pct(p)).join(", ")}<br>only B's off: ${s.runs[k].only_off.slice(0, 3).map(([t, p]) => tok(t) + " " + pct(p)).join(", ")}` }));
+  $("#fu-swap-legend").innerHTML = series.map(s => `<span style="--c:${s.c}">${esc(s.name)}</span>`).join("");
+  lineChart($("#fu-swap-chart"), [0, 1, 2, 3], series, { yd: [0, 1], yt: [0, .25, .5, .75, 1], yf: pct, xt: [0, 1, 2, 3], w: 760, h: 300, xl: "features swapped (n = 4, 8, 16, 32)", xname: "step" });
+  // relabel x ticks
+  const svg = $("#fu-swap-chart svg"); [...svg.querySelectorAll("text")].filter(t => ["0", "1", "2", "3"].includes(t.textContent) && t.getAttribute("text-anchor") === "middle").forEach(t => t.textContent = ns[+t.textContent]);
+  $("#fu-swap-cap").innerHTML = `<b>Works:</b> dog → lion's sound (bark 72% on the lion prompt at n = 32), Messi ↔ Jordan in both directions, cat → mouse on the dog prompt. <b>Fails:</b> hot → big (cold never shows up; at most 8%) — the "temperature" features alone don't make "big" into "hot".`;
+  $("#fu-swap-cards").innerHTML = sw.map((s, i) => { const best = s.runs.reduce((a, b) => b.p > a.p ? b : a); return `<div class="card"><div class="h" style="border-left:3px solid ${cols[i]};padding-left:8px">${esc(s.b)} <span class="no">(→${esc(s.ans_b)})</span></div><div class="mini-h">best swap: n = ${best.n}</div>${distHTML(best.top.slice(0, 4), cols[i], 1)}</div>`; }).join("");
+
+  const L = F.lang;
+  hbars($("#fu-lang-chart"), L.shared.slice(0, 12).map(f => ({ label: `L${f.layer} #${f.feature}  ${f.says.slice(0, 2).map(t => t.trim()).join(", ")}`, tip: `<b>L${f.layer} #${f.feature}</b><br>writes: ${f.says.map(tok).join(" ")}<br>en ${f2(f.infl.en)} · zh ${f2(f.infl.zh)} · fr ${f2(f.infl.fr)}`, vals: [{ v: f.infl.en, c: C.s1 }, { v: f.infl.zh, c: C.s2 }, { v: f.infl.fr, c: C.s3 }] })), { max: 0.15, fmt: v => v.toFixed(2), lw: 300, bh: 7, gap: 1, rowGap: 8 });
+  const names = { en: "English: opposite of hot", zh: "Chinese: 热的反义词", fr: "French: contraire de chaud" };
+  hbars($("#fu-lang-tests"), Object.entries(L.tests).map(([k, v]) => ({ label: names[k], tip: `<b>${names[k]}</b><br>normal ${pct(v.p)} · shared off ${pct(v.p_off)} · controls ${v.control.map(pct).join(", ")}<br>top after off: ${v.top_off.map(([t, p]) => tok(t) + " " + pct(p)).join(", ")}`,
+    vals: [{ v: v.p, c: C.s1 }, { v: v.control.reduce((a, b) => a + b, 0) / v.control.length, c: C.other }, { v: v.p_off, c: C.s2 }] })), { fmt: pct, lw: 210, bh: 10 });
+  $("#fu-lang-tests").insertAdjacentHTML("afterbegin", `<div class="legend"><span style="--c:${C.s1}">normal</span><span style="--c:${C.other}">random control (mean of 3)</span><span style="--c:${C.s2}">shared features off</span></div>`);
+
+  const G = F.game, scales = Object.keys(G.prompts[0].next).sort((a, b) => a - b);
+  const gameWords = new Set([" quest", " ability", " boss", " item", " items", " stat", " HP", " scroll", " crafting", " power", " skill", " level", " chest"]);
+  $("#fu-game-tbl").innerHTML = `<div class="scroll-x"><table><tr><th>Prompt</th>${scales.map(s => `<th>scale ${s}</th>`).join("")}</tr>` + G.prompts.map(p => `<tr><td style="min-width:180px">${esc(p.prompt)}</td>${scales.map(s => `<td style="font-size:12.5px;white-space:nowrap">${p.next[s].slice(0, 4).map(([t, pr]) => `<span style="${gameWords.has(t) ? `color:${C.s4};font-weight:600` : ""}">${esc(t.trim())}</span> <span class="no">${pct(pr)}</span>`).join("<br>")}</td>`).join("")}</tr>`).join("") + `</table></div><div class="src">Game features: ${G.features.map(f => `L${f.layer} #${f.feature}`).join(", ")}. Gold = game-ish words.</div>`;
+  $("#fu-game-gen").innerHTML = G.prompts.slice(0, 6).map(p => `<div class="row2">${["0", "1"].map(sc => `<div class="gen"><b>scale ${sc}</b><span class="prompt">${esc(p.prompt)}</span><span class="cont">${esc(p.written[sc][0])}</span></div>`).join("")}</div>`).join("");
+})();
+
+// =============================== 4 strengthen renderer ===============================
+window.renderStrengthen = (S, host) => {
+  let html = "";
+  if (S.game) html += `<h3>(a) Video-game steering, now with a control</h3>
+    <p>Score = probability mass on ${S.game.words.length} game words (quest, boss, HP, loot, …) for the next word. Compare adding the 5 game features against adding <strong>random features of the same size at the same layers</strong> (3 random draws), over ${S.game.prompts.length} everyday prompts.</p>
+    <figure><div class="fig-title">Average game-word probability vs. steering strength</div><div class="legend"><span style="--c:${C.s4}">game features</span><span style="--c:${C.other}">random features (3 draws)</span><span style="--c:${C.s1}">no steering</span></div><div id="st-game-line"></div><figcaption id="st-game-cap"></figcaption></figure>
+    <figure><div class="fig-title">Per prompt: game-word probability at scale 2</div><div class="fig-sub">Hover a row for the top next words.</div><div id="st-game-bars"></div></figure>
+    <h4>Samples at scale 1.5 (first of 3 seeds)</h4><div id="st-game-gen"></div>`;
+  if (S.lang) html += `<h3>(b) One concept, many languages: is it specific?</h3>
+    <p>For each opposite pair, trace English and Chinese, take the features the two graphs share, and switch them off. Then test every pair with every feature set. A specific concept circuit gives a dark diagonal: "cold" features kill "cold", not "small".</p>
+    <figure><div class="fig-title">P(correct opposite) after switching off each pair's shared features</div><div class="fig-sub">Rows: whose shared features are switched off. Columns: which question we ask. Each cell: English · Chinese. Brighter = answer survives.</div><div class="scroll-x"><div id="st-lang"></div></div><figcaption id="st-lang-cap"></figcaption></figure>`;
+  if (S.swap) html += `<h3>(c) More same-length concept swaps</h3>
+    <p>As in 5(a): on prompt B, switch B's context features off and A's on. Cell = P(A's answer) on prompt B after swapping n features.</p>
+    <figure><div class="scroll-x"><table id="st-swap"></table></div><figcaption id="st-swap-cap"></figcaption></figure>`;
+  host.innerHTML = html;
+
+  if (S.game) {
+    const G = S.game, av = G.average, xs = [0, 1, 1.5, 2];
+    const ser = [{ name: "game features", c: C.s4, ys: [av.base, av.gamex1, av["gamex1.5"], av.gamex2] },
+      ...[0, 1, 2].map(i => ({ name: `random draw ${i + 1}`, c: C.other, ys: [av.base, av[`rand${i}x1`], av[`rand${i}x1.5`], av[`rand${i}x2`]] }))];
+    lineChart($("#st-game-line"), xs, ser, { yd: [0, 0.3], yt: [0, .1, .2, .3], yf: pct, xt: xs, w: 760, h: 280, xl: "steering scale (× the features' natural peak)", xname: "scale" });
+    $("#st-game-cap").innerHTML = `<b>Game features: ${pct(av.base)} → ${pct(av.gamex2)}</b> game-word mass at scale 2. Random features of the same size: ${[0, 1, 2].map(i => pct(av[`rand${i}x2`])).join(", ")} — they don't push toward games (at large scale they mostly push toward junk like "application").`;
+    hbars($("#st-game-bars"), G.prompts.map(p => {
+      const r = [0, 1, 2].map(i => p.mass[`rand${i}x2`]);
+      return { label: p.prompt.length > 42 ? "…" + p.prompt.slice(-40) : p.prompt, tip: `<b>${esc(p.prompt)}</b><br>no steering ${pct(p.mass.base)} → game ×2 ${pct(p.mass.gamex2)}; random ×2 ${r.map(pct).join(", ")}<br>top (base): ${p.top.base.slice(0, 4).map(([t, q]) => tok(t) + " " + pct(q)).join(", ")}<br>top (game ×2): ${p.top.gamex2.slice(0, 4).map(([t, q]) => tok(t) + " " + pct(q)).join(", ")}`,
+        vals: [{ v: p.mass.base, c: C.s1 }, { v: p.mass.gamex2, c: C.s4 }, { v: r.reduce((a, b) => a + b, 0) / 3, c: C.other }] };
+    }), { fmt: pct, lw: 300, bh: 7, rowGap: 8, max: 0.6 });
+    $("#st-game-bars").insertAdjacentHTML("afterbegin", `<div class="legend"><span style="--c:${C.s1}">no steering</span><span style="--c:${C.s4}">game ×2</span><span style="--c:${C.other}">random ×2 (mean of 3)</span></div>`);
+    const prompts = [...new Set(G.written.map(w => w.prompt))];
+    $("#st-game-gen").innerHTML = prompts.map(p => `<div class="row3">${["base", "game x1.5", "random x1.5"].map(k => { const w = G.written.find(x => x.prompt === p && x.kind === k); return w ? `<div class="gen"><b>${k}</b><span class="prompt">${esc(p)}</span><span class="cont" style="${k.startsWith("game") ? `color:${C.s4}` : ""}">${esc(w.text)}</span></div>` : ""; }).join("")}</div>`).join("");
+  }
+
+  if (S.lang) {
+    const L = S.lang, ks = Object.keys(L), cw = 120, ch = 46, lw = 130, top = 50;
+    const s = svgRoot($("#st-lang"), lw + ks.length * cw + 10, top + (ks.length + 1) * ch + 10);
+    ks.forEach((k, j) => el("text", { x: lw + j * cw + cw / 2, y: top - 12, "text-anchor": "middle", class: "lbl-strong", text: `opposite of ${k}?` }, s));
+    const rows = [["(nothing off)", null], ...ks.map(k => [k + " features off", k])];
+    rows.forEach(([lab, k], i) => {
+      el("text", { x: lw - 10, y: top + i * ch + ch / 2 + 4, "text-anchor": "end", class: i ? "lbl" : "lbl-strong", text: lab }, s);
+      ks.forEach((q, j) => {
+        const base = L[q].base, v = k ? L[k].off[q] : [base.en, base.zh];
+        [0, 1].forEach(z => {
+          const val = v[z], b0 = z ? base.zh : base.en, rel = b0 > 0.05 ? val / b0 : null;
+          el("rect", { x: lw + j * cw + 2 + z * (cw / 2 - 2), y: top + i * ch + 2, width: cw / 2 - 4, height: ch - 4, rx: 4, fill: rel == null ? C.surface : seq(Math.min(1, rel)), stroke: k === q ? C.s2 : "none", "stroke-width": 2,
+            "data-tip": `${k ? `<b>${esc(k)}</b> shared features (${L[k].n_shared}) off` : "<b>no edit</b>"}<br>asking: opposite of <b>${esc(q)}</b> in ${z ? "Chinese" : "English"}<br>P = ${pct(val)} (normally ${pct(b0)})${rel == null ? "<br><i>model doesn't answer this one normally</i>" : ""}` }, s);
+          el("text", { x: lw + j * cw + z * (cw / 2 - 2) + cw / 4, y: top + i * ch + ch / 2 + 4, "text-anchor": "middle", style: `pointer-events:none;font-size:10.5px;fill:${rel != null && rel > .5 ? "#1a1a19" : C.ink2}`, text: pct(val) }, s);
+        });
+      });
+    });
+    $("#st-lang-cap").innerHTML = `Orange outline = a pair's own features. Left half of each cell English, right half Chinese; dark = the answer was killed. Shared-feature counts: ${ks.map(k => `${k} ${L[k].n_shared}`).join(", ")}. <b>hot, big, fast:</b> clean — each kills only its own answer, in both languages. <b>happy:</b> kills its own answer but is not specific: it also drops every other English answer to ~${pct(L.happy.off.hot[0])} and every Chinese one to ~1%. <b>up:</b> only ${L.up.n_shared} shared features; switching them off barely moves "down" itself, but drags the other Chinese answers to ~33%. <b>Check this:</b> Chinese "happy" is ${pct(L.happy.base.zh)} normally, yet 33–91% after switching off <em>unrelated</em> features — that column looks unreliable (prompt or answer-token issue?).`;
+  }
+
+  if (S.swap) {
+    const ns = S.swap[0].runs.map(r => r.n);
+    $("#st-swap").innerHTML = `<tr><th>A → answer</th><th>into B (normally →)</th>${ns.map(n => `<th class="num">n = ${n}</th>`).join("")}</tr>` + S.swap.map(s => `<tr><td>${esc(s.a)} ${tok(s.ans_a)}</td><td>${esc(s.b)} <span class="no">(${esc(s.ans_b.trim())})</span></td>${s.runs.map(r => `<td class="num" style="background:${mix(C.surface, "#9a5a1c", Math.min(1, r.p / 0.6))};color:var(--ink)" data-tip="top: ${esc(r.top.slice(0, 4).map(([t, p]) => t.trim() + " " + pct(p)).join(", "))}">${pct(r.p)}</td>`).join("")}</tr>`).join("");
+    const best = S.swap.map(s => [s, Math.max(...s.runs.map(r => r.p))]).sort((a, b) => b[1] - a[1]);
+    $("#st-swap-cap").innerHTML = `Works best: ${best.slice(0, 4).map(([s, p]) => `${esc(s.ans_a.trim())} into “${esc(s.b.replace("Fact: ", ""))}” (${pct(p)})`).join("; ")}. Fails: ${best.filter(([, p]) => p < 0.1).map(([s]) => `${esc(s.ans_a.trim())} into “${esc(s.b.replace("Fact: ", ""))}”`).join("; ") || "none"}. Hover a cell for the top next words.`;
+  }
+};
+
+// =============================== 4 strengthen ===============================
+(() => {
+  const S = D.strengthen, host = $("#st-body");
+  if (!S) { host.innerHTML = `<div class="pending">No results from 09_strengthen.py yet. Run it, then <code>uv run python 05-transcoders/report/build.py</code> once <code>out/09_strengthen.json</code> exists.</div>`; return; }
+  window.renderStrengthen ? window.renderStrengthen(S, host) : (host.innerHTML = `<pre class="gen">${esc(JSON.stringify(S, null, 1).slice(0, 6000))}</pre>`);
+})();
+
+// toc highlight
+const links = [...document.querySelectorAll("#toc a")];
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-20% 0px -70% 0px" });
+document.querySelectorAll("section[id], h3[id], figure[id]").forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
